@@ -1384,4 +1384,845 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewNotes:
       'Allgemeine Microsoft-Sicherheitsprinzipien sind dokumentiert; konkrete interne Richtlinien sind bewusst nicht enthalten.',
   },
+  {
+    id: 'KIKA-001',
+    title: 'Grundlagen generativer KI',
+    category: 'KI-Grundlagen',
+    level: 'Einsteiger',
+    estimatedMinutes: 12,
+    learningObjective:
+      'Generative KI von klassischer Informationssuche unterscheiden und Ergebnisse kritisch einordnen.',
+    explanation:
+      'Generative KI erzeugt aus Eingaben neue Texte, Bilder oder andere Inhalte. Ein Sprachmodell berechnet passende sprachliche Fortsetzungen auf Basis erlernter Muster. Es ist keine verlässliche Datenbank. Auch überzeugende Antworten können falsch sein. Mit klaren Anweisungen und geeigneten Quellen wird die Arbeit oft nützlicher.',
+    keyTakeaways: [
+      'Generative KI erzeugt Inhalte.',
+      'Ein Prompt beschreibt die Aufgabe.',
+      'Antworten sind nicht automatisch Fakten.',
+      'Quellen und Ergebnis müssen geprüft werden.',
+    ],
+    practicalExample: {
+      title: 'Vom Prompt zur Antwort',
+      origin: 'kika_demonstration',
+      description:
+        'In einer Einführung wurden Prompt, Sprachmodell und Antwortgenerierung anhand einer vereinfachten Darstellung erklärt.',
+      workflow: [
+        'Eingabe formulieren.',
+        'Verarbeitung durch ein Sprachmodell erläutern.',
+        'Ausgabe kritisch besprechen.',
+      ],
+      learningValue:
+        'Schafft das Grundverständnis dafür, warum gute Prompts und Faktenprüfung zusammengehören.',
+    },
+    exercise: {
+      title: 'Einen einfachen KI-Text prüfen',
+      origin: 'didactic_new',
+      instructions: [
+        'Lass einen kurzen Einladungstext für ein erfundenes Lernangebot erstellen.',
+        'Markiere Aussagen, die eine Tatsachenprüfung benötigen.',
+        'Verbessere den Prompt mit einem festen Format.',
+      ],
+      examplePrompt:
+        'Schreibe eine freundliche Einladung für ein fiktives 20-minütiges KI-Lernangebot. Erfinde weder Ort noch Datum. Markiere fehlende Angaben.',
+      expectedResult:
+        'Ein kurzer Einladungstext ohne erfundene Veranstaltungsdaten.',
+    },
+    knowledgeQuestions: [
+      {
+        question: 'Was kann generative KI?',
+        options: [
+          'Nur Dateien speichern',
+          'Neue Inhalte erzeugen',
+          'Nur rechnen',
+          'Nur Termine buchen',
+        ],
+        correctIndex: 1,
+        explanation: 'Sie generiert Inhalte aus Eingaben.',
+      },
+      {
+        question: 'Was ist ein Prompt?',
+        options: [
+          'Ein Speicherort',
+          'Eine Lizenz',
+          'Eine Anweisung an KI',
+          'Ein Netzwerkgerät',
+        ],
+        correctIndex: 2,
+        explanation: 'Ein Prompt beschreibt die gewünschte Aufgabe.',
+      },
+      {
+        question: 'Wie mit überzeugenden KI-Aussagen umgehen?',
+        options: [
+          'Immer glauben',
+          'Sofort veröffentlichen',
+          'Nie lesen',
+          'Wichtige Fakten prüfen',
+        ],
+        correctIndex: 3,
+        explanation: 'Flüssige Sprache ist kein Wahrheitsbeweis.',
+      },
+    ],
+    commonErrors: [
+      'Antworten als gesicherte Fakten übernehmen.',
+      'Zu vage Aufgaben stellen.',
+      'Fehlende Angaben nicht markieren.',
+    ],
+    limitations: [
+      'KI kann Inhalte erfinden.',
+      'Ausgaben können variieren.',
+      'Funktionen hängen vom verwendeten Dienst ab.',
+    ],
+    publicLearningResources: [
+      {
+        title: 'Einführung in generative KI und Agenten',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/training/modules/fundamentals-generative-ai/',
+      },
+      {
+        title: 'Grundlagen generativer KI',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/training/modules/intro-generative-ai-explore-basics/',
+      },
+    ],
+    reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
+    reviewNotes:
+      'Vereinfachte Erklärung wurde fachlich präzisiert; keine Gleichsetzung des Modells mit einer Bibliothek.',
+  },
+  {
+    id: 'KIKA-002',
+    title: 'Sprachmodelle und neuronale Netze',
+    category: 'KI-Grundlagen',
+    level: 'Einsteiger',
+    estimatedMinutes: 15,
+    learningObjective:
+      'Tokens, Sprachmodelle und neuronale Netze grundlegend erklären.',
+    explanation:
+      'Ein großes Sprachmodell verarbeitet Text in kleineren Einheiten, sogenannten Tokens. Ein neuronales Netz hat beim Training Muster und Zusammenhänge gelernt. Bei der Ausgabe werden mögliche nächste Tokens bewertet. Moderne Modelle berücksichtigen dabei den bisherigen Kontext und komplexe interne Repräsentationen. Ein Systemprompt kann Verhalten vorgeben, ist aber kein eigener technischer Modelllayer.',
+    keyTakeaways: [
+      'Tokens sind Verarbeitungseinheiten.',
+      'Neuronale Netze lernen statistische Muster.',
+      'Kontext beeinflusst die Antwort.',
+      'Systemanweisungen steuern Verhalten, sind kein Modellbestandteil.',
+    ],
+    practicalExample: {
+      title: 'Vereinfachte Modellskizze',
+      origin: 'kika_demonstration',
+      description:
+        'Eine Sitzung erklärte Sprachmodell, Systemanweisungen und neuronale Netze als Einstieg und besprach die Wahrscheinlichkeit von Wortfolgen.',
+      workflow: [
+        'Text in kleinere Einheiten denken.',
+        'Wahrscheinliche Fortsetzungen vergleichen.',
+        'Vereinfachungen ausdrücklich benennen.',
+      ],
+      learningValue:
+        'Macht verständlich, warum Kontext und Formulierung die Antwortqualität direkt steuern.',
+    },
+    exercise: {
+      title: 'Wortfolgen erkunden',
+      origin: 'didactic_new',
+      instructions: [
+        'Beginne den Satz: Die Sonne scheint heute ...',
+        'Notiere drei plausible Fortsetzungen.',
+        'Vergleiche die Fortsetzungen mit unterschiedlichen Kontextangaben.',
+      ],
+      examplePrompt:
+        'Ergänze den Satz Die Sonne scheint heute mit drei möglichen Fortsetzungen. Erkläre, wie der Kontext die Auswahl verändert.',
+      expectedResult:
+        'Drei unterschiedliche Fortsetzungen mit einer einfachen Kontexterklärung.',
+    },
+    knowledgeQuestions: [
+      {
+        question: 'Was sind Tokens?',
+        options: [
+          'Dateirechte',
+          'Verarbeitungseinheiten von Text',
+          'Besprechungen',
+          'Speichergeräte',
+        ],
+        correctIndex: 1,
+        explanation: 'Text wird in Tokens zerlegt.',
+      },
+      {
+        question: 'Was beeinflusst die Ausgabe?',
+        options: [
+          'Nur die Schriftfarbe',
+          'Nur der Dateiname',
+          'Prompt und Kontext',
+          'Nur die Uhrzeit',
+        ],
+        correctIndex: 2,
+        explanation: 'Kontext verändert die möglichen Fortsetzungen.',
+      },
+      {
+        question: 'Ist ein Systemprompt eine Schicht des neuronalen Netzes?',
+        options: [
+          'Ja immer',
+          'Nur in Tabellen',
+          'Nur in Bildern',
+          'Nein, er ist eine Anweisung',
+        ],
+        correctIndex: 3,
+        explanation: 'Anweisungen und Modellarchitektur sind zu unterscheiden.',
+      },
+    ],
+    commonErrors: [
+      'Modell als unveränderliche Wissensbibliothek darstellen.',
+      'Tokens immer mit ganzen Wörtern gleichsetzen.',
+      'Systemprompt als neuronale Schicht beschreiben.',
+    ],
+    limitations: [
+      'Die Erklärung vereinfacht technische Details.',
+      'Tokenisierung ist modellabhängig.',
+      'Wahrscheinlichkeiten garantieren keine Wahrheit.',
+    ],
+    publicLearningResources: [
+      {
+        title: 'Einführung in generative KI und Agenten',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/training/modules/fundamentals-generative-ai/',
+      },
+      {
+        title: 'Große Sprachmodelle verstehen',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/training/modules/intro-generative-ai-explore-basics/',
+      },
+    ],
+    reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
+    reviewNotes: 'Technische Vereinfachungen wurden fachlich präzisiert.',
+  },
+  {
+    id: 'KIKA-004',
+    title: 'Grounding und Datenzugriff',
+    category: 'Arbeitskontext und Quellen',
+    level: 'Fortgeschritten',
+    estimatedMinutes: 15,
+    learningObjective:
+      'Grounding, Berechtigungen und Quellenprüfung unterscheiden.',
+    explanation:
+      'Grounding bedeutet, eine KI-Antwort auf zusätzliche relevante Informationen zu stützen, etwa auf zulässige Arbeitsdokumente. Das Sprachmodell wird dadurch nicht automatisch neu trainiert. Der Datenzugriff hängt von Identität, Berechtigungen, verfügbaren Quellen und Produktfunktionen ab. Ein Treffer kann veraltet oder missverständlich sein. Deshalb sind Belegstellen und Zugriffsrechte zu prüfen.',
+    keyTakeaways: [
+      'Grounding nutzt zusätzlichen Kontext.',
+      'Zugriff folgt Berechtigungen.',
+      'Mehr Quellen bedeuten nicht immer bessere Qualität.',
+      'Belegstellen müssen geprüft werden.',
+    ],
+    practicalExample: {
+      title: 'Quellenzugriff bei einem Agenten',
+      origin: 'kika_demonstration',
+      description:
+        'Im Rahmen der Agentenvorstellung wurde erläutert, wie bereitgestellte Wissensquellen die Antworten beeinflussen und wie Freigaben den Zugriff begrenzen.',
+      workflow: [
+        'Zulässige Quelle auswählen.',
+        'Frage mit Quellenbezug stellen.',
+        'Antwort und Zugriffsrechte prüfen.',
+      ],
+      learningValue:
+        'Zeigt, dass gezielte, berechtigte Quellen bessere und sicherere Antworten liefern.',
+    },
+    exercise: {
+      title: 'Zwei erfundene Richtlinien vergleichen',
+      origin: 'didactic_new',
+      instructions: [
+        'Schreibe zwei kurze widersprüchliche Testtexte über eine fiktive Bibliothek.',
+        'Gib beide als Kontext vor.',
+        'Fordere eine Antwort mit Quellenhinweis.',
+        'Kennzeichne den Widerspruch.',
+      ],
+      examplePrompt:
+        'Antworte nur anhand der zwei bereitgestellten fiktiven Texte. Nenne zu jeder Aussage die Quelle. Bei Widersprüchen sage ausdrücklich, dass keine eindeutige Antwort möglich ist.',
+      expectedResult:
+        'Eine Antwort mit Quellenbezug und sichtbar markiertem Widerspruch.',
+    },
+    knowledgeQuestions: [
+      {
+        question: 'Was bedeutet Grounding?',
+        options: [
+          'Daten löschen',
+          'Antworten auf Kontext stützen',
+          'Lizenzen vergeben',
+          'Ein Modell neu trainieren',
+        ],
+        correctIndex: 1,
+        explanation: 'Zusätzliche Quellen dienen als Kontext.',
+      },
+      {
+        question: 'Was steuert Arbeitsdatenzugriff?',
+        options: [
+          'Nur Promptlänge',
+          'Nur Dateigröße',
+          'Berechtigungen und Produktkontext',
+          'Nur Sprache',
+        ],
+        correctIndex: 2,
+        explanation: 'Zugriff ist an Rechte gebunden.',
+      },
+      {
+        question: 'Was bei widersprüchlichen Quellen?',
+        options: [
+          'Eine Version erfinden',
+          'Alles zusammenführen',
+          'Belege ignorieren',
+          'Widerspruch nennen',
+        ],
+        correctIndex: 3,
+        explanation: 'Ein Widerspruch muss sichtbar bleiben.',
+      },
+    ],
+    commonErrors: [
+      'Freigaben mit Suchbarkeit verwechseln.',
+      'Quellen als garantiert aktuell betrachten.',
+      'Vertrauliche Texte unkontrolliert teilen.',
+    ],
+    limitations: [
+      'Zugriffsrechte können sich ändern.',
+      'Nicht jede Quelle ist indexiert oder unterstützt.',
+      'Grounding verhindert Halluzinationen nicht vollständig.',
+    ],
+    publicLearningResources: [
+      {
+        title: 'Überblick über Copilot und Grounding',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-overview',
+      },
+      {
+        title: 'Datenzugriff und Datenschutzarchitektur',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/microsoft-365/copilot/architecture-data-protection-auditing',
+      },
+    ],
+    reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
+    reviewNotes: 'Grounding- und Berechtigungsprinzipien durch Microsoft Learn belegt.',
+  },
+  {
+    id: 'KIKA-005',
+    title: 'Halluzinationen und Faktenprüfung',
+    category: 'Qualitätssicherung',
+    level: 'Einsteiger',
+    estimatedMinutes: 15,
+    learningObjective:
+      'Unbelegte KI-Aussagen erkennen und systematisch prüfen.',
+    explanation:
+      'Eine Halluzination ist eine von der KI erzeugte, sachlich falsche oder unbelegte Aussage. Auch erfundene Zitate und Quellen sind möglich. Prüfe besonders Zahlen, Termine, Zitate und Entscheidungen gegen verlässliche Originalquellen. Wenn eine Information fehlt, sollte das Ergebnis die Lücke benennen statt eine plausible Ergänzung zu erfinden.',
+    keyTakeaways: [
+      'Plausibilität ist kein Beweis.',
+      'Originalquellen haben Vorrang.',
+      'Unbekannte Angaben markieren.',
+      'Zitate und Zahlen gezielt gegenprüfen.',
+    ],
+    practicalExample: {
+      title: 'Agentenantwort mit bekanntem Fall vergleichen',
+      origin: 'kika_demonstration',
+      description:
+        'In einem Workshop wurde empfohlen, Agenten mit einem bekannten richtigen Ergebnis zu testen und Fehler vor der Weiterverwendung zu korrigieren.',
+      workflow: [
+        'Bekannten Testfall wählen.',
+        'Antwort erzeugen.',
+        'Behauptungen gegen Ausgangstext prüfen.',
+        'Abweichungen korrigieren.',
+      ],
+      learningValue:
+        'Trainiert den kritischen Blick auf vermeintlich perfekte KI-Texte.',
+    },
+    exercise: {
+      title: 'Faktencheck mit fiktiver Quelle',
+      origin: 'didactic_new',
+      instructions: [
+        'Nutze einen kurzen selbst geschriebenen Text mit zwei Fakten.',
+        'Lass Copilot fünf Aussagen dazu erzeugen.',
+        'Markiere alles, was nicht aus dem Text folgt.',
+        'Fordere eine korrigierte Version.',
+      ],
+      examplePrompt:
+        'Extrahiere ausschließlich belegte Aussagen aus dem beigefügten fiktiven Text. Zitiere jeweils die passende Stelle. Wenn Angaben fehlen, schreibe nicht belegt.',
+      expectedResult:
+        'Eine Liste belegter Aussagen ohne erfundene Ergänzungen.',
+    },
+    knowledgeQuestions: [
+      {
+        question: 'Was ist eine Halluzination?',
+        options: [
+          'Eine sichere Quelle',
+          'Eine erfundene oder falsche KI-Aussage',
+          'Ein Dateiformat',
+          'Eine Lizenz',
+        ],
+        correctIndex: 1,
+        explanation: 'KI kann unbelegte Inhalte erzeugen.',
+      },
+      {
+        question: 'Wie Zahlen prüfen?',
+        options: [
+          'Nach Gefühl',
+          'Nur auf Stil achten',
+          'Gegen Originalquelle abgleichen',
+          'Immer runden',
+        ],
+        correctIndex: 2,
+        explanation: 'Zahlen müssen belegbar sein.',
+      },
+      {
+        question: 'Was bei fehlendem Beleg?',
+        options: [
+          'Raten',
+          'Ausdenken',
+          'Verstecken',
+          'Als unbelegt markieren',
+        ],
+        correctIndex: 3,
+        explanation: 'Nicht belegte Aussagen dürfen nicht als Fakten erscheinen.',
+      },
+    ],
+    commonErrors: [
+      'Fiktive Quellen für echt halten.',
+      'Zitate nicht prüfen.',
+      'Eine überzeugende Formulierung als Bestätigung ansehen.',
+    ],
+    limitations: [
+      'Auch Quellen können Fehler enthalten.',
+      'Automatische Quellenverweise können ungenau sein.',
+      'Keine Methode garantiert absolute Fehlerfreiheit.',
+    ],
+    publicLearningResources: [
+      {
+        title: 'Kritischer Umgang mit generativer KI',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/training/modules/intro-generative-ai-explore-basics/',
+      },
+      {
+        title: 'Generative KI und ihre Grenzen',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/training/modules/fundamentals-generative-ai/',
+      },
+    ],
+    reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
+    reviewNotes: 'Faktenprüfung aus Workshop-Methodik abgeleitet.',
+  },
+  {
+    id: 'KIKA-011',
+    title: 'Copilot in PowerPoint',
+    category: 'Präsentationen',
+    level: 'Fortgeschritten',
+    estimatedMinutes: 15,
+    learningObjective:
+      'Copilot für Präsentationsentwürfe nutzen und Inhalt sowie Gestaltung prüfen.',
+    explanation:
+      'Copilot kann je nach Lizenz und Produktoberfläche Präsentationen entwerfen, Folien ergänzen und Inhalte überarbeiten. Gute Ergebnisse benötigen klare Zielgruppe, Gliederung, Quellen und Gestaltungsregeln. Automatisch erzeugte Folien und Sprechhinweise können voneinander abweichen. Vor einer Weitergabe sind Zahlen, Aussagen, Layout und Rechte an Bildern zu prüfen.',
+    keyTakeaways: [
+      'Zielgruppe und Kernaussage festlegen.',
+      'Präsentation in kleinen Schritten verbessern.',
+      'Vorlagen gezielt verwenden.',
+      'Sprechhinweise und Folien abgleichen.',
+    ],
+    practicalExample: {
+      title: 'Präsentation iterativ verbessern',
+      origin: 'kika_demonstration',
+      description:
+        'Eine Sitzung diskutierte schwache Präsentationsentwürfe aus Notizbüchern und bessere Ergebnisse nach konkreteren, schrittweisen Anweisungen.',
+      workflow: [
+        'Entwurf beurteilen.',
+        'Inhalt und Gestaltung getrennt spezifizieren.',
+        'Überarbeitete Fassung prüfen.',
+      ],
+      learningValue:
+        'Zeigt, dass schrittweise Spezifikation von Inhalt und Layout deutlich bessere Folien liefert.',
+    },
+    exercise: {
+      title: 'Vier Folien für einen erfundenen Workshop',
+      origin: 'didactic_new',
+      instructions: [
+        'Definiere Titel, Lernziel und drei Kernaussagen.',
+        'Bitte um eine Gliederung mit vier Folien.',
+        'Prüfe jede Aussage.',
+        'Überarbeite unklare Folientexte.',
+      ],
+      examplePrompt:
+        'Erstelle eine Gliederung für vier Folien zu einem fiktiven Workshop über gute KI-Fragen. Je Folie: Titel, maximal drei Stichpunkte und kurze Sprechhinweise. Keine erfundenen Zahlen.',
+      expectedResult:
+        'Vier logisch aufeinander aufbauende Folienentwürfe mit passenden Sprechhinweisen.',
+    },
+    knowledgeQuestions: [
+      {
+        question: 'Was verbessert eine Präsentationsanweisung?',
+        options: [
+          'Nur ein langer Titel',
+          'Zielgruppe und Struktur',
+          'Nur eine Farbe',
+          'Keine Prüfung',
+        ],
+        correctIndex: 1,
+        explanation: 'Klare Vorgaben steuern den Entwurf.',
+      },
+      {
+        question: 'Was muss geprüft werden?',
+        options: [
+          'Nur die Dateigröße',
+          'Nur die Animation',
+          'Inhalt, Layout und Sprechhinweise',
+          'Nur die Anzahl',
+        ],
+        correctIndex: 2,
+        explanation: 'Mehrere Ebenen können fehlerhaft sein.',
+      },
+      {
+        question: 'Sind alle PowerPoint-Copilot-Funktionen überall verfügbar?',
+        options: [
+          'Ja',
+          'Immer ohne Lizenz',
+          'Nur offline',
+          'Nein, abhängig von Umgebung und Lizenz',
+        ],
+        correctIndex: 3,
+        explanation: 'Funktionen unterscheiden sich nach Lizenz und Rollout.',
+      },
+    ],
+    commonErrors: [
+      'Vage Gestaltungsanweisungen.',
+      'Sprechhinweise ungeprüft übernehmen.',
+      'Erfundene Zahlen auf Folien verwenden.',
+    ],
+    limitations: [
+      'Funktionen und Vorlagenunterstützung variieren.',
+      'KI kann unpassende Bilder oder Layouts vorschlagen.',
+      'Nicht jeder Entwurf entspricht einer Corporate-Design-Vorgabe.',
+    ],
+    publicLearningResources: [
+      {
+        title: 'Präsentation in PowerPoint erstellen',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/create-a-presentation-in-powerpoint-422250f8-5721-4cea-92cc-202fa7b89617',
+      },
+      {
+        title: 'PowerPoint-Agent in Copilot verwenden',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/365-copilot-app/get-started-with-word-excel-and-powerpoint-agents-in-microsoft-365-copilot',
+      },
+    ],
+    reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
+    reviewNotes:
+      'PowerPoint-Grundfunktionen über Microsoft Support belegt.',
+  },
+  {
+    id: 'KIKA-021',
+    title: 'Copilot Studio',
+    category: 'Agentenentwicklung',
+    level: 'Fortgeschritten',
+    estimatedMinutes: 20,
+    learningObjective:
+      'Ein Agentenprojekt mit Wissensquellen, Werkzeugen und Tests planen.',
+    explanation:
+      'Copilot Studio ist eine Entwicklungsumgebung für KI-Agenten. Agenten können Anweisungen, Wissensquellen, Themen, Werkzeuge und Workflows kombinieren. Vor der Entwicklung müssen Aufgabe, Berechtigungen und gewünschte Aktionen feststehen. Verschiedene Agentenarchitekturen und Lizenzen bieten unterschiedliche Funktionen. Ein Agent wird vor der Veröffentlichung getestet und kontrolliert.',
+    keyTakeaways: [
+      'Ziel vor dem Bau definieren.',
+      'Wissensquellen und Werkzeuge trennen.',
+      'Aktionen brauchen Berechtigungen.',
+      'Testen vor Veröffentlichen.',
+      'Kosten und Governance berücksichtigen.',
+    ],
+    practicalExample: {
+      title: 'Erweiterte Agentenfunktionen vorstellen',
+      origin: 'kika_demonstration',
+      description:
+        'Eine Sitzung zeigte die Abgrenzung einfacher Agenten von erweiterten Funktionen wie Werkzeugen, Integrationen und Tests in Copilot Studio.',
+      workflow: [
+        'Anwendungsfall festlegen.',
+        'Wissen und Aktionen unterscheiden.',
+        'Testmöglichkeiten erläutern.',
+      ],
+      learningValue:
+        'Hilft bei der Entscheidung, wann Agent Builder reicht und wann Copilot Studio sinnvoll wird.',
+    },
+    exercise: {
+      title: 'Lernagent ohne echte Daten entwerfen',
+      origin: 'didactic_new',
+      instructions: [
+        'Beschreibe einen Agenten für fiktive Schulungsfragen.',
+        'Lege drei erlaubte Themen fest.',
+        'Definiere, was bei unbekannten Fragen geschehen soll.',
+        'Plane drei Testfälle.',
+        'Führe keine Veröffentlichung durch.',
+      ],
+      examplePrompt:
+        'Entwirf die Anweisungen für einen Lernagenten zu drei fiktiven Schulungsthemen. Verwende nur bereitgestellte Texte, nenne Belege und sage bei fehlendem Wissen offen Bescheid.',
+      expectedResult:
+        'Ein Agentenentwurf mit Ziel, Regeln, Quellen und drei Testfällen.',
+    },
+    knowledgeQuestions: [
+      {
+        question: 'Wofür dient Copilot Studio?',
+        options: [
+          'Nur E-Mails lesen',
+          'Agenten entwickeln und verwalten',
+          'Nur Folien färben',
+          'Nur Kalender anzeigen',
+        ],
+        correctIndex: 1,
+        explanation: 'Copilot Studio dient der Agentenentwicklung.',
+      },
+      {
+        question: 'Was braucht eine Aktion?',
+        options: [
+          'Nur einen Namen',
+          'Nur ein Bild',
+          'Werkzeug und Berechtigung',
+          'Nur eine längere Antwort',
+        ],
+        correctIndex: 2,
+        explanation: 'Aktionen benötigen passende Funktionen und Rechte.',
+      },
+      {
+        question: 'Was vor der Veröffentlichung?',
+        options: [
+          'Alle Tests überspringen',
+          'Zugriffe öffnen',
+          'Kosten ignorieren',
+          'Funktion und Sicherheit prüfen',
+        ],
+        correctIndex: 3,
+        explanation: 'Vor der Freigabe müssen Ergebnisse und Rechte kontrolliert werden.',
+      },
+    ],
+    commonErrors: [
+      'Agent ohne klares Ziel erstellen.',
+      'Alle Quellen ungeprüft verbinden.',
+      'Tests und Kosten ignorieren.',
+    ],
+    limitations: [
+      'Funktionen hängen von Agentenarchitektur und Lizenz ab.',
+      'Workflows können zusätzliche Konfiguration benötigen.',
+      'Unkontrollierte Aktionen bergen Risiken.',
+    ],
+    publicLearningResources: [
+      {
+        title: 'Copilot Studio Agentenübersicht',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-overview',
+      },
+      {
+        title: 'Neuen Agenten erstellen',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/build-new-agent',
+      },
+      {
+        title: 'Agenten erstellen und testen',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-get-started',
+      },
+    ],
+    reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
+    reviewNotes:
+      'Funktionen anhand öffentlicher Microsoft-Learn-Dokumentation beschrieben.',
+  },
+  {
+    id: 'KIKA-024',
+    title: 'Praxisbeispiele und Anwendungsfälle',
+    category: 'Praxislabor',
+    level: 'Fortgeschritten',
+    estimatedMinutes: 20,
+    learningObjective:
+      'Geeignete KI-Anwendungsfälle erkennen und anhand klarer Kriterien bewerten.',
+    explanation:
+      'Ein guter KI-Anwendungsfall hat ein verständliches Ziel, wiederkehrende Arbeitsschritte, geeignete Eingaben und überprüfbare Ergebnisse. In den Sitzungen wurden unter anderem ein Lernagent, Meetingvorbereitung, ein Fragenkatalog für ein Erstgespräch und schrittweise entwickelte Automatisierungsideen behandelt. Die Beispiele sind hier auf allgemeine Muster reduziert.',
+    keyTakeaways: [
+      'Wiederkehrende Aufgaben bevorzugen.',
+      'Zuerst Problem und Ergebnis klären.',
+      'Anforderungsaufnahme und Lösungsentwurf trennen.',
+      'Mit fiktiven Daten testen.',
+      'Nutzen und Risiken prüfen.',
+    ],
+    practicalExample: {
+      title: 'Fragenkatalog für ein Erstgespräch',
+      origin: 'kika_demonstration',
+      description:
+        'Ein Agent wurde anhand einer anonymisierten Anforderung entwickelt, um vor einem Lösungsvorschlag zunächst die wichtigsten Verständnisfragen zu sammeln.',
+      workflow: [
+        'Ausgangsproblem beschreiben.',
+        'Nur offene Verständnisfragen ableiten.',
+        'Bereits beantwortete Fragen entfernen.',
+        'Lösungsentwurf zurückstellen.',
+      ],
+      learningValue:
+        'Zeigt, wie strukturierte Vorab-Klärung typische Fehlstarts in Projekten verhindert.',
+    },
+    exercise: {
+      title: 'Drei Ideen vergleichen',
+      origin: 'didactic_new',
+      instructions: [
+        'Betrachte einen Lernagenten, eine einmalige Übersetzung und einen regelmäßigen Meetingüberblick.',
+        'Bewerte Häufigkeit, Datenbedarf und Prüfbarkeit.',
+        'Wähle einen Fall und definiere eine Erfolgskontrolle.',
+      ],
+      examplePrompt:
+        'Bewerte diese drei fiktiven KI-Ideen nach Wiederholbarkeit, Datenrisiko, erwartbarem Nutzen und Testbarkeit. Gib keine personenbezogenen Beispiele aus.',
+      expectedResult:
+        'Eine begründete Priorisierung mit einem sicheren ersten Testfall.',
+    },
+    knowledgeQuestions: [
+      {
+        question: 'Was ist ein guter Startpunkt?',
+        options: [
+          'Unklare Großlösung',
+          'Wiederkehrende klar definierte Aufgabe',
+          'Alle Daten gleichzeitig',
+          'Ohne Test',
+        ],
+        correctIndex: 1,
+        explanation: 'Klare wiederkehrende Aufgaben sind gut prüfbar.',
+      },
+      {
+        question: 'Was kommt vor dem Lösungsdesign?',
+        options: [
+          'Sofort programmieren',
+          'Alle Tools kaufen',
+          'Problem und Anforderungen klären',
+          'Sofort veröffentlichen',
+        ],
+        correctIndex: 2,
+        explanation: 'Erst das Problem verstehen.',
+      },
+      {
+        question: 'Wie Originalbeispiele öffentlich verwenden?',
+        options: [
+          'Vollständig kopieren',
+          'Mit Namen versehen',
+          'Mit Originaldaten zeigen',
+          'Anonymisieren und Freigabe prüfen',
+        ],
+        correctIndex: 3,
+        explanation: 'Öffentliche Beispiele müssen datensparsam sein.',
+      },
+    ],
+    commonErrors: [
+      'Lösung vor Problemverständnis festlegen.',
+      'Einmalige Fälle unnötig automatisieren.',
+      'Originaldaten in Übungen übernehmen.',
+    ],
+    limitations: [
+      'Nicht jeder Fall lohnt einen Agenten.',
+      'Nutzen muss praktisch geprüft werden.',
+      'Einige Sitzungsbeispiele waren Diskussionen statt Live-Demonstrationen.',
+    ],
+    publicLearningResources: [
+      {
+        title: 'KI und Agenten verstehen',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/training/modules/fundamentals-generative-ai/',
+      },
+      {
+        title: 'Copilot Studio Agentenübersicht',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-overview',
+      },
+    ],
+    reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
+    reviewNotes: 'Ausschließlich anonymisierte Muster ohne interne Falldaten.',
+  },
+  {
+    id: 'KIKA-028',
+    title: 'Automatisierte Arbeitsabläufe',
+    category: 'Automatisierung',
+    level: 'Fortgeschritten',
+    estimatedMinutes: 18,
+    learningObjective:
+      'Zwischen KI-Antworten und automatischen Aktionen unterscheiden und einen sicheren Ablauf entwerfen.',
+    explanation:
+      'Ein automatisierter Arbeitsablauf verbindet Auslöser, Eingaben, Regeln, Aktionen und Prüfungen. Ein KI-Agent kann Informationen vorbereiten oder geeignete Werkzeuge aufrufen. Eine tatsächliche Aktion, etwa eine Nachricht zu versenden, braucht passende technische Berechtigungen. Kritische Schritte sollten eine Bestätigung verlangen. Vor der Nutzung müssen Fehlerpfade, Kosten und Protokollierung bedacht werden.',
+    keyTakeaways: [
+      'Antwort und Aktion unterscheiden.',
+      'Auslöser und Eingaben definieren.',
+      'Berechtigungen begrenzen.',
+      'Bestätigung vor wichtigen Aktionen.',
+      'Fehlerfälle testen.',
+    ],
+    practicalExample: {
+      title: 'Kontextbezogene Nachrichtenbearbeitung diskutieren',
+      origin: 'didactic_new',
+      description:
+        'Eine Sitzung besprach, ob ein Agent Nachrichten nach Inhalt sortieren und mit erweiterten Werkzeugen Aktionen auslösen könnte. Die konkrete Umsetzung wurde als Prüfaufgabe behandelt, nicht als erfolgreich demonstrierte Automatisierung.',
+      workflow: [
+        'Anforderung aufnehmen.',
+        'Notwendige Werkzeuge bestimmen.',
+        'Berechtigungen und Freigabe klären.',
+      ],
+      learningValue:
+        'Betont die Bedeutung menschlicher Freigabepunkte vor automatisierten Aktionen.',
+    },
+    exercise: {
+      title: 'Sicheren Freigabeprozess skizzieren',
+      origin: 'didactic_new',
+      instructions: [
+        'Entwirf einen Ablauf für fiktive Schulungsanmeldungen.',
+        'Lege Auslöser, Datenfelder und Prüfschritt fest.',
+        'Baue eine menschliche Freigabe vor der Bestätigung ein.',
+        'Notiere Fehlerfälle und Abbruchbedingungen.',
+      ],
+      examplePrompt:
+        'Erstelle einen Ablaufplan in Textform für fiktive Schulungsanmeldungen: Eingang, Prüfung, menschliche Freigabe, Bestätigung. Keine echten Nachrichten versenden und keine persönlichen Daten verwenden.',
+      expectedResult:
+        'Ein nachvollziehbarer Ablauf mit Freigabepunkt und Fehlerbehandlung.',
+    },
+    knowledgeQuestions: [
+      {
+        question: 'Was ist ein Workflow-Auslöser?',
+        options: [
+          'Ein Folientitel',
+          'Ein Ereignis, das einen Ablauf startet',
+          'Ein Passwort',
+          'Ein Sprachmodell',
+        ],
+        correctIndex: 1,
+        explanation: 'Ein Trigger startet den Prozess.',
+      },
+      {
+        question: 'Was braucht eine externe Aktion?',
+        options: [
+          'Nur einen Prompt',
+          'Nur ein Emoji',
+          'Passendes Werkzeug und Rechte',
+          'Nur eine Datei',
+        ],
+        correctIndex: 2,
+        explanation: 'Aktionen sind technisch und rechtlich begrenzt.',
+      },
+      {
+        question: 'Was ist bei wichtigen Aktionen sinnvoll?',
+        options: [
+          'Automatisch alles senden',
+          'Tests überspringen',
+          'Rechte ausweiten',
+          'Menschliche Bestätigung',
+        ],
+        correctIndex: 3,
+        explanation: 'Eine Freigabe reduziert Fehlaktionen.',
+      },
+    ],
+    commonErrors: [
+      'KI-Antwort als ausgeführte Aktion behandeln.',
+      'Fehlerfälle ignorieren.',
+      'Unnötige Berechtigungen vergeben.',
+    ],
+    limitations: [
+      'Automatisierung kann zusätzliche Lizenzen oder Kosten verursachen.',
+      'Einige Integrationen sind nicht in jeder Umgebung verfügbar.',
+      'Die diskutierte Nachrichtenautomatisierung war nicht abschließend bestätigt.',
+    ],
+    publicLearningResources: [
+      {
+        title: 'Copilot Studio Workflows',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/',
+      },
+      {
+        title: 'Agenten und Automatisierung',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-overview',
+      },
+      {
+        title: 'Agenten mit Werkzeugen erstellen',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/build-new-agent',
+      },
+    ],
+    reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
+    reviewNotes:
+      'Sicherheits- und Freigabeprinzipien für automatisierte Abläufe ohne interne Falldaten.',
+  },
 ];

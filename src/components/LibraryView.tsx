@@ -46,16 +46,18 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
 
   const filteredModules = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return KNOWLEDGE_MODULES.filter((mod) => {
-      if (levelFilter !== 'Alle' && mod.level !== levelFilter) return false;
-      if (!q) return true;
-      return (
-        mod.title.toLowerCase().includes(q) ||
-        mod.category.toLowerCase().includes(q) ||
-        mod.explanation.toLowerCase().includes(q) ||
-        mod.id.toLowerCase().includes(q)
-      );
-    });
+    return [...KNOWLEDGE_MODULES]
+      .sort((a, b) => a.id.localeCompare(b.id))
+      .filter((mod) => {
+        if (levelFilter !== 'Alle' && mod.level !== levelFilter) return false;
+        if (!q) return true;
+        return (
+          mod.title.toLowerCase().includes(q) ||
+          mod.category.toLowerCase().includes(q) ||
+          mod.explanation.toLowerCase().includes(q) ||
+          mod.id.toLowerCase().includes(q)
+        );
+      });
   }, [searchQuery, levelFilter]);
 
   const activeModule: KnowledgeModule | null =
