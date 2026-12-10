@@ -21,13 +21,15 @@ describe('App Integration', () => {
     render(<App />);
 
     await user.click(screen.getByRole('button', { name: /Werkzeug finden/i }));
-    await user.click(screen.getByText(/Ich arbeite hauptsächlich allein\./i));
-    await user.click(screen.getByText(/Chats und Aufgaben organisieren\./i));
+    await user.click(
+      screen.getByText(/Laufendes Thema mit Dateien, Chats & Regeln organisieren/i)
+    );
+    await user.click(screen.getByText(/Nur ich allein \(dauerhaft privat\)/i));
 
     expect(screen.getByText(/Empfohlenes Werkzeug/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Copilot-Projekt' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Neu starten/i }));
-    expect(screen.getByText(/Frage 1: Wie möchtest du arbeiten\?/i)).toBeInTheDocument();
+    expect(screen.getByText(/Was möchtest du konkret erreichen\?/i)).toBeInTheDocument();
   });
 });

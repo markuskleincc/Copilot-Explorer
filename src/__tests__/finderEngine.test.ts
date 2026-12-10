@@ -1,64 +1,71 @@
 import { describe, expect, it } from 'vitest';
 import {
   evaluateFinder,
+  getRefinementPrompt,
   getTotalSteps,
-  needsSharingQuestion,
-  PRIMARY_GOAL_OPTIONS,
-  WORK_MODE_OPTIONS,
+  needsRefinementQuestion,
+  TASK_OPTIONS,
 } from '../logic/finderEngine';
 
-describe('finderEngine', () => {
+describe('finderEngine (Task-First)', () => {
   it('liefert null bei fehlenden Antworten', () => {
     expect(evaluateFinder({})).toBeNull();
-    expect(evaluateFinder({ workMode: 'solo' })).toBeNull();
-    expect(evaluateFinder({ workMode: 'solo', primaryGoal: 'analyze_docs' })).toBeNull();
+    expect(evaluateFinder({ task: 'organize_workstream' })).toBeNull();
+    expect(evaluateFinder({ task: 'build_automation' })).toBeNull();
   });
 
-  it('überspringt Frage 3 bei team-Arbeitsweise', () => {
-    expect(
-      needsSharingQuestion({ workMode: 'team', primaryGoal: 'coedit_docs' })
-    ).toBe(false);
-    expect(getTotalSteps({ workMode: 'team', primaryGoal: 'coedit_docs' })).toBe(2);
+  it('überspringt Frage 2 bei eindeutigen Aufgaben (z. B. Tabellen auswerten)', () => {
+    expect(needsRefinementQuestion({ task: 'analyze_data' })).toBe(false);
+    expect(getTotalSteps({ task: 'analyze_data' })).toBe(1);
+    expect(evaluateFinder({ task: 'analyze_data' })?.recommendedTool).toContain(
+      'Analyst Agent'
+    );
   });
 
-  it('erzeugt für alle 18 Basis-Kombinationen eine gültige deterministische Empfehlung', () => {
-    for (const wm of WORK_MODE_OPTIONS) {
-      for (const pg of PRIMARY_GOAL_OPTIONS) {
-        const base = { workMode: wm.value, primaryGoal: pg.value };
-        const answers = needsSharingQuestion(base)
-          ? { ...base, sharingIntent: 'share_later' as const }
-          : base;
-
-        const result1 = evaluateFinder(answers);
-        const result2 = evaluateFinder(answers);
-
-        expect(result1).not.toBeNull();
-        expect(result1).toEqual(result2);
-        expect(result1?.recommendedTool.length).toBeGreaterThan(0);
+  it('erzeugt für alle Aufgaben und Verfeinerungen gültige deterministische Empfehlungen', () => {
+    for (const taskOpt of TASK_OPTIONS) {
+      const refinement = getRefinementPrompt(taskOpt.value);
+      if (!refinement) {
+        const res = evaluateFinder({ task: taskOpt.value });
+        expect(res).not.toBeNull();
+        expect(res?.recommendedTool.length).toBeGreaterThan(0);
+      } else {
+        for (const refOpt of refinement.options) {
+          const res1 = evaluateFinder({
+            task: taskOpt.value,
+            refinement: refOpt.value,
+          });
+          const res2 = evaluateFinder({
+            task: taskOpt.value,
+            refinement: refOpt.value,
+          });
+          expect(res1).not.toBeNull();
+          expect(res1).toEqual(res2);
+        }
       }
     }
   });
 
-  it('empfiehlt Copilot-Projekt bei rein persönlicher Arbeit', () => {
-    const res = evaluateFinder({
-      workMode: 'solo',
-      primaryGoal: 'organize_chats',
-    });
-    expect(res?.recommendedTool).toBe('Copilot-Projekt');
+  it('empfiehlt Agent Builder vs. Copilot Studio je nach Integrationsbedarf', () => {
+    expect(
+      evaluateFinder({
+        task: 'build_automation',
+        refinement: 'm365_knowledge_agent',
+      })?.recommendedTool
+    ).toBe('Agent Builder');
+
+    expect(
+      evaluateFinder({
+        task: 'build_automation',
+        refinement: 'external_workflow_agent',
+      })?.recommendedTool
+    ).toBe('Copilot Studio');
   });
 
-  it('empfiehlt Copilot Workspace bei Teamarbeit', () => {
+  it('empfiehlt Kombination bei hybridem Arbeitsbereich', () => {
     const res = evaluateFinder({
-      workMode: 'team',
-      primaryGoal: 'coedit_docs',
-    });
-    expect(res?.recommendedTool).toBe('Copilot Workspace');
-  });
-
-  it('empfiehlt Kombination bei hybridem Workflow mit späterer Übergabe', () => {
-    const res = evaluateFinder({
-      workMode: 'hybrid',
-      primaryGoal: 'develop_concept',
+      task: 'organize_workstream',
+      refinement: 'hybrid_handover',
     });
     expect(res?.isCombination).toBe(true);
     expect(res?.toolIds).toEqual(['projects', 'workspaces']);

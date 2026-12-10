@@ -57,22 +57,28 @@ export interface ProductInfo {
   relatedLibraryId?: string;
 }
 
-export type WorkMode = 'solo' | 'team' | 'hybrid';
+export type FinderTask =
+  | 'capture_share'
+  | 'research_sources'
+  | 'analyze_data'
+  | 'organize_workstream'
+  | 'build_automation'
+  | 'delegate_tasks'
+  | 'meeting_workflow';
 
-export type PrimaryGoal =
-  | 'organize_chats'
-  | 'analyze_docs'
-  | 'coedit_docs'
-  | 'develop_concept'
-  | 'collect_knowledge'
-  | 'recurring_tasks';
-
-export type SharingIntent = 'stay_private' | 'share_later' | 'team_collab';
+export type FinderRefinement =
+  | 'solo_private'
+  | 'team_shared'
+  | 'hybrid_handover'
+  | 'm365_knowledge_agent'
+  | 'external_workflow_agent'
+  | 'reusable_skill'
+  | 'deep_research'
+  | 'strict_sources';
 
 export interface FinderAnswers {
-  workMode?: WorkMode;
-  primaryGoal?: PrimaryGoal;
-  sharingIntent?: SharingIntent;
+  task?: FinderTask;
+  refinement?: FinderRefinement;
 }
 
 export interface FinderOption<T extends string> {
@@ -82,7 +88,7 @@ export interface FinderOption<T extends string> {
 }
 
 export interface FinderAlternative {
-  toolId: ToolId | 'combination';
+  toolId: CatalogToolId | 'combination';
   name: string;
   reason: string;
 }
@@ -90,7 +96,7 @@ export interface FinderAlternative {
 export interface FinderRecommendation {
   id: string;
   recommendedTool: string;
-  toolIds: ToolId[];
+  toolIds: CatalogToolId[];
   isCombination: boolean;
   reasoning: string;
   practiceExample: string;

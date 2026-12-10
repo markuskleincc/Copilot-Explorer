@@ -12,18 +12,16 @@ import { useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   evaluateFinder,
+  getRefinementPrompt,
   getTotalSteps,
-  needsSharingQuestion,
-  PRIMARY_GOAL_OPTIONS,
-  SHARING_INTENT_OPTIONS,
-  WORK_MODE_OPTIONS,
+  needsRefinementQuestion,
+  TASK_OPTIONS,
 } from '../logic/finderEngine';
 import type {
   AppSection,
   FinderAnswers,
-  PrimaryGoal,
-  SharingIntent,
-  WorkMode,
+  FinderRefinement,
+  FinderTask,
 } from '../types/domain';
 
 interface FinderViewProps {
@@ -36,52 +34,39 @@ export function FinderView({ onNavigate }: FinderViewProps) {
   const [step, setStep] = useState<number>(1);
 
   const totalSteps = getTotalSteps(answers);
+  const refinementPrompt = getRefinementPrompt(answers.task);
   const recommendation = evaluateFinder(answers);
 
-  const handleWorkMode = (workMode: WorkMode) => {
-    setAnswers({ workMode });
-    setStep(2);
-  };
-
-  const handlePrimaryGoal = (primaryGoal: PrimaryGoal) => {
-    const nextAnswers: FinderAnswers = {
-      workMode: answers.workMode,
-      primaryGoal,
-    };
+  const handleTaskSelect = (task: FinderTask) => {
+    const nextAnswers: FinderAnswers = { task };
     setAnswers(nextAnswers);
-    if (needsSharingQuestion(nextAnswers)) {
-      setStep(3);
-    } else {
+    if (needsRefinementQuestion(nextAnswers)) {
       setStep(2);
+    } else {
+      setStep(1);
     }
   };
 
-  const handleSharingIntent = (sharingIntent: SharingIntent) => {
+  const handleRefinementSelect = (refinement: FinderRefinement) => {
     setAnswers((prev) => ({
       ...prev,
-      sharingIntent,
+      refinement,
     }));
   };
 
   const handleBack = () => {
     if (recommendation) {
-      if (needsSharingQuestion(answers)) {
-        setAnswers((prev) => ({
-          workMode: prev.workMode,
-          primaryGoal: prev.primaryGoal,
-        }));
-        setStep(3);
-      } else {
-        setAnswers((prev) => ({ workMode: prev.workMode }));
+      if (needsRefinementQuestion(answers)) {
+        setAnswers({ task: answers.task });
         setStep(2);
+      } else {
+        setAnswers({});
+        setStep(1);
       }
       return;
     }
 
-    if (step === 3) {
-      setAnswers((prev) => ({ workMode: prev.workMode }));
-      setStep(2);
-    } else if (step === 2) {
+    if (step === 2) {
       setAnswers({});
       setStep(1);
     }
@@ -139,46 +124,18 @@ export function FinderView({ onNavigate }: FinderViewProps) {
           {step === 1 && (
             <div>
               <h2 className="text-xl font-bold text-[#10243D]">
-                {t.finder.q1Title}
+                Was möchtest du konkret erreichen?
               </h2>
-              <div className="mt-5 grid gap-4">
-                {WORK_MODE_OPTIONS.map((option) => (
-                  <button
-                    key={option.value}
-                    type="button"
-                    onClick={() => handleWorkMode(option.value)}
-                    className="group flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-[#F4F6F8] p-5 text-left transition hover:border-[#FF7900] hover:bg-white"
-                  >
-                    <div>
-                      <span className="block font-bold text-[#10243D]">
-                        {option.label}
-                      </span>
-                      <span className="mt-1 block text-sm text-[#5E6B78]">
-                        {option.description}
-                      </span>
-                    </div>
-                    <ArrowRight
-                      className="h-5 w-5 shrink-0 text-[#183B61] transition group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {step === 2 && (
-            <div>
-              <h2 className="text-xl font-bold text-[#10243D]">
-                {t.finder.q2Title}
-              </h2>
+              <p className="mt-1 text-sm text-[#5E6B78]">
+                Wähle deine Aufgabe – wir fragen nur dann nach, wenn es für die Werkzeugwahl entscheidend ist.
+              </p>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                {PRIMARY_GOAL_OPTIONS.map((option) => (
+                {TASK_OPTIONS.map((option) => (
                   <button
                     key={option.value}
                     type="button"
-                    onClick={() => handlePrimaryGoal(option.value)}
-                    className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-[#F4F6F8] p-4 text-left transition hover:border-[#FF7900] hover:bg-white"
+                    onClick={() => handleTaskSelect(option.value)}
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#F4F6F8] p-4 text-left transition hover:border-[#FF7900] hover:bg-white"
                   >
                     <div>
                       <span className="block font-bold text-[#10243D]">
@@ -188,23 +145,27 @@ export function FinderView({ onNavigate }: FinderViewProps) {
                         {option.description}
                       </span>
                     </div>
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0 text-[#183B61] transition group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </button>
                 ))}
               </div>
             </div>
           )}
 
-          {step === 3 && (
+          {step === 2 && refinementPrompt && (
             <div>
               <h2 className="text-xl font-bold text-[#10243D]">
-                {t.finder.q3Title}
+                {refinementPrompt.title}
               </h2>
               <div className="mt-5 grid gap-4">
-                {SHARING_INTENT_OPTIONS.map((option) => (
+                {refinementPrompt.options.map((option) => (
                   <button
                     key={option.value}
                     type="button"
-                    onClick={() => handleSharingIntent(option.value)}
+                    onClick={() => handleRefinementSelect(option.value)}
                     className="group flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-[#F4F6F8] p-5 text-left transition hover:border-[#FF7900] hover:bg-white"
                   >
                     <div>
@@ -262,18 +223,28 @@ export function FinderView({ onNavigate }: FinderViewProps) {
 
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             <div className="rounded-xl bg-[#F4F6F8] p-4">
-              <h3 className="text-sm font-bold text-[#10243D]">Passendes Praxisbeispiel</h3>
-              <p className="mt-1 text-sm text-[#172B45]">{recommendation.practiceExample}</p>
+              <h3 className="text-sm font-bold text-[#10243D]">
+                {t.finder.practiceExample}
+              </h3>
+              <p className="mt-1 text-sm text-[#172B45]">
+                {recommendation.practiceExample}
+              </p>
             </div>
             <div className="rounded-xl bg-[#F4F6F8] p-4">
-              <h3 className="text-sm font-bold text-[#10243D]">Konkreter nächster Schritt</h3>
-              <p className="mt-1 text-sm text-[#172B45]">{recommendation.nextStep}</p>
+              <h3 className="text-sm font-bold text-[#10243D]">
+                {t.finder.nextStep}
+              </h3>
+              <p className="mt-1 text-sm text-[#172B45]">
+                {recommendation.nextStep}
+              </p>
             </div>
           </div>
 
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             <div>
-              <h3 className="text-sm font-bold text-[#10243D]">Wichtigste Vorteile</h3>
+              <h3 className="text-sm font-bold text-[#10243D]">
+                {t.finder.advantages}
+              </h3>
               <ul className="mt-2 space-y-2 text-sm">
                 {recommendation.advantages.map((adv) => (
                   <li key={adv} className="flex items-start gap-2">
@@ -288,7 +259,9 @@ export function FinderView({ onNavigate }: FinderViewProps) {
             </div>
 
             <div>
-              <h3 className="text-sm font-bold text-[#10243D]">Bekannte Einschränkungen</h3>
+              <h3 className="text-sm font-bold text-[#10243D]">
+                {t.finder.limitations}
+              </h3>
               <ul className="mt-2 space-y-2 text-sm">
                 {recommendation.limitations.map((lim) => (
                   <li key={lim} className="flex items-start gap-2">
@@ -304,7 +277,9 @@ export function FinderView({ onNavigate }: FinderViewProps) {
           </div>
 
           <div className="mt-6">
-            <h3 className="text-sm font-bold text-[#10243D]">Voraussetzungen</h3>
+            <h3 className="text-sm font-bold text-[#10243D]">
+              {t.finder.prerequisites}
+            </h3>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#5E6B78]">
               {recommendation.prerequisites.map((req) => (
                 <li key={req}>{req}</li>
@@ -314,10 +289,13 @@ export function FinderView({ onNavigate }: FinderViewProps) {
 
           {recommendation.alternatives.length > 0 && (
             <div className="mt-6 rounded-xl border border-slate-200 p-4">
-              <h3 className="text-sm font-bold text-[#10243D]">Alternative im Blick</h3>
+              <h3 className="text-sm font-bold text-[#10243D]">
+                {t.finder.alternatives}
+              </h3>
               {recommendation.alternatives.map((alt) => (
                 <p key={alt.name} className="mt-1 text-sm text-[#5E6B78]">
-                  <strong className="text-[#10243D]">{alt.name}:</strong> {alt.reason}
+                  <strong className="text-[#10243D]">{alt.name}:</strong>{' '}
+                  {alt.reason}
                 </p>
               ))}
             </div>
