@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { KNOWLEDGE_MODULES } from '../data/knowledgeLibrary';
+import { useLanguage } from '../i18n/LanguageContext';
 import { shuffleArray } from '../logic/quizEngine';
 import type { KnowledgeLevel, KnowledgeModule } from '../types/domain';
 
@@ -51,6 +52,7 @@ const CURATED_TRACKS = [
 ];
 
 export function LibraryView({ initialModuleId }: LibraryViewProps) {
+  const { t } = useLanguage();
   const [selectedModuleId, setSelectedModuleId] = useState<string | null>(
     initialModuleId ?? null
   );
@@ -138,8 +140,14 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
           className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#10243D] hover:bg-slate-50"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Zurück zur Wissensbibliothek</span>
+          <span>{t.library.backToLibrary}</span>
         </button>
+
+        {t.library.deNotice && (
+          <div className="rounded-xl border border-[#183B61]/25 bg-white p-3 text-xs font-medium text-[#183B61]">
+            {t.library.deNotice}
+          </div>
+        )}
 
         {/* Kopfbereich */}
         <header className="rounded-2xl bg-[#10243D] p-6 text-white sm:p-8">
@@ -434,14 +442,19 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
-            KiKA-Wissensbibliothek · Nachschlagewerk
+            {t.library.eyebrow}
           </p>
           <h1 className="mt-1 text-3xl font-extrabold text-[#10243D]">
-            Copilot-Wissensbibliothek ({KNOWLEDGE_MODULES.length} Module)
+            {t.library.heading} ({KNOWLEDGE_MODULES.length})
           </h1>
           <p className="mt-2 text-sm text-[#5E6B78]">
-            Kompakte, öffentlich freigegebene Lerneinheiten mit Praxisbeispielen, Übungen und Kurz-Checks.
+            {t.library.subtitle}
           </p>
+          {t.library.deNotice && (
+            <p className="mt-2 text-xs font-medium text-[#183B61]">
+              {t.library.deNotice}
+            </p>
+          )}
         </div>
 
         <button
@@ -450,7 +463,7 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
           className="inline-flex items-center gap-2 self-start rounded-xl bg-[#FF7900] px-4 py-2.5 text-xs font-bold text-[#10243D] transition hover:bg-[#e56d00]"
         >
           <Shuffle className="h-4 w-4" aria-hidden="true" />
-          <span>Überraschungs-Modul öffnen</span>
+          <span>{t.library.randomBtn}</span>
         </button>
       </div>
 

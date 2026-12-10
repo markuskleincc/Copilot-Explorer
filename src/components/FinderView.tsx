@@ -9,6 +9,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { useState } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 import {
   evaluateFinder,
   getTotalSteps,
@@ -30,6 +31,7 @@ interface FinderViewProps {
 }
 
 export function FinderView({ onNavigate }: FinderViewProps) {
+  const { t } = useLanguage();
   const [answers, setAnswers] = useState<FinderAnswers>({});
   const [step, setStep] = useState<number>(1);
 
@@ -97,13 +99,13 @@ export function FinderView({ onNavigate }: FinderViewProps) {
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8">
         <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
-          Interaktiver Werkzeugfinder
+          {t.finder.eyebrow}
         </p>
         <h1 className="mt-1 text-3xl font-extrabold text-[#10243D]">
-          In maximal 3 Schritten zum passenden Copilot-Werkzeug
+          {t.finder.heading}
         </h1>
         <p className="mt-2 text-sm text-[#5E6B78]">
-          Deterministische Empfehlung ohne Zufallsantworten – basierend auf deiner Arbeitsweise und deinem Ziel.
+          {t.finder.subtitle}
         </p>
       </div>
 
@@ -112,8 +114,8 @@ export function FinderView({ onNavigate }: FinderViewProps) {
         <div className="flex items-center justify-between text-sm font-semibold text-[#10243D]">
           <span>
             {recommendation
-              ? 'Empfehlung ermittelt'
-              : `Schritt ${currentStepDisplay} von ${totalSteps}`}
+              ? t.finder.doneLabel
+              : `${t.finder.stepOf} ${currentStepDisplay} / ${totalSteps}`}
           </span>
           <span>{progressPercent} %</span>
         </div>
@@ -137,7 +139,7 @@ export function FinderView({ onNavigate }: FinderViewProps) {
           {step === 1 && (
             <div>
               <h2 className="text-xl font-bold text-[#10243D]">
-                Frage 1: Wie möchtest du arbeiten?
+                {t.finder.q1Title}
               </h2>
               <div className="mt-5 grid gap-4">
                 {WORK_MODE_OPTIONS.map((option) => (
@@ -168,7 +170,7 @@ export function FinderView({ onNavigate }: FinderViewProps) {
           {step === 2 && (
             <div>
               <h2 className="text-xl font-bold text-[#10243D]">
-                Frage 2: Was möchtest du hauptsächlich erreichen?
+                {t.finder.q2Title}
               </h2>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {PRIMARY_GOAL_OPTIONS.map((option) => (
@@ -195,7 +197,7 @@ export function FinderView({ onNavigate }: FinderViewProps) {
           {step === 3 && (
             <div>
               <h2 className="text-xl font-bold text-[#10243D]">
-                Frage 3: Sollen die Ergebnisse privat bleiben oder gemeinsam bearbeitet werden?
+                {t.finder.q3Title}
               </h2>
               <div className="mt-5 grid gap-4">
                 {SHARING_INTENT_OPTIONS.map((option) => (
@@ -231,7 +233,7 @@ export function FinderView({ onNavigate }: FinderViewProps) {
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#10243D] hover:bg-slate-50"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                <span>Zurück</span>
+                <span>{t.finder.back}</span>
               </button>
               <button
                 type="button"
@@ -239,7 +241,7 @@ export function FinderView({ onNavigate }: FinderViewProps) {
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#5E6B78] hover:text-[#10243D]"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>Neu starten</span>
+                <span>{t.finder.restart}</span>
               </button>
             </div>
           )}
@@ -248,7 +250,7 @@ export function FinderView({ onNavigate }: FinderViewProps) {
         <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <div className="border-b border-slate-200 pb-5">
             <span className="inline-block rounded-full bg-[#FF7900]/20 px-3 py-1 text-xs font-bold text-[#10243D]">
-              Empfohlenes Werkzeug
+              {t.finder.recommendedBadge}
             </span>
             <h2 className="mt-2 text-2xl font-extrabold text-[#10243D] sm:text-3xl">
               {recommendation.recommendedTool}
@@ -329,7 +331,7 @@ export function FinderView({ onNavigate }: FinderViewProps) {
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#10243D] hover:bg-slate-50"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                <span>Zurück</span>
+                <span>{t.finder.back}</span>
               </button>
               <button
                 type="button"
@@ -337,7 +339,7 @@ export function FinderView({ onNavigate }: FinderViewProps) {
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#10243D] hover:bg-slate-50"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>Neu starten</span>
+                <span>{t.finder.restart}</span>
               </button>
             </div>
 
@@ -348,7 +350,7 @@ export function FinderView({ onNavigate }: FinderViewProps) {
                 className="inline-flex items-center gap-2 rounded-lg bg-[#183B61] px-4 py-2 text-sm font-semibold text-white hover:bg-[#10243D]"
               >
                 <GitCompare className="h-4 w-4" aria-hidden="true" />
-                <span>Alternative vergleichen</span>
+                <span>{t.finder.compareBtn}</span>
               </button>
               <button
                 type="button"
@@ -356,7 +358,7 @@ export function FinderView({ onNavigate }: FinderViewProps) {
                 className="inline-flex items-center gap-2 rounded-lg bg-[#FF7900] px-4 py-2 text-sm font-bold text-[#10243D] hover:bg-[#e56d00]"
               >
                 <GraduationCap className="h-4 w-4" aria-hidden="true" />
-                <span>Mehr erfahren (Praxislabor)</span>
+                <span>{t.finder.moreBtn}</span>
               </button>
               <a
                 href={recommendation.officialDocUrl}
@@ -364,7 +366,7 @@ export function FinderView({ onNavigate }: FinderViewProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-[#183B61] hover:bg-slate-50"
               >
-                <span>Microsoft-Doku</span>
+                <span>{t.finder.docsBtn}</span>
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

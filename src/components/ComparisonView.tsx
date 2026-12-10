@@ -2,6 +2,7 @@ import { AlertTriangle, CheckCircle2, Info, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { COMPARISON_CRITERIA } from '../data/comparison';
 import { CORE_COMPARISON_TOOL_IDS, PRODUCT_MAP } from '../data/products';
+import { useLanguage } from '../i18n/LanguageContext';
 import {
   filterComparisonCriteria,
   hasCriterionDifference,
@@ -43,6 +44,7 @@ function VerificationBadge({ status }: { status: VerificationStatus }) {
 }
 
 export function ComparisonView() {
+  const { t } = useLanguage();
   const [selectedTools, setSelectedTools] = useState<ToolId[]>([
     'projects',
     'notebooks',
@@ -81,13 +83,13 @@ export function ComparisonView() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8">
         <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
-          Interaktiver Funktionsvergleich
+          {t.compare.eyebrow}
         </p>
         <h1 className="mt-1 text-3xl font-extrabold text-[#10243D]">
-          Copilot-Werkzeuge direkt vergleichen
+          {t.compare.heading}
         </h1>
         <p className="mt-2 text-sm text-[#5E6B78]">
-          Wähle Werkzeuge und Kriterien aus. Unterschiede werden hervorgehoben, nicht sicher belegte Funktionen klar als „Nicht verifiziert“ markiert.
+          {t.compare.subtitle}
         </p>
       </div>
 
@@ -123,7 +125,7 @@ export function ComparisonView() {
               onChange={(e) => setOnlyDifferences(e.target.checked)}
               className="h-4 w-4 rounded border-slate-300 accent-[#FF7900]"
             />
-            <span>Nur Unterschiede anzeigen</span>
+            <span>{t.compare.onlyDifferences}</span>
           </label>
         </div>
 
@@ -154,8 +156,8 @@ export function ComparisonView() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Kriterium oder Funktion suchen..."
-              aria-label="Kriterium oder Funktion suchen"
+              placeholder={t.compare.searchPlaceholder}
+              aria-label={t.compare.searchPlaceholder}
               className="w-full rounded-lg border border-slate-300 bg-[#F4F6F8] py-2 pl-9 pr-3 text-sm text-[#172B45] placeholder:text-[#5E6B78] focus:bg-white"
             />
           </div>
@@ -166,19 +168,19 @@ export function ComparisonView() {
       {selectedTools.length >= 2 && (
         <div className="mb-6 rounded-2xl border border-[#183B61]/20 bg-white p-5">
           <h2 className="text-sm font-bold text-[#10243D]">
-            Zusammenfassung der Auswahl ({summary.differencesCount} Unterschiede erkannt)
+            {t.compare.summaryTitle} ({summary.differencesCount} {t.compare.differencesFound})
           </h2>
           <p className="mt-1 text-sm text-[#5E6B78]">
             {summary.commonalities.length > 0
-              ? `Gemeinsamkeiten bei: ${summary.commonalities.join(', ')}.`
-              : 'Die ausgewählten Werkzeuge unterscheiden sich in allen verglichenen Kriterien.'}
+              ? `${t.compare.commonalitiesPrefix} ${summary.commonalities.join(', ')}.`
+              : t.compare.allDifferent}
           </p>
         </div>
       )}
 
       {filteredCriteria.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-[#5E6B78]">
-          Keine Kriterien für die aktuelle Filterung gefunden.
+          {t.compare.empty}
         </div>
       ) : (
         <>

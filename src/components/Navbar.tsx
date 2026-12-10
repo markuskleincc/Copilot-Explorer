@@ -14,6 +14,8 @@ import {
   X,
 } from 'lucide-react';
 import { useState } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
+import type { AppLanguage } from '../i18n/translations';
 import type { AppSection, FreshnessEvaluation } from '../types/domain';
 
 interface NavbarProps {
@@ -22,19 +24,26 @@ interface NavbarProps {
   freshness: FreshnessEvaluation;
 }
 
-const NAV_ITEMS: { id: AppSection; label: string; icon: typeof Home }[] = [
-  { id: 'home', label: 'Start', icon: Home },
-  { id: 'finder', label: 'Werkzeugfinder', icon: Compass },
-  { id: 'compare', label: 'Vergleich', icon: GitCompare },
-  { id: 'library', label: 'Wissensbibliothek', icon: Library },
-  { id: 'workbench', label: 'Prompt-Baukasten', icon: Wand2 },
-  { id: 'labs', label: 'Praxislabor', icon: GraduationCap },
-  { id: 'quiz', label: 'Wissenscheck', icon: HelpCircle },
-  { id: 'governance', label: 'Quellen & Stand', icon: BookOpen },
+const LANG_OPTIONS: { id: AppLanguage; label: string }[] = [
+  { id: 'de', label: 'DE' },
+  { id: 'en', label: 'EN' },
+  { id: 'fr', label: 'FR' },
 ];
 
 export function Navbar({ activeSection, onNavigate, freshness }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { language, setLanguage, t } = useLanguage();
+
+  const navItems: { id: AppSection; label: string; icon: typeof Home }[] = [
+    { id: 'home', label: t.nav.home, icon: Home },
+    { id: 'finder', label: t.nav.finder, icon: Compass },
+    { id: 'compare', label: t.nav.compare, icon: GitCompare },
+    { id: 'library', label: t.nav.library, icon: Library },
+    { id: 'workbench', label: t.nav.workbench, icon: Wand2 },
+    { id: 'labs', label: t.nav.labs, icon: GraduationCap },
+    { id: 'quiz', label: t.nav.quiz, icon: HelpCircle },
+    { id: 'governance', label: t.nav.governance, icon: BookOpen },
+  ];
 
   const badgeStyle =
     freshness.level === 'GREEN'
@@ -70,7 +79,7 @@ export function Navbar({ activeSection, onNavigate, freshness }: NavbarProps) {
         </button>
 
         <nav aria-label="Hauptnavigation" className="hidden lg:flex items-center gap-1">
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeSection === item.id;
             return (
@@ -93,11 +102,33 @@ export function Navbar({ activeSection, onNavigate, freshness }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <div
+            className="inline-flex items-center rounded-lg border border-white/15 bg-white/5 p-0.5"
+            role="group"
+            aria-label="Sprache wählen"
+          >
+            {LANG_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setLanguage(opt.id)}
+                aria-pressed={language === opt.id}
+                className={`rounded-md px-2 py-1 text-xs font-bold transition ${
+                  language === opt.id
+                    ? 'bg-[#FF7900] text-[#10243D]'
+                    : 'text-slate-200 hover:text-white'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
             onClick={() => handleSelect('governance')}
-            className={`hidden sm:inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition hover:opacity-90 ${badgeStyle}`}
-            title="Zur Aktualitäts- und Quellenübersicht"
+            className={`hidden xl:inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition hover:opacity-90 ${badgeStyle}`}
+            title={t.nav.governance}
           >
             {freshness.level === 'GREEN' ? (
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -114,7 +145,7 @@ export function Navbar({ activeSection, onNavigate, freshness }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
-            aria-label={mobileOpen ? 'Menü schließen' : 'Menü öffnen'}
+            aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
             className="inline-flex items-center justify-center rounded-lg p-2 text-slate-200 hover:bg-white/10 hover:text-white lg:hidden"
           >
             {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -129,7 +160,7 @@ export function Navbar({ activeSection, onNavigate, freshness }: NavbarProps) {
           className="border-t border-white/10 bg-[#10243D] px-4 py-3 lg:hidden"
         >
           <div className="grid gap-1">
-            {NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeSection === item.id;
               return (

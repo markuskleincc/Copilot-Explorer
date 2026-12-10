@@ -25,6 +25,7 @@ import { KNOWLEDGE_MODULES } from '../data/knowledgeLibrary';
 import { PRODUCTS } from '../data/products';
 import { DAILY_IMPULSES } from '../data/promptBuilder';
 import { PRACTICE_RECIPES } from '../data/recipes';
+import { useLanguage } from '../i18n/LanguageContext';
 import type {
   AppSection,
   AvailabilityCategory,
@@ -51,13 +52,6 @@ const TOOL_ICONS: Record<CatalogToolId, typeof FolderKanban> = {
   analyst: BarChart3,
   'copilot-pages': FileText,
 };
-
-const AVAILABILITY_FILTERS: { id: AvailabilityCategory | 'alle'; label: string }[] = [
-  { id: 'alle', label: 'Alle Werkzeuge (11)' },
-  { id: 'sofort', label: 'Sofort nutzbar' },
-  { id: 'rollout', label: 'Rollout / Vorschau (vorab einlesen)' },
-  { id: 'erweitert', label: 'Erweiterte Option' },
-];
 
 const LEARNING_PATH = [
   {
@@ -87,11 +81,19 @@ const LEARNING_PATH = [
 ];
 
 export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
+  const { t } = useLanguage();
   const [selectedProduct, setSelectedProduct] = useState<ProductInfo | null>(null);
   const [availabilityFilter, setAvailabilityFilter] = useState<
     AvailabilityCategory | 'alle'
   >('alle');
   const [impulseIndex, setImpulseIndex] = useState(0);
+
+  const availabilityFilters: { id: AvailabilityCategory | 'alle'; label: string }[] = [
+    { id: 'alle', label: `${t.home.filterAll} (${PRODUCTS.length})` },
+    { id: 'sofort', label: t.home.filterImmediate },
+    { id: 'rollout', label: t.home.filterRollout },
+    { id: 'erweitert', label: t.home.filterExtended },
+  ];
 
   const visibleProducts =
     availabilityFilter === 'alle'
@@ -109,16 +111,16 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="max-w-3xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-semibold tracking-wide uppercase text-slate-200">
-              Digital Fitness Arena · Microsoft 365 Copilot
+              {t.hero.badge}
             </p>
             <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
               COPILOT EXPLORER
             </h1>
             <p className="mt-3 text-xl font-semibold text-[#FF7900] sm:text-2xl">
-              Welches Copilot-Werkzeug passt zu deiner Aufgabe?
+              {t.hero.claim}
             </p>
             <p className="mt-4 text-base leading-relaxed text-slate-200 sm:text-lg">
-              Entdecke die gesamte Microsoft 365 Copilot-Werkzeugwelt – von sofort nutzbaren Funktionen bis zu kommenden Rollout-Features. Vergleiche Möglichkeiten, teste dein Wissen und baue bessere Prompts.
+              {t.hero.subtitle}
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -128,7 +130,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
                 className="inline-flex items-center gap-2 rounded-xl bg-[#FF7900] px-5 py-3 text-sm font-bold text-[#10243D] shadow-sm transition hover:bg-[#e56d00]"
               >
                 <Compass className="h-4 w-4" aria-hidden="true" />
-                <span>Werkzeug finden</span>
+                <span>{t.hero.ctaFinder}</span>
               </button>
               <button
                 type="button"
@@ -136,7 +138,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
                 className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-[#183B61] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1f4a78]"
               >
                 <GitCompare className="h-4 w-4" aria-hidden="true" />
-                <span>Funktionen vergleichen</span>
+                <span>{t.hero.ctaCompare}</span>
               </button>
               <button
                 type="button"
@@ -144,7 +146,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
                 className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-transparent px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 <HelpCircle className="h-4 w-4" aria-hidden="true" />
-                <span>Wissen testen</span>
+                <span>{t.hero.ctaQuiz}</span>
               </button>
               <button
                 type="button"
@@ -152,7 +154,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
                 className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-transparent px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 <Library className="h-4 w-4" aria-hidden="true" />
-                <span>Wissensbibliothek</span>
+                <span>{t.hero.ctaLibrary}</span>
               </button>
               <button
                 type="button"
@@ -160,7 +162,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
                 className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-transparent px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 <Wand2 className="h-4 w-4" aria-hidden="true" />
-                <span>Prompt-Baukasten</span>
+                <span>{t.hero.ctaWorkbench}</span>
               </button>
             </div>
 
@@ -171,7 +173,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
                 className="h-11 w-11 rounded-full border-2 border-[#FF7900] object-cover object-top"
               />
               <div className="text-xs leading-tight">
-                <span className="block text-slate-300">Designed by</span>
+                <span className="block text-slate-300">{t.hero.designedBy}</span>
                 <span className="font-semibold text-white">
                   Markus Klein · Digital Fitness Arena
                 </span>
@@ -189,7 +191,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FF7900]/20 px-3 py-1 text-xs font-bold text-[#10243D]">
                   <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
-                  Impuls für deine Praxis · {currentImpulse.tag}
+                  {t.home.impulseTagPrefix} · {currentImpulse.tag}
                 </span>
                 <button
                   type="button"
@@ -197,7 +199,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#183B61] hover:text-[#10243D]"
                 >
                   <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Nächster Impuls</span>
+                  <span>{t.home.nextImpulse}</span>
                 </button>
               </div>
               <h2 className="mt-3 text-lg font-bold text-[#10243D]">
@@ -213,7 +215,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
                 onClick={() => onOpenLibraryModule(currentImpulse.relatedModuleId)}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#183B61] underline decoration-[#FF7900] underline-offset-4 hover:text-[#10243D]"
               >
-                <span>Passende KiKA-Lerneinheit ({currentImpulse.relatedModuleId}) öffnen</span>
+                <span>{t.home.openModule} ({currentImpulse.relatedModuleId})</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -223,11 +225,11 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF7900]">
                 <Wand2 className="h-4 w-4" aria-hidden="true" />
-                Sofort anwenden
+                {t.home.workbenchTag}
               </span>
-              <h2 className="mt-2 text-lg font-bold">Prompt-Baukasten</h2>
+              <h2 className="mt-2 text-lg font-bold">{t.home.workbenchTitle}</h2>
               <p className="mt-1 text-xs leading-relaxed text-slate-200">
-                Stelle dir in 4 Klicks einen strukturierten, kopierbaren Profi-Prompt inkl. Qualitätsregeln zusammen.
+                {t.home.workbenchDesc}
               </p>
             </div>
             <button
@@ -235,7 +237,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
               onClick={() => onNavigate('workbench')}
               className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF7900] px-4 py-2.5 text-sm font-bold text-[#10243D] transition hover:bg-[#e56d00]"
             >
-              <span>Baukasten öffnen</span>
+              <span>{t.home.workbenchCta}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
@@ -247,15 +249,15 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h2 id="products-heading" className="text-2xl font-bold text-[#10243D]">
-              Copilot-Werkzeuglandschaft im Überblick
+              {t.home.toolsHeading}
             </h2>
             <p className="mt-1 text-sm text-[#5E6B78]">
-              Entdecke sofort nutzbare Werkzeuge sowie Funktionen im Rollout – inklusive „Was kann das besser?“ und ehrlichem Verfügbarkeitsstatus.
+              {t.home.toolsSubtitle}
             </p>
           </div>
 
           <div className="flex flex-wrap gap-2" role="group" aria-label="Verfügbarkeit filtern">
-            {AVAILABILITY_FILTERS.map((filter) => (
+            {availabilityFilters.map((filter) => (
               <button
                 key={filter.id}
                 type="button"
@@ -299,7 +301,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
 
                   <div className="mt-4 space-y-2 border-t border-slate-100 pt-3 text-xs">
                     <div>
-                      <span className="font-semibold text-[#10243D]">Was kann das besser?</span>
+                      <span className="font-semibold text-[#10243D]">{t.home.whatBetter}</span>
                       <p className="mt-0.5 text-[#5E6B78]">{product.whatItDoesBetter}</p>
                     </div>
                   </div>
@@ -310,7 +312,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
                   onClick={() => setSelectedProduct(product)}
                   className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#183B61]/25 bg-[#F4F6F8] px-4 py-2 text-xs font-semibold text-[#10243D] transition hover:bg-[#183B61] hover:text-white"
                 >
-                  <span>Details & Voraussetzungen</span>
+                  <span>{t.home.detailsBtn}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </article>
@@ -324,13 +326,13 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
-              Sofort mitmachen · Statt trockener Theorie
+              {t.home.recipesEyebrow}
             </p>
             <h2 id="recipes-heading" className="mt-1 text-2xl font-bold text-[#10243D]">
-              Praxis-Rezepte zum direkten Nachbauen
+              {t.home.recipesHeading}
             </h2>
             <p className="mt-1 text-sm text-[#5E6B78]">
-              Kein „Hello World“, keine 3-Seiten-Texte: Echte Büro-Aufgaben mit Vorher → Nachher und 1-Klick-Prompt.
+              {t.home.recipesSubtitle}
             </p>
           </div>
           <button
@@ -339,7 +341,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
             className="inline-flex items-center gap-2 self-start rounded-xl bg-[#FF7900] px-4 py-2.5 text-xs font-bold text-[#10243D] transition hover:bg-[#e56d00]"
           >
             <GraduationCap className="h-4 w-4" aria-hidden="true" />
-            <span>Alle {PRACTICE_RECIPES.length} Rezepte im Praxislabor</span>
+            <span>{t.home.recipesAllBtn} ({PRACTICE_RECIPES.length})</span>
           </button>
         </div>
 
@@ -361,7 +363,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
                 </h3>
                 <p className="mt-1 text-xs text-[#5E6B78]">{recipe.situation}</p>
                 <div className="mt-4 rounded-xl bg-[#F4F6F8] p-3 text-xs">
-                  <span className="font-bold text-[#10243D]">Ergebnis nach 90 Sek.:</span>
+                  <span className="font-bold text-[#10243D]">{t.home.recipeResultLabel}</span>
                   <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[#172B45]">
                     {recipe.afterExample.map((item) => (
                       <li key={item}>{item}</li>
@@ -374,7 +376,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
                 onClick={() => onNavigate('labs')}
                 className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#10243D] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#183B61]"
               >
-                <span>Jetzt Schritt für Schritt nachbauen</span>
+                <span>{t.home.recipeStartBtn}</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </article>
@@ -387,13 +389,13 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
-              KiKA-Wissensbibliothek
+              {t.home.kikaEyebrow}
             </p>
             <h2 id="kika-heading" className="mt-1 text-2xl font-bold text-[#10243D]">
-              Aktuelle KiKA-Lerneinheiten ({KNOWLEDGE_MODULES.length})
+              {t.home.kikaHeading} ({KNOWLEDGE_MODULES.length})
             </h2>
             <p className="mt-1 text-sm text-[#5E6B78]">
-              Kompakte Nachschlagewerke mit Praxisbeispielen, kopierbaren Prompts, Übungen und Kurz-Checks.
+              {t.home.kikaSubtitle}
             </p>
           </div>
           <button
@@ -402,7 +404,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
             className="inline-flex items-center gap-2 self-start rounded-xl bg-[#10243D] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#183B61]"
           >
             <Library className="h-4 w-4" aria-hidden="true" />
-            <span>Alle {KNOWLEDGE_MODULES.length} Module öffnen</span>
+            <span>{t.home.kikaAllBtn} ({KNOWLEDGE_MODULES.length})</span>
           </button>
         </div>
 
@@ -431,7 +433,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
                 </p>
               </div>
               <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#183B61]">
-                <span>Lerneinheit öffnen</span>
+                <span>{t.home.kikaOpenUnit}</span>
                 <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" aria-hidden="true" />
               </span>
             </button>
@@ -445,10 +447,10 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 id="path-heading" className="text-xl font-bold text-[#10243D]">
-                Dein Lernpfad in der Digital Fitness Arena
+                {t.home.pathHeading}
               </h2>
               <p className="text-sm text-[#5E6B78]">
-                Entdecken. Vergleichen. Verstehen. Anwenden.
+                {t.home.pathSubtitle}
               </p>
             </div>
             <button
@@ -457,7 +459,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
               className="inline-flex items-center gap-2 self-start rounded-lg bg-[#10243D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#183B61]"
             >
               <GraduationCap className="h-4 w-4" aria-hidden="true" />
-              <span>Direkt ins Praxislabor</span>
+              <span>{t.home.pathCta}</span>
             </button>
           </div>
 

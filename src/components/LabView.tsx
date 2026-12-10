@@ -13,6 +13,7 @@ import {
 import { useState } from 'react';
 import { LAB_MODULES } from '../data/labs';
 import { PRACTICE_RECIPES } from '../data/recipes';
+import { useLanguage } from '../i18n/LanguageContext';
 import type { LabModule } from '../types/domain';
 
 interface LabViewProps {
@@ -20,6 +21,7 @@ interface LabViewProps {
 }
 
 export function LabView({ initialLabId }: LabViewProps) {
+  const { t } = useLanguage();
   const defaultLab =
     LAB_MODULES.find((m) => m.id === initialLabId) ?? LAB_MODULES[0];
   const [activeTab, setActiveTab] = useState<'recipes' | 'modules'>(
@@ -100,14 +102,19 @@ export function LabView({ initialLabId }: LabViewProps) {
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
-            Interaktives Praxislabor
+            {t.labs.eyebrow}
           </p>
           <h1 className="mt-1 text-3xl font-extrabold text-[#10243D]">
-            Sofort-Rezepte & geführte Lernmodule
+            {t.labs.heading}
           </h1>
           <p className="mt-2 text-sm text-[#5E6B78]">
-            Direkt nachbauen mit Vorher → Nachher und 1-Klick-Prompts – alles lokal im Browser simuliert.
+            {t.labs.subtitle}
           </p>
+          {t.labs.deNotice && (
+            <p className="mt-1 text-xs font-medium text-[#183B61]">
+              {t.labs.deNotice}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Praxislabor-Ansicht">
@@ -122,7 +129,7 @@ export function LabView({ initialLabId }: LabViewProps) {
                 : 'border border-slate-300 bg-white text-[#10243D]'
             }`}
           >
-            Sofort-Rezepte ({PRACTICE_RECIPES.length})
+            {t.labs.tabRecipes} ({PRACTICE_RECIPES.length})
           </button>
           <button
             type="button"
@@ -135,7 +142,7 @@ export function LabView({ initialLabId }: LabViewProps) {
                 : 'border border-slate-300 bg-white text-[#10243D]'
             }`}
           >
-            Geführte Lernmodule ({LAB_MODULES.length})
+            {t.labs.tabModules} ({LAB_MODULES.length})
           </button>
         </div>
       </div>

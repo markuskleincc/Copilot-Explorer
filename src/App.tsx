@@ -10,10 +10,12 @@ import { Navbar } from './components/Navbar';
 import { PromptWorkbench } from './components/PromptWorkbench';
 import { QuizView } from './components/QuizView';
 import { VERSION_METADATA } from './data/version';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { evaluateFreshness } from './logic/freshnessEngine';
 import type { AppSection } from './types/domain';
 
-export function App() {
+function AppShell() {
+  const { t } = useLanguage();
   const [activeSection, setActiveSection] = useState<AppSection>('home');
   const [selectedLabId, setSelectedLabId] = useState<string | null>(null);
   const [selectedLibraryModuleId, setSelectedLibraryModuleId] = useState<string | null>(
@@ -44,7 +46,7 @@ export function App() {
   return (
     <div className="flex min-h-screen flex-col bg-[#F4F6F8] text-[#172B45]">
       <a href="#main-content" className="skip-link">
-        Direkt zum Hauptinhalt springen
+        {t.nav.skipToContent}
       </a>
 
       <Navbar
@@ -75,6 +77,14 @@ export function App() {
 
       <Footer onNavigate={handleNavigate} />
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <LanguageProvider>
+      <AppShell />
+    </LanguageProvider>
   );
 }
 

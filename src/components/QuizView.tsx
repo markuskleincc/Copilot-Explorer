@@ -9,6 +9,7 @@ import { useState } from 'react';
 import { KNOWLEDGE_MODULES } from '../data/knowledgeLibrary';
 import { LAB_MODULES } from '../data/labs';
 import { QUIZ_QUESTIONS } from '../data/quiz';
+import { useLanguage } from '../i18n/LanguageContext';
 import {
   createQuizSession,
   evaluateQuiz,
@@ -46,6 +47,7 @@ const ALL_QUIZ_QUESTIONS: QuizQuestion[] = [
 ];
 
 export function QuizView({ onOpenLab }: QuizViewProps) {
+  const { t } = useLanguage();
   const [sessionQuestions, setSessionQuestions] = useState<QuizQuestion[]>(() =>
     createQuizSession(ALL_QUIZ_QUESTIONS, SESSION_SIZE)
   );
@@ -172,10 +174,10 @@ export function QuizView({ onOpenLab }: QuizViewProps) {
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-6">
         <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
-          Wissenscheck · Zufallsrunde ({sessionQuestions.length} aus {ALL_QUIZ_QUESTIONS.length} Fragen)
+          {t.quiz.eyebrow} · {t.quiz.randomRound} ({sessionQuestions.length} {t.quiz.ofWord} {ALL_QUIZ_QUESTIONS.length} {t.quiz.questionsWord})
         </p>
         <h1 className="mt-1 text-3xl font-extrabold text-[#10243D]">
-          Teste dein Copilot-Wissen
+          {t.quiz.heading}
         </h1>
       </div>
 
@@ -183,7 +185,7 @@ export function QuizView({ onOpenLab }: QuizViewProps) {
       <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4">
         <div className="flex items-center justify-between text-xs font-semibold text-[#10243D]">
           <span>
-            Frage {currentIdx + 1} von {sessionQuestions.length} · Thema: {question.topic}
+            {t.quiz.questionWord} {currentIdx + 1} {t.quiz.ofWord} {sessionQuestions.length} · {t.quiz.topicWord}: {question.topic}
           </span>
           <span>{progressPercent} %</span>
         </div>
@@ -274,7 +276,7 @@ export function QuizView({ onOpenLab }: QuizViewProps) {
               disabled={selectedOptions.length === 0}
               className="rounded-xl bg-[#FF7900] px-5 py-2.5 text-sm font-bold text-[#10243D] hover:bg-[#e56d00] disabled:opacity-40"
             >
-              Antwort prüfen
+              {t.quiz.checkAnswer}
             </button>
           ) : (
             <button
@@ -284,8 +286,8 @@ export function QuizView({ onOpenLab }: QuizViewProps) {
             >
               <span>
                 {currentIdx < sessionQuestions.length - 1
-                  ? 'Nächste Frage'
-                  : 'Ergebnis anzeigen'}
+                  ? t.quiz.nextQuestion
+                  : t.quiz.showResult}
               </span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>

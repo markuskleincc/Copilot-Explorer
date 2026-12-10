@@ -8,6 +8,7 @@ import {
 import { useState } from 'react';
 import { SOURCES } from '../data/sources';
 import { VERSION_METADATA } from '../data/version';
+import { useLanguage } from '../i18n/LanguageContext';
 import { formatGermanDate } from '../logic/freshnessEngine';
 import type { FreshnessEvaluation, SourceCategory } from '../types/domain';
 
@@ -16,6 +17,7 @@ interface GovernanceViewProps {
 }
 
 export function GovernanceView({ freshness }: GovernanceViewProps) {
+  const { t } = useLanguage();
   const [categoryFilter, setCategoryFilter] = useState<SourceCategory | 'alle'>('alle');
 
   const filteredSources =
@@ -36,10 +38,10 @@ export function GovernanceView({ freshness }: GovernanceViewProps) {
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6 lg:px-8">
       <div>
         <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
-          Aktualität, Versionierung & Quellen
+          {t.governance.eyebrow}
         </p>
         <h1 className="mt-1 text-3xl font-extrabold text-[#10243D]">
-          Transparenz über Produktstand und Faktenprüfung
+          {t.governance.heading}
         </h1>
       </div>
 

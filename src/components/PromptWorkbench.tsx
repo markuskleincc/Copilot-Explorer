@@ -6,8 +6,10 @@ import {
   WORKBENCH_GOALS,
   WORKBENCH_GUARDS,
 } from '../data/promptBuilder';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export function PromptWorkbench() {
+  const { t } = useLanguage();
   const [goalId, setGoalId] = useState(WORKBENCH_GOALS[0].id);
   const [audienceId, setAudienceId] = useState(WORKBENCH_AUDIENCES[0].id);
   const [formatId, setFormatId] = useState(WORKBENCH_FORMATS[0].id);
@@ -67,13 +69,13 @@ export function PromptWorkbench() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8">
         <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
-          Prompt-Baukasten · 100 % lokal
+          {t.workbench.eyebrow}
         </p>
         <h1 className="mt-1 text-3xl font-extrabold text-[#10243D]">
-          Profi-Prompts per Klick zusammenstellen
+          {t.workbench.heading}
         </h1>
         <p className="mt-2 text-sm text-[#5E6B78]">
-          Wähle Ziel, Zielgruppe, Format und Qualitätsregeln – und kopiere dir sofort einen strukturierten Prompt für Microsoft 365 Copilot.
+          {t.workbench.subtitle}
         </p>
       </div>
 
@@ -84,14 +86,14 @@ export function PromptWorkbench() {
               htmlFor="workbench-topic"
               className="block text-sm font-bold text-[#10243D]"
             >
-              1. Worum geht es? (optional, keine vertraulichen Daten eingeben)
+              {t.workbench.topicLabel}
             </label>
             <input
               id="workbench-topic"
               type="text"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-              placeholder="z. B. Einführung einer neuen Wissensdatenbank"
+              placeholder={t.workbench.topicPlaceholder}
               className="mt-2 w-full rounded-xl border border-slate-300 bg-[#F4F6F8] px-4 py-2.5 text-sm text-[#172B45] focus:bg-white"
             />
           </div>
@@ -195,7 +197,7 @@ export function PromptWorkbench() {
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF7900]">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
-                Dein fertiger Prompt
+                {t.workbench.previewTitle}
               </span>
               <button
                 type="button"
@@ -203,7 +205,7 @@ export function PromptWorkbench() {
                 className="inline-flex items-center gap-1 text-xs text-slate-300 hover:text-white"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                Zurücksetzen
+                {t.workbench.reset}
               </button>
             </div>
 
@@ -220,12 +222,12 @@ export function PromptWorkbench() {
             {copied ? (
               <>
                 <Check className="h-4 w-4" aria-hidden="true" />
-                <span>In Zwischenablage kopiert!</span>
+                <span>{t.workbench.copiedBtn}</span>
               </>
             ) : (
               <>
                 <Copy className="h-4 w-4" aria-hidden="true" />
-                <span>Prompt kopieren</span>
+                <span>{t.workbench.copyBtn}</span>
               </>
             )}
           </button>
