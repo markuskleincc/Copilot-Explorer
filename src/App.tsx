@@ -15,10 +15,16 @@ import type { AppSection } from './types/domain';
 export function App() {
   const [activeSection, setActiveSection] = useState<AppSection>('home');
   const [selectedLabId, setSelectedLabId] = useState<string | null>(null);
+  const [selectedLibraryModuleId, setSelectedLibraryModuleId] = useState<string | null>(
+    null
+  );
 
   const freshness = useMemo(() => evaluateFreshness(VERSION_METADATA), []);
 
   const handleNavigate = (section: AppSection) => {
+    if (section === 'library') {
+      setSelectedLibraryModuleId(null);
+    }
     setActiveSection(section);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -26,6 +32,12 @@ export function App() {
   const handleOpenLab = (labId: string) => {
     setSelectedLabId(labId);
     handleNavigate('labs');
+  };
+
+  const handleOpenLibraryModule = (moduleId: string) => {
+    setSelectedLibraryModuleId(moduleId);
+    setActiveSection('library');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -41,10 +53,17 @@ export function App() {
       />
 
       <main id="main-content" className="flex-1">
-        {activeSection === 'home' && <HomeView onNavigate={handleNavigate} />}
+        {activeSection === 'home' && (
+          <HomeView
+            onNavigate={handleNavigate}
+            onOpenLibraryModule={handleOpenLibraryModule}
+          />
+        )}
         {activeSection === 'finder' && <FinderView onNavigate={handleNavigate} />}
         {activeSection === 'compare' && <ComparisonView />}
-        {activeSection === 'library' && <LibraryView />}
+        {activeSection === 'library' && (
+          <LibraryView initialModuleId={selectedLibraryModuleId} />
+        )}
         {activeSection === 'labs' && <LabView initialLabId={selectedLabId} />}
         {activeSection === 'quiz' && <QuizView onOpenLab={handleOpenLab} />}
         {activeSection === 'governance' && (

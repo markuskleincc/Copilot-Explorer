@@ -12,10 +12,14 @@ import {
   Search,
   XCircle,
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { KNOWLEDGE_MODULES } from '../data/knowledgeLibrary';
 import { shuffleArray } from '../logic/quizEngine';
 import type { KnowledgeLevel, KnowledgeModule } from '../types/domain';
+
+interface LibraryViewProps {
+  initialModuleId?: string | null;
+}
 
 const LEVELS: (KnowledgeLevel | 'Alle')[] = [
   'Alle',
@@ -24,8 +28,14 @@ const LEVELS: (KnowledgeLevel | 'Alle')[] = [
   'Experte',
 ];
 
-export function LibraryView() {
-  const [selectedModuleId, setSelectedModuleId] = useState<string | null>(null);
+export function LibraryView({ initialModuleId }: LibraryViewProps) {
+  const [selectedModuleId, setSelectedModuleId] = useState<string | null>(
+    initialModuleId ?? null
+  );
+
+  useEffect(() => {
+    setSelectedModuleId(initialModuleId ?? null);
+  }, [initialModuleId]);
   const [searchQuery, setSearchQuery] = useState('');
   const [levelFilter, setLevelFilter] = useState<KnowledgeLevel | 'Alle'>('Alle');
   const [copiedPrompt, setCopiedPrompt] = useState(false);
@@ -365,7 +375,7 @@ export function LibraryView() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8">
         <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
-          Wissensbibliothek · Nachschlagewerk
+          KiKA-Wissensbibliothek · Nachschlagewerk
         </p>
         <h1 className="mt-1 text-3xl font-extrabold text-[#10243D]">
           Copilot-Wissensbibliothek

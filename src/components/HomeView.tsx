@@ -6,15 +6,18 @@ import {
   GitCompare,
   GraduationCap,
   HelpCircle,
+  Library,
   Users,
 } from 'lucide-react';
 import { useState } from 'react';
+import { KNOWLEDGE_MODULES } from '../data/knowledgeLibrary';
 import { PRODUCTS } from '../data/products';
 import type { AppSection, ProductInfo, ToolId } from '../types/domain';
 import { ProductDetailModal } from './ProductDetailModal';
 
 interface HomeViewProps {
   onNavigate: (section: AppSection) => void;
+  onOpenLibraryModule: (moduleId: string) => void;
 }
 
 const TOOL_ICONS: Record<ToolId, typeof FolderKanban> = {
@@ -50,7 +53,7 @@ const LEARNING_PATH = [
   },
 ];
 
-export function HomeView({ onNavigate }: HomeViewProps) {
+export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
   const [selectedProduct, setSelectedProduct] = useState<ProductInfo | null>(null);
 
   return (
@@ -98,6 +101,14 @@ export function HomeView({ onNavigate }: HomeViewProps) {
               >
                 <HelpCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Wissen testen</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('library')}
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-transparent px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+              >
+                <Library className="h-4 w-4" aria-hidden="true" />
+                <span>Wissensbibliothek</span>
               </button>
             </div>
 
@@ -179,6 +190,63 @@ export function HomeView({ onNavigate }: HomeViewProps) {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      {/* KiKA-Wissensbibliothek Vorschau */}
+      <section aria-labelledby="kika-heading" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
+              KiKA-Wissensbibliothek
+            </p>
+            <h2 id="kika-heading" className="mt-1 text-2xl font-bold text-[#10243D]">
+              Aktuelle KiKA-Lerneinheiten ({KNOWLEDGE_MODULES.length})
+            </h2>
+            <p className="mt-1 text-sm text-[#5E6B78]">
+              Kompakte Nachschlagewerke mit Praxisbeispielen, kopierbaren Prompts, Übungen und Kurz-Checks.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('library')}
+            className="inline-flex items-center gap-2 self-start rounded-xl bg-[#10243D] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#183B61]"
+          >
+            <Library className="h-4 w-4" aria-hidden="true" />
+            <span>Alle Module in der Wissensbibliothek öffnen</span>
+          </button>
+        </div>
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {KNOWLEDGE_MODULES.map((mod) => (
+            <button
+              key={mod.id}
+              type="button"
+              onClick={() => onOpenLibraryModule(mod.id)}
+              className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[#FF7900] hover:shadow-md"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+                  <span className="rounded-full bg-[#10243D] px-2.5 py-0.5 text-white">
+                    {mod.id}
+                  </span>
+                  <span className="text-[#B85300]">
+                    {mod.level} · {mod.estimatedMinutes} Min.
+                  </span>
+                </div>
+                <h3 className="mt-3 font-bold text-[#10243D] group-hover:text-[#183B61]">
+                  {mod.title}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#5E6B78]">
+                  {mod.learningObjective}
+                </p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#183B61]">
+                <span>Lerneinheit öffnen</span>
+                <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" aria-hidden="true" />
+              </span>
+            </button>
+          ))}
         </div>
       </section>
 
