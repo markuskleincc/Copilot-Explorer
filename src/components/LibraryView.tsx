@@ -7,6 +7,7 @@ import {
   Clock,
   Copy,
   ExternalLink,
+  GraduationCap,
   HelpCircle,
   Lightbulb,
   Search,
@@ -592,6 +593,91 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
           ))}
         </div>
       )}
+      {/* Offizielle kostenlose Microsoft Learn Schulungen */}
+      <section
+        aria-labelledby="mslearn-catalog-heading"
+        className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8"
+      >
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
+              Offiziell & kostenlos · Microsoft Learn
+            </p>
+            <h2
+              id="mslearn-catalog-heading"
+              className="mt-1 text-2xl font-bold text-[#10243D]"
+            >
+              Vertiefen mit kostenlosen Microsoft Learn Schulungen
+            </h2>
+            <p className="mt-1 max-w-2xl text-sm text-[#5E6B78]">
+              Viele wissen nicht, dass Microsoft komplette Lernpfade und Praxismodule kostenlos auf Deutsch bereitstellt – filterbar nach Rolle und Vorkenntnissen:
+            </p>
+          </div>
+          <a
+            href="https://learn.microsoft.com/de-de/training/browse/?products=ms-copilot"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 self-start rounded-xl bg-[#10243D] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#183B61]"
+          >
+            <GraduationCap className="h-4 w-4" aria-hidden="true" />
+            <span>Trainingskatalog öffnen</span>
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <a
+            href="https://learn.microsoft.com/de-de/training/browse/?products=ms-copilot"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group rounded-xl border border-slate-200 bg-[#F4F6F8] p-5 transition hover:border-[#FF7900] hover:bg-white"
+          >
+            <span className="text-xs font-bold uppercase text-[#B85300]">
+              Gesamtkatalog
+            </span>
+            <h3 className="mt-1 font-bold text-[#10243D] group-hover:text-[#183B61]">
+              Alle Microsoft Copilot Trainings
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#5E6B78]">
+              Nach Rolle (Geschäftsanwender, Admin, Entwickler) und Niveau (Anfänger bis Fortgeschritten) filterbar.
+            </p>
+          </a>
+
+          <a
+            href="https://learn.microsoft.com/de-de/training/courses/ms-4004"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group rounded-xl border border-slate-200 bg-[#F4F6F8] p-5 transition hover:border-[#FF7900] hover:bg-white"
+          >
+            <span className="text-xs font-bold uppercase text-[#B85300]">
+              Praxis-Kurs MS-4004
+            </span>
+            <h3 className="mt-1 font-bold text-[#10243D] group-hover:text-[#183B61]">
+              Copilot-Anwendungsfälle im Alltag
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#5E6B78]">
+              Reale Szenarien in Word, PowerPoint, Outlook und Teams für Vertrieb, HR, Finanzen & IT.
+            </p>
+          </a>
+
+          <a
+            href="https://learn.microsoft.com/de-de/training/paths/create-custom-copilots-ai-studio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group rounded-xl border border-slate-200 bg-[#F4F6F8] p-5 transition hover:border-[#FF7900] hover:bg-white"
+          >
+            <span className="text-xs font-bold uppercase text-[#B85300]">
+              Lernpfad Agenten
+            </span>
+            <h3 className="mt-1 font-bold text-[#10243D] group-hover:text-[#183B61]">
+              Eigene Copilots & Agenten bauen
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#5E6B78]">
+              Schritt-für-Schritt-Einstieg in eigene Agenten, Wissensquellen und Tests.
+            </p>
+          </a>
+        </div>
+      </section>
     </div>
   );
 }

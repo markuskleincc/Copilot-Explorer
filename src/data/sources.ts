@@ -73,6 +73,18 @@ export const SOURCES: SourceEntry[] = [
     summary:
       'Offene Community-Sammlung mit praxiserprobten Prompt Samples, Agent Instructions und wiederverwendbaren Skills für Microsoft 365 Copilot.',
   },
+  {
+    id: 'ms-learn-training-catalog',
+    title: 'Microsoft Learn – Kostenlose Schulungen zu Microsoft Copilot',
+    publisher: 'Microsoft Learn',
+    url: 'https://learn.microsoft.com/de-de/training/browse/?products=ms-copilot',
+    sourceDate: '2026-12-10',
+    reviewedDate: null,
+    status: 'BESTÄTIGT',
+    category: 'offiziell',
+    summary:
+      'Offizieller, kostenloser Trainingskatalog von Microsoft mit Lernpfaden, Kursen und Modulen für Einsteiger bis Fortgeschrittene.',
+  },
 ];
 
 export const SOURCE_MAP: Record<string, SourceEntry> = Object.fromEntries(
