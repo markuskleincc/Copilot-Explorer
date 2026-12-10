@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { COMPARISON_CRITERIA } from '../data/comparison';
+import { KNOWLEDGE_MODULES } from '../data/knowledgeLibrary';
 import { LAB_MODULES } from '../data/labs';
 import { PRODUCTS } from '../data/products';
 import { QUIZ_QUESTIONS } from '../data/quiz';
@@ -31,6 +32,7 @@ describe('dataIntegrity', () => {
     const serialized = JSON.stringify({
       PRODUCTS,
       COMPARISON_CRITERIA,
+      KNOWLEDGE_MODULES,
       LAB_MODULES,
       QUIZ_QUESTIONS,
       SOURCES,
@@ -40,5 +42,15 @@ describe('dataIntegrity', () => {
     expect(serialized).not.toContain('teams.microsoft.com');
     expect(serialized).not.toContain('.loop');
     expect(serialized).not.toContain('.mp4');
+  });
+
+  it('hat gültige Wissensbibliothek-Module mit HTTPS-Quellen und je 3 Fragen', () => {
+    expect(KNOWLEDGE_MODULES.length).toBeGreaterThanOrEqual(3);
+    for (const mod of KNOWLEDGE_MODULES) {
+      expect(mod.knowledgeQuestions).toHaveLength(3);
+      for (const res of mod.publicLearningResources) {
+        expect(res.url.startsWith('https://')).toBe(true);
+      }
+    }
   });
 });

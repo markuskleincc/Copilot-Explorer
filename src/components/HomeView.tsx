@@ -102,12 +102,11 @@ export function HomeView({ onNavigate }: HomeViewProps) {
             </div>
 
             <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-3.5 py-2">
-              <span
-                className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#FF7900] bg-[#183B61] text-xs font-bold text-white"
-                aria-hidden="true"
-              >
-                MK
-              </span>
+              <img
+                src="./markus-klein.jpg"
+                alt="Markus Klein"
+                className="h-11 w-11 rounded-full border-2 border-[#FF7900] object-cover object-top"
+              />
               <div className="text-xs leading-tight">
                 <span className="block text-slate-300">Designed by</span>
                 <span className="font-semibold text-white">

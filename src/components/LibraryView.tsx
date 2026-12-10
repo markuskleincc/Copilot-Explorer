@@ -1,0 +1,456 @@
+import {
+  AlertTriangle,
+  ArrowLeft,
+  BookOpen,
+  Check,
+  CheckCircle2,
+  Clock,
+  Copy,
+  ExternalLink,
+  HelpCircle,
+  Lightbulb,
+  Search,
+  XCircle,
+} from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { KNOWLEDGE_MODULES } from '../data/knowledgeLibrary';
+import { shuffleArray } from '../logic/quizEngine';
+import type { KnowledgeLevel, KnowledgeModule } from '../types/domain';
+
+const LEVELS: (KnowledgeLevel | 'Alle')[] = [
+  'Alle',
+  'Einsteiger',
+  'Fortgeschritten',
+  'Experte',
+];
+
+export function LibraryView() {
+  const [selectedModuleId, setSelectedModuleId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [levelFilter, setLevelFilter] = useState<KnowledgeLevel | 'Alle'>('Alle');
+  const [copiedPrompt, setCopiedPrompt] = useState(false);
+
+  // Modul-Kurzquiz-State
+  const [quizAnswers, setQuizAnswers] = useState<Record<number, string>>({});
+  const [quizChecked, setQuizChecked] = useState<Record<number, boolean>>({});
+
+  const filteredModules = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return KNOWLEDGE_MODULES.filter((mod) => {
+      if (levelFilter !== 'Alle' && mod.level !== levelFilter) return false;
+      if (!q) return true;
+      return (
+        mod.title.toLowerCase().includes(q) ||
+        mod.category.toLowerCase().includes(q) ||
+        mod.explanation.toLowerCase().includes(q) ||
+        mod.id.toLowerCase().includes(q)
+      );
+    });
+  }, [searchQuery, levelFilter]);
+
+  const activeModule: KnowledgeModule | null =
+    KNOWLEDGE_MODULES.find((m) => m.id === selectedModuleId) ?? null;
+
+  const shuffledQuizItems = useMemo(() => {
+    if (!activeModule) return [];
+    return activeModule.knowledgeQuestions.map((item) => {
+      const tagged = item.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === item.correctIndex,
+      }));
+      return {
+        ...item,
+        shuffledOptions: shuffleArray(tagged),
+      };
+    });
+  }, [activeModule]);
+
+  const handleOpenModule = (id: string) => {
+    setSelectedModuleId(id);
+    setQuizAnswers({});
+    setQuizChecked({});
+    setCopiedPrompt(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleCopyPrompt = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedPrompt(true);
+      setTimeout(() => setCopiedPrompt(false), 2000);
+    } catch {
+      setCopiedPrompt(false);
+    }
+  };
+
+  if (activeModule) {
+    return (
+      <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
+        <button
+          type="button"
+          onClick={() => setSelectedModuleId(null)}
+          className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#10243D] hover:bg-slate-50"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>Zurück zur Wissensbibliothek</span>
+        </button>
+
+        {/* Kopfbereich */}
+        <header className="rounded-2xl bg-[#10243D] p-6 text-white sm:p-8">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span className="rounded-full bg-[#FF7900] px-3 py-1 text-[#10243D]">
+              {activeModule.id}
+            </span>
+            <span className="rounded-full bg-white/10 px-3 py-1 text-slate-200">
+              {activeModule.category}
+            </span>
+            <span className="rounded-full bg-white/10 px-3 py-1 text-slate-200">
+              Niveau: {activeModule.level}
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-slate-200">
+              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+              {activeModule.estimatedMinutes} Min.
+            </span>
+          </div>
+          <h1 className="mt-4 text-2xl font-extrabold sm:text-3xl">
+            {activeModule.title}
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-slate-200">
+            <strong>Lernziel:</strong> {activeModule.learningObjective}
+          </p>
+          <p className="mt-3 text-xs text-slate-300">
+            Status: {activeModule.reviewStatusLabel} · {activeModule.reviewNotes}
+          </p>
+        </header>
+
+        {/* Erklärung & Erkenntnisse */}
+        <section className="grid gap-6 md:grid-cols-12">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 md:col-span-7">
+            <h2 className="flex items-center gap-2 text-lg font-bold text-[#10243D]">
+              <BookOpen className="h-5 w-5 text-[#183B61]" aria-hidden="true" />
+              Einfach erklärt
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#172B45]">
+              {activeModule.explanation}
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 md:col-span-5">
+            <h2 className="flex items-center gap-2 text-lg font-bold text-[#10243D]">
+              <Lightbulb className="h-5 w-5 text-[#B85300]" aria-hidden="true" />
+              Wichtigste Erkenntnisse
+            </h2>
+            <ul className="mt-3 space-y-2 text-sm text-[#172B45]">
+              {activeModule.keyTakeaways.map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Praxisbeispiel & Übung */}
+        <section className="grid gap-6 md:grid-cols-2">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6">
+            <span className="inline-block rounded-full bg-[#183B61]/10 px-3 py-1 text-xs font-semibold text-[#183B61]">
+              {activeModule.practicalExample.origin === 'kika_demonstration'
+                ? 'Praxisbeispiel (KiKA-Vorführung, anonymisiert)'
+                : 'Praxisbeispiel'}
+            </span>
+            <h2 className="mt-3 text-lg font-bold text-[#10243D]">
+              {activeModule.practicalExample.title}
+            </h2>
+            <p className="mt-2 text-sm text-[#5E6B78]">
+              {activeModule.practicalExample.description}
+            </p>
+            <ol className="mt-4 list-decimal space-y-1.5 pl-5 text-sm text-[#172B45]">
+              {activeModule.practicalExample.workflow.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+            <p className="mt-4 rounded-xl bg-[#F4F6F8] p-3 text-xs text-[#172B45]">
+              <strong>Lernwert:</strong> {activeModule.practicalExample.learningValue}
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-6">
+            <span className="inline-block rounded-full bg-[#FF7900]/20 px-3 py-1 text-xs font-bold text-[#10243D]">
+              Didaktische Übung zum Ausprobieren
+            </span>
+            <h2 className="mt-3 text-lg font-bold text-[#10243D]">
+              {activeModule.exercise.title}
+            </h2>
+            <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-[#172B45]">
+              {activeModule.exercise.instructions.map((inst) => (
+                <li key={inst}>{inst}</li>
+              ))}
+            </ol>
+
+            {activeModule.exercise.examplePrompt && (
+              <div className="mt-4 rounded-xl border border-slate-200 bg-[#F4F6F8] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold uppercase text-[#183B61]">
+                    Beispiel-Prompt
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleCopyPrompt(activeModule.exercise.examplePrompt!)
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#10243D] px-3 py-1 text-xs font-semibold text-white hover:bg-[#183B61]"
+                  >
+                    {copiedPrompt ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Kopiert</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Prompt kopieren</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-[#172B45]">
+                  {activeModule.exercise.examplePrompt}
+                </p>
+              </div>
+            )}
+
+            <p className="mt-4 rounded-xl bg-emerald-50 p-3 text-xs text-emerald-950">
+              <strong>Erwartetes Ergebnis:</strong>{' '}
+              {activeModule.exercise.expectedResult}
+            </p>
+          </div>
+        </section>
+
+        {/* Modul-Kurzquiz */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-6">
+          <h2 className="flex items-center gap-2 text-lg font-bold text-[#10243D]">
+            <HelpCircle className="h-5 w-5 text-[#B85300]" aria-hidden="true" />
+            Kurz-Check zum Modul (Antworten gemischt)
+          </h2>
+          <div className="mt-4 space-y-6">
+            {shuffledQuizItems.map((qItem, qIdx) => {
+              const selectedText = quizAnswers[qIdx];
+              const isChecked = Boolean(quizChecked[qIdx]);
+              const selectedOption = qItem.shuffledOptions.find(
+                (o) => o.text === selectedText
+              );
+              const isCorrect = Boolean(selectedOption?.isCorrect);
+
+              return (
+                <div
+                  key={qItem.question}
+                  className="rounded-xl border border-slate-200 bg-[#F4F6F8] p-4"
+                >
+                  <p className="font-bold text-[#10243D]">
+                    {qIdx + 1}. {qItem.question}
+                  </p>
+                  <div className="mt-3 space-y-2">
+                    {qItem.shuffledOptions.map((opt, optIdx) => {
+                      const active = selectedText === opt.text;
+                      const letter = String.fromCharCode(65 + optIdx);
+                      return (
+                        <button
+                          key={opt.text}
+                          type="button"
+                          disabled={isChecked}
+                          onClick={() =>
+                            setQuizAnswers((prev) => ({
+                              ...prev,
+                              [qIdx]: opt.text,
+                            }))
+                          }
+                          className={`flex w-full items-start gap-2 rounded-lg border p-3 text-left text-sm transition ${
+                            active
+                              ? 'border-[#10243D] bg-[#10243D] text-white'
+                              : 'border-slate-200 bg-white text-[#172B45] hover:border-[#183B61]/50'
+                          }`}
+                        >
+                          <span className="font-bold">{letter}.</span>
+                          <span>{opt.text}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {!isChecked ? (
+                    <button
+                      type="button"
+                      disabled={!selectedText}
+                      onClick={() =>
+                        setQuizChecked((prev) => ({ ...prev, [qIdx]: true }))
+                      }
+                      className="mt-3 rounded-lg bg-[#FF7900] px-4 py-1.5 text-xs font-bold text-[#10243D] disabled:opacity-40"
+                    >
+                      Antwort prüfen
+                    </button>
+                  ) : (
+                    <div
+                      className={`mt-3 flex items-start gap-2 rounded-lg p-3 text-xs ${
+                        isCorrect
+                          ? 'bg-emerald-100 text-emerald-950'
+                          : 'bg-red-100 text-red-950'
+                      }`}
+                    >
+                      {isCorrect ? (
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                      ) : (
+                        <XCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                      )}
+                      <div>
+                        <strong>{isCorrect ? 'Richtig!' : 'Nicht ganz:'}</strong>{' '}
+                        {qItem.explanation}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Fehler, Grenzen & Microsoft-Quellen */}
+        <section className="grid gap-6 md:grid-cols-2">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm">
+            <h2 className="flex items-center gap-2 font-bold text-[#10243D]">
+              <AlertTriangle className="h-4 w-4 text-[#B85300]" aria-hidden="true" />
+              Typische Fehler & Grenzen
+            </h2>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-[#5E6B78]">
+              {activeModule.commonErrors.map((err) => (
+                <li key={err}>{err}</li>
+              ))}
+              {activeModule.limitations.map((lim) => (
+                <li key={lim}>{lim}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm">
+            <h2 className="font-bold text-[#10243D]">
+              Weiterführende Microsoft-Quellen
+            </h2>
+            <ul className="mt-3 space-y-2">
+              {activeModule.publicLearningResources.map((res) => (
+                <li key={res.url}>
+                  <a
+                    href={res.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#183B61] underline decoration-[#FF7900] underline-offset-4 hover:text-[#10243D]"
+                  >
+                    <span>
+                      {res.title} ({res.provider})
+                    </span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mb-8">
+        <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
+          Wissensbibliothek · Nachschlagewerk
+        </p>
+        <h1 className="mt-1 text-3xl font-extrabold text-[#10243D]">
+          Copilot-Wissensbibliothek
+        </h1>
+        <p className="mt-2 text-sm text-[#5E6B78]">
+          Kompakte, öffentlich freigegebene Lerneinheiten mit Praxisbeispielen, Übungen und Kurz-Checks.
+        </p>
+      </div>
+
+      {/* Filterleiste */}
+      <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Niveau filtern">
+          {LEVELS.map((lvl) => (
+            <button
+              key={lvl}
+              type="button"
+              onClick={() => setLevelFilter(lvl)}
+              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+                levelFilter === lvl
+                  ? 'bg-[#FF7900] text-[#10243D]'
+                  : 'bg-[#F4F6F8] text-[#5E6B78] hover:text-[#10243D]'
+              }`}
+            >
+              {lvl}
+            </button>
+          ))}
+        </div>
+
+        <div className="relative w-full sm:w-80">
+          <Search
+            className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#5E6B78]"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Thema, Kategorie oder ID suchen..."
+            aria-label="Thema, Kategorie oder ID suchen"
+            className="w-full rounded-lg border border-slate-300 bg-[#F4F6F8] py-2 pl-9 pr-3 text-sm text-[#172B45] placeholder:text-[#5E6B78] focus:bg-white"
+          />
+        </div>
+      </div>
+
+      {/* Modulkarten */}
+      {filteredModules.length === 0 ? (
+        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-[#5E6B78]">
+          Keine passenden Lerneinheiten gefunden.
+        </div>
+      ) : (
+        <div className="grid gap-6 md:grid-cols-3">
+          {filteredModules.map((mod) => (
+            <article
+              key={mod.id}
+              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-[#183B61]/40 hover:shadow-md"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+                  <span className="rounded-full bg-[#10243D] px-2.5 py-0.5 text-white">
+                    {mod.id}
+                  </span>
+                  <span className="text-[#B85300]">{mod.level}</span>
+                </div>
+                <h2 className="mt-3 text-xl font-bold text-[#10243D]">
+                  {mod.title}
+                </h2>
+                <p className="mt-1 text-xs font-medium text-[#183B61]">
+                  {mod.category} · ca. {mod.estimatedMinutes} Min.
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-[#5E6B78]">
+                  {mod.learningObjective}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleOpenModule(mod.id)}
+                className="mt-6 w-full rounded-xl bg-[#F4F6F8] px-4 py-2.5 text-sm font-semibold text-[#10243D] transition hover:bg-[#10243D] hover:text-white"
+              >
+                Lerneinheit öffnen
+              </button>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

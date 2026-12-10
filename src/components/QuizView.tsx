@@ -6,6 +6,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useState } from 'react';
+import { KNOWLEDGE_MODULES } from '../data/knowledgeLibrary';
 import { LAB_MODULES } from '../data/labs';
 import { QUIZ_QUESTIONS } from '../data/quiz';
 import {
@@ -22,9 +23,31 @@ interface QuizViewProps {
 
 const SESSION_SIZE = 10;
 
+const LIBRARY_QUIZ_QUESTIONS: QuizQuestion[] = KNOWLEDGE_MODULES.flatMap((mod) =>
+  mod.knowledgeQuestions.map((kq, idx) => ({
+    id: `${mod.id}-q${idx + 1}`,
+    type: 'single',
+    topic: mod.title,
+    question: kq.question,
+    options: kq.options.map((text, optIdx) => ({
+      id: String.fromCharCode(97 + optIdx),
+      text,
+    })),
+    correctOptionIds: [String.fromCharCode(97 + kq.correctIndex)],
+    explanation: kq.explanation,
+    recommendedLabId: 'lab-5-recurring-task-selection',
+    sourceId: 'ms-learn-copilot',
+  }))
+);
+
+const ALL_QUIZ_QUESTIONS: QuizQuestion[] = [
+  ...QUIZ_QUESTIONS,
+  ...LIBRARY_QUIZ_QUESTIONS,
+];
+
 export function QuizView({ onOpenLab }: QuizViewProps) {
   const [sessionQuestions, setSessionQuestions] = useState<QuizQuestion[]>(() =>
-    createQuizSession(QUIZ_QUESTIONS, SESSION_SIZE)
+    createQuizSession(ALL_QUIZ_QUESTIONS, SESSION_SIZE)
   );
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswersMap>({});
@@ -65,7 +88,7 @@ export function QuizView({ onOpenLab }: QuizViewProps) {
   };
 
   const handleRestart = () => {
-    setSessionQuestions(createQuizSession(QUIZ_QUESTIONS, SESSION_SIZE));
+    setSessionQuestions(createQuizSession(ALL_QUIZ_QUESTIONS, SESSION_SIZE));
     setCurrentIdx(0);
     setAnswers({});
     setSubmittedIds({});
@@ -149,7 +172,7 @@ export function QuizView({ onOpenLab }: QuizViewProps) {
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-6">
         <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
-          Wissenscheck · Zufallsrunde ({sessionQuestions.length} aus {QUIZ_QUESTIONS.length} Fragen)
+          Wissenscheck · Zufallsrunde ({sessionQuestions.length} aus {ALL_QUIZ_QUESTIONS.length} Fragen)
         </p>
         <h1 className="mt-1 text-3xl font-extrabold text-[#10243D]">
           Teste dein Copilot-Wissen

@@ -173,10 +173,59 @@ export interface FreshnessEvaluation {
   daysUntilReview: number | null;
 }
 
+export type KnowledgeLevel = 'Einsteiger' | 'Fortgeschritten' | 'Experte';
+
+export interface KnowledgeQuizItem {
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+export interface KnowledgeResource {
+  title: string;
+  provider: string;
+  url: string;
+}
+
+export interface KnowledgeModule {
+  id: string;
+  title: string;
+  category: string;
+  level: KnowledgeLevel;
+  estimatedMinutes: number;
+  learningObjective: string;
+  explanation: string;
+  keyTakeaways: string[];
+  practicalExample: {
+    title: string;
+    origin: 'kika_demonstration' | 'didactic_new';
+    description: string;
+    workflow: string[];
+    expectedOutput?: string[];
+    learningValue: string;
+  };
+  exercise: {
+    title: string;
+    origin: 'kika_demonstration' | 'didactic_new';
+    instructions: string[];
+    examplePrompt?: string;
+    expectedResult: string;
+    evaluationCriteria?: string[];
+  };
+  knowledgeQuestions: KnowledgeQuizItem[];
+  commonErrors: string[];
+  limitations: string[];
+  publicLearningResources: KnowledgeResource[];
+  reviewStatusLabel: string;
+  reviewNotes: string;
+}
+
 export type AppSection =
   | 'home'
   | 'finder'
   | 'compare'
+  | 'library'
   | 'labs'
   | 'quiz'
   | 'governance';
