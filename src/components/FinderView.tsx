@@ -19,6 +19,7 @@ import {
 } from '../logic/finderEngine';
 import type {
   AppSection,
+  CatalogToolId,
   FinderAnswers,
   FinderRefinement,
   FinderTask,
@@ -26,9 +27,10 @@ import type {
 
 interface FinderViewProps {
   onNavigate: (section: AppSection) => void;
+  onCompareTools: (tools: CatalogToolId[]) => void;
 }
 
-export function FinderView({ onNavigate }: FinderViewProps) {
+export function FinderView({ onNavigate, onCompareTools }: FinderViewProps) {
   const { t } = useLanguage();
   const [answers, setAnswers] = useState<FinderAnswers>({});
   const [step, setStep] = useState<number>(1);
@@ -124,7 +126,7 @@ export function FinderView({ onNavigate }: FinderViewProps) {
           {step === 1 && (
             <div>
               <h2 className="text-xl font-bold text-[#10243D]">
-                Was möchtest du konkret erreichen?
+                {t.finder.q1Title}
               </h2>
               <p className="mt-1 text-sm text-[#5E6B78]">
                 Wähle deine Aufgabe – wir fragen nur dann nach, wenn es für die Werkzeugwahl entscheidend ist.
@@ -324,7 +326,17 @@ export function FinderView({ onNavigate }: FinderViewProps) {
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
-                onClick={() => onNavigate('compare')}
+                onClick={() => {
+                  const altTools = recommendation.alternatives
+                    .map((a) => a.toolId)
+                    .filter((id): id is CatalogToolId => id !== 'combination');
+                  const combined = Array.from(
+                    new Set([...recommendation.toolIds, ...altTools])
+                  );
+                  onCompareTools(
+                    combined.length > 0 ? combined : ['projects', 'workspaces']
+                  );
+                }}
                 className="inline-flex items-center gap-2 rounded-lg bg-[#183B61] px-4 py-2 text-sm font-semibold text-white hover:bg-[#10243D]"
               >
                 <GitCompare className="h-4 w-4" aria-hidden="true" />

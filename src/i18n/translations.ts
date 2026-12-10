@@ -234,7 +234,7 @@ export const TRANSLATIONS: Record<AppLanguage, UiTranslations> = {
         'Deterministische Empfehlung ohne Zufallsantworten – basierend auf deiner Arbeitsweise und deinem Ziel.',
       doneLabel: 'Empfehlung ermittelt',
       stepOf: 'Schritt',
-      q1Title: 'Frage 1: Wie möchtest du arbeiten?',
+      q1Title: 'Was möchtest du konkret erreichen?',
       q2Title: 'Frage 2: Was möchtest du hauptsächlich erreichen?',
       q3Title:
         'Frage 3: Sollen die Ergebnisse privat bleiben oder gemeinsam bearbeitet werden?',
@@ -411,7 +411,7 @@ export const TRANSLATIONS: Record<AppLanguage, UiTranslations> = {
         'Deterministic recommendation without random guesses – based on how you work and your goal.',
       doneLabel: 'Recommendation ready',
       stepOf: 'Step',
-      q1Title: 'Question 1: How do you prefer to work?',
+      q1Title: 'What do you want to achieve?',
       q2Title: 'Question 2: What is your primary goal?',
       q3Title:
         'Question 3: Should results stay private or be edited collaboratively?',
@@ -588,7 +588,7 @@ export const TRANSLATIONS: Record<AppLanguage, UiTranslations> = {
         'Recommandation déterministe sans réponse aléatoire – selon votre mode de travail et votre objectif.',
       doneLabel: 'Recommandation prête',
       stepOf: 'Étape',
-      q1Title: 'Question 1 : Comment souhaitez-vous travailler ?',
+      q1Title: 'Que souhaitez-vous accomplir concrètement ?',
       q2Title: 'Question 2 : Quel est votre objectif principal ?',
       q3Title:
         'Question 3 : Les résultats doivent-ils rester privés ou être coédités ?',

@@ -1,11 +1,13 @@
 import { AlertCircle, CheckCircle2, ExternalLink, Info, X } from 'lucide-react';
 import { useEffect } from 'react';
-import type { AppSection, ProductInfo } from '../types/domain';
+import { useLanguage } from '../i18n/LanguageContext';
+import type { AppSection, CatalogToolId, ProductInfo } from '../types/domain';
 
 interface ProductDetailModalProps {
   product: ProductInfo | null;
   onClose: () => void;
   onNavigate: (section: AppSection) => void;
+  onCompareTools?: (tools: CatalogToolId[]) => void;
   onOpenLibraryModule?: (moduleId: string) => void;
 }
 
@@ -13,8 +15,10 @@ export function ProductDetailModal({
   product,
   onClose,
   onNavigate,
+  onCompareTools,
   onOpenLibraryModule,
 }: ProductDetailModalProps) {
+  const { t } = useLanguage();
   useEffect(() => {
     if (!product) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -157,12 +161,20 @@ export function ProductDetailModal({
             <button
               type="button"
               onClick={() => {
-                onClose();
-                onNavigate('compare');
+                if (onCompareTools) {
+                  onClose();
+                  onCompareTools([
+                    product.id,
+                    product.id === 'projects' ? 'workspaces' : 'projects',
+                  ]);
+                } else {
+                  onClose();
+                  onNavigate('compare');
+                }
               }}
               className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#10243D] hover:bg-slate-50"
             >
-              Im Vergleich ansehen
+              {t.finder.compareBtn}
             </button>
             <button
               type="button"
@@ -172,7 +184,7 @@ export function ProductDetailModal({
               }}
               className="rounded-lg bg-[#FF7900] px-4 py-2 text-sm font-bold text-[#10243D] hover:bg-[#e56d00]"
             >
-              Werkzeugfinder starten
+              {t.hero.ctaFinder}
             </button>
           </div>
         </div>

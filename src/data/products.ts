@@ -1,4 +1,4 @@
-import type { CatalogToolId, ProductInfo, ToolId } from '../types/domain';
+import type { CatalogToolId, ProductInfo } from '../types/domain';
 
 export const PRODUCTS: ProductInfo[] = [
   {
@@ -354,12 +354,6 @@ export const PRODUCTS: ProductInfo[] = [
     sourceIds: ['ms-support-copilot'],
     relatedLibraryId: 'KIKA-014',
   },
-];
-
-export const CORE_COMPARISON_TOOL_IDS: ToolId[] = [
-  'projects',
-  'notebooks',
-  'workspaces',
 ];
 
 export const PRODUCT_MAP: Record<CatalogToolId, ProductInfo> = Object.fromEntries(

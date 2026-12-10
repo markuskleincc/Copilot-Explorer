@@ -12,7 +12,7 @@ import { QuizView } from './components/QuizView';
 import { VERSION_METADATA } from './data/version';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { evaluateFreshness } from './logic/freshnessEngine';
-import type { AppSection } from './types/domain';
+import type { AppSection, CatalogToolId } from './types/domain';
 
 function AppShell() {
   const { t } = useLanguage();
@@ -21,6 +21,9 @@ function AppShell() {
   const [selectedLibraryModuleId, setSelectedLibraryModuleId] = useState<string | null>(
     null
   );
+  const [selectedComparisonTools, setSelectedComparisonTools] = useState<
+    CatalogToolId[] | null
+  >(null);
 
   const freshness = useMemo(() => evaluateFreshness(VERSION_METADATA), []);
 
@@ -28,7 +31,16 @@ function AppShell() {
     if (section === 'library') {
       setSelectedLibraryModuleId(null);
     }
+    if (section === 'compare') {
+      setSelectedComparisonTools(null);
+    }
     setActiveSection(section);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleCompareTools = (tools: CatalogToolId[]) => {
+    setSelectedComparisonTools(tools);
+    setActiveSection('compare');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -59,11 +71,19 @@ function AppShell() {
         {activeSection === 'home' && (
           <HomeView
             onNavigate={handleNavigate}
+            onCompareTools={handleCompareTools}
             onOpenLibraryModule={handleOpenLibraryModule}
           />
         )}
-        {activeSection === 'finder' && <FinderView onNavigate={handleNavigate} />}
-        {activeSection === 'compare' && <ComparisonView />}
+        {activeSection === 'finder' && (
+          <FinderView
+            onNavigate={handleNavigate}
+            onCompareTools={handleCompareTools}
+          />
+        )}
+        {activeSection === 'compare' && (
+          <ComparisonView initialTools={selectedComparisonTools} />
+        )}
         {activeSection === 'library' && (
           <LibraryView initialModuleId={selectedLibraryModuleId} />
         )}

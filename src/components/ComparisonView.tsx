@@ -1,14 +1,22 @@
 import { AlertTriangle, CheckCircle2, Info, Search } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { COMPARISON_CRITERIA } from '../data/comparison';
-import { CORE_COMPARISON_TOOL_IDS, PRODUCT_MAP } from '../data/products';
+import { PRODUCT_MAP, PRODUCTS } from '../data/products';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   filterComparisonCriteria,
   hasCriterionDifference,
   summarizeComparison,
 } from '../logic/comparisonEngine';
-import type { CriterionCategory, ToolId, VerificationStatus } from '../types/domain';
+import type {
+  CatalogToolId,
+  CriterionCategory,
+  VerificationStatus,
+} from '../types/domain';
+
+interface ComparisonViewProps {
+  initialTools?: CatalogToolId[] | null;
+}
 
 const CATEGORIES: (CriterionCategory | 'Alle')[] = [
   'Alle',
@@ -16,6 +24,21 @@ const CATEGORIES: (CriterionCategory | 'Alle')[] = [
   'Zusammenarbeit',
   'Funktionen',
   'Rahmenbedingungen',
+];
+
+const COMPARISON_PRESETS: { label: string; tools: CatalogToolId[] }[] = [
+  {
+    label: 'Arbeitsbereiche (3)',
+    tools: ['projects', 'notebooks', 'workspaces'],
+  },
+  {
+    label: 'Agenten & Automatisierung (4)',
+    tools: ['agent-builder', 'copilot-studio', 'cowork', 'skills-plugins'],
+  },
+  {
+    label: 'Recherche & Daten (4)',
+    tools: ['researcher', 'analyst', 'notebooks', 'copilot-pages'],
+  },
 ];
 
 function VerificationBadge({ status }: { status: VerificationStatus }) {
@@ -43,18 +66,25 @@ function VerificationBadge({ status }: { status: VerificationStatus }) {
   );
 }
 
-export function ComparisonView() {
+export function ComparisonView({ initialTools }: ComparisonViewProps) {
   const { t } = useLanguage();
-  const [selectedTools, setSelectedTools] = useState<ToolId[]>([
-    'projects',
-    'notebooks',
-    'workspaces',
-  ]);
+  const [selectedTools, setSelectedTools] = useState<CatalogToolId[]>(
+    initialTools && initialTools.length > 0
+      ? initialTools
+      : ['projects', 'workspaces', 'copilot-pages', 'agent-builder']
+  );
+
+  useEffect(() => {
+    if (initialTools && initialTools.length > 0) {
+      setSelectedTools(initialTools);
+    }
+  }, [initialTools]);
+
   const [category, setCategory] = useState<CriterionCategory | 'Alle'>('Alle');
   const [onlyDifferences, setOnlyDifferences] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  const toggleTool = (toolId: ToolId) => {
+  const toggleTool = (toolId: CatalogToolId) => {
     setSelectedTools((prev) => {
       if (prev.includes(toolId)) {
         return prev.length > 1 ? prev.filter((id) => id !== toolId) : prev;
@@ -95,27 +125,19 @@ export function ComparisonView() {
 
       {/* Filterleiste */}
       <div className="mb-6 space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Werkzeuge auswählen">
-            {CORE_COMPARISON_TOOL_IDS.map((toolId) => {
-              const product = PRODUCT_MAP[toolId];
-              const active = selectedTools.includes(product.id as ToolId);
-              return (
-                <button
-                  key={product.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => toggleTool(product.id as ToolId)}
-                  className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
-                    active
-                      ? 'bg-[#10243D] text-white'
-                      : 'border border-slate-300 bg-[#F4F6F8] text-[#172B45] hover:bg-slate-200'
-                  }`}
-                >
-                  {product.name}
-                </button>
-              );
-            })}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold text-[#5E6B78]">Schnellauswahl:</span>
+            {COMPARISON_PRESETS.map((preset) => (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => setSelectedTools(preset.tools)}
+                className="rounded-lg border border-[#183B61]/25 bg-[#F4F6F8] px-2.5 py-1 text-xs font-semibold text-[#183B61] hover:bg-[#183B61] hover:text-white"
+              >
+                {preset.label}
+              </button>
+            ))}
           </div>
 
           <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#10243D]">
@@ -127,6 +149,27 @@ export function ComparisonView() {
             />
             <span>{t.compare.onlyDifferences}</span>
           </label>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Werkzeuge auswählen">
+          {PRODUCTS.map((product) => {
+            const active = selectedTools.includes(product.id);
+            return (
+              <button
+                key={product.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => toggleTool(product.id)}
+                className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                  active
+                    ? 'bg-[#10243D] text-white'
+                    : 'border border-slate-300 bg-[#F4F6F8] text-[#172B45] hover:bg-slate-200'
+                }`}
+              >
+                {product.name}
+              </button>
+            );
+          })}
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -190,7 +233,7 @@ export function ComparisonView() {
               <thead>
                 <tr className="border-b border-slate-200 bg-[#10243D] text-white">
                   <th scope="col" className="w-56 p-4 font-bold">
-                    Kriterium
+                    {t.compare.criterionCol}
                   </th>
                   {selectedTools.map((toolId) => (
                     <th key={toolId} scope="col" className="p-4 font-bold">
@@ -215,7 +258,7 @@ export function ComparisonView() {
                           </span>
                           {isDiff && (
                             <span className="mt-1 inline-block w-fit rounded bg-[#FF7900]/20 px-2 py-0.5 text-[11px] font-bold text-[#10243D]">
-                              Unterschied
+                              {t.compare.differenceBadge}
                             </span>
                           )}
                         </div>

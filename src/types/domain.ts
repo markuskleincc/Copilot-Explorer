@@ -127,7 +127,7 @@ export interface ComparisonCriterion {
   label: string;
   category: CriterionCategory;
   description: string;
-  values: Record<ToolId, ComparisonCell>;
+  values: Record<CatalogToolId, ComparisonCell>;
 }
 
 export interface LabStep {

@@ -53,4 +53,15 @@ describe('dataIntegrity', () => {
       }
     }
   });
+
+  it('deckt im Funktionsvergleich alle 11 Werkzeuge in jedem Kriterium mit gültiger Quelle ab', () => {
+    for (const criterion of COMPARISON_CRITERIA) {
+      for (const product of PRODUCTS) {
+        const cell = criterion.values[product.id];
+        expect(cell).toBeDefined();
+        expect(cell.value.length).toBeGreaterThan(0);
+        expect(SOURCE_MAP[cell.sourceId]).toBeDefined();
+      }
+    }
+  });
 });

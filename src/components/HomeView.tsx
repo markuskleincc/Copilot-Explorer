@@ -36,6 +36,7 @@ import { ProductDetailModal } from './ProductDetailModal';
 
 interface HomeViewProps {
   onNavigate: (section: AppSection) => void;
+  onCompareTools: (tools: CatalogToolId[]) => void;
   onOpenLibraryModule: (moduleId: string) => void;
 }
 
@@ -80,7 +81,11 @@ const LEARNING_PATH = [
   },
 ];
 
-export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
+export function HomeView({
+  onNavigate,
+  onCompareTools,
+  onOpenLibraryModule,
+}: HomeViewProps) {
   const { t } = useLanguage();
   const [selectedProduct, setSelectedProduct] = useState<ProductInfo | null>(null);
   const [availabilityFilter, setAvailabilityFilter] = useState<
@@ -490,6 +495,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}
         onNavigate={onNavigate}
+        onCompareTools={onCompareTools}
         onOpenLibraryModule={onOpenLibraryModule}
       />
     </div>

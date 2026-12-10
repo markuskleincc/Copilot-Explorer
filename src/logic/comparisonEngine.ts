@@ -1,11 +1,11 @@
 import type {
+  CatalogToolId,
   ComparisonCriterion,
   CriterionCategory,
-  ToolId,
 } from '../types/domain';
 
 export interface ComparisonFilter {
-  selectedTools: ToolId[];
+  selectedTools: CatalogToolId[];
   category: CriterionCategory | 'Alle';
   onlyDifferences: boolean;
   searchQuery: string;
@@ -13,7 +13,7 @@ export interface ComparisonFilter {
 
 export function hasCriterionDifference(
   criterion: ComparisonCriterion,
-  selectedTools: ToolId[]
+  selectedTools: CatalogToolId[]
 ): boolean {
   if (selectedTools.length < 2) {
     return false;
@@ -56,7 +56,7 @@ export function filterComparisonCriteria(
 
 export function summarizeComparison(
   criteria: ComparisonCriterion[],
-  selectedTools: ToolId[]
+  selectedTools: CatalogToolId[]
 ): { commonalities: string[]; differencesCount: number } {
   if (selectedTools.length < 2) {
     return { commonalities: [], differencesCount: 0 };
