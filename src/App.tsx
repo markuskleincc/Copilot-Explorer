@@ -7,6 +7,7 @@ import { HomeView } from './components/HomeView';
 import { LabView } from './components/LabView';
 import { LibraryView } from './components/LibraryView';
 import { Navbar } from './components/Navbar';
+import { PromptWorkbench } from './components/PromptWorkbench';
 import { QuizView } from './components/QuizView';
 import { VERSION_METADATA } from './data/version';
 import { evaluateFreshness } from './logic/freshnessEngine';
@@ -64,6 +65,7 @@ export function App() {
         {activeSection === 'library' && (
           <LibraryView initialModuleId={selectedLibraryModuleId} />
         )}
+        {activeSection === 'workbench' && <PromptWorkbench />}
         {activeSection === 'labs' && <LabView initialLabId={selectedLabId} />}
         {activeSection === 'quiz' && <QuizView onOpenLab={handleOpenLab} />}
         {activeSection === 'governance' && (

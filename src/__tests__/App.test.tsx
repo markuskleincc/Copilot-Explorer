@@ -10,7 +10,7 @@ describe('App Integration', () => {
 
     expect(screen.getByRole('heading', { name: /COPILOT EXPLORER/i })).toBeInTheDocument();
 
-    const detailButtons = screen.getAllByRole('button', { name: /Details ansehen/i });
+    const detailButtons = screen.getAllByRole('button', { name: /Details/i });
     await user.click(detailButtons[0]);
 
     expect(screen.getByRole('dialog')).toBeInTheDocument();

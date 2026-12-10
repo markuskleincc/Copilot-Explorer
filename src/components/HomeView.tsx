@@ -1,18 +1,32 @@
 import {
   ArrowRight,
   BookMarked,
+  Bot,
   Compass,
   FolderKanban,
   GitCompare,
   GraduationCap,
   HelpCircle,
+  Layers,
   Library,
+  Lightbulb,
+  MessageSquareMore,
+  RefreshCw,
+  Sparkles,
   Users,
+  Wand2,
+  Wrench,
 } from 'lucide-react';
 import { useState } from 'react';
 import { KNOWLEDGE_MODULES } from '../data/knowledgeLibrary';
 import { PRODUCTS } from '../data/products';
-import type { AppSection, ProductInfo, ToolId } from '../types/domain';
+import { DAILY_IMPULSES } from '../data/promptBuilder';
+import type {
+  AppSection,
+  AvailabilityCategory,
+  CatalogToolId,
+  ProductInfo,
+} from '../types/domain';
 import { ProductDetailModal } from './ProductDetailModal';
 
 interface HomeViewProps {
@@ -20,17 +34,29 @@ interface HomeViewProps {
   onOpenLibraryModule: (moduleId: string) => void;
 }
 
-const TOOL_ICONS: Record<ToolId, typeof FolderKanban> = {
+const TOOL_ICONS: Record<CatalogToolId, typeof FolderKanban> = {
   projects: FolderKanban,
   notebooks: BookMarked,
   workspaces: Users,
+  cowork: Sparkles,
+  'agent-builder': Bot,
+  'copilot-studio': Layers,
+  'facilitator-loop': MessageSquareMore,
+  'skills-plugins': Wrench,
 };
+
+const AVAILABILITY_FILTERS: { id: AvailabilityCategory | 'alle'; label: string }[] = [
+  { id: 'alle', label: 'Alle Werkzeuge (8)' },
+  { id: 'sofort', label: 'Sofort nutzbar' },
+  { id: 'rollout', label: 'Rollout / Vorschau (vorab einlesen)' },
+  { id: 'erweitert', label: 'Erweiterte Option' },
+];
 
 const LEARNING_PATH = [
   {
     step: '1. Entdecken',
     title: 'Werkzeuge kennenlernen',
-    desc: 'Verstehe den Unterschied zwischen Projekten, Notizbüchern und Workspaces.',
+    desc: 'Verstehe, welches Copilot-Werkzeug wofür gedacht ist – auch für kommende Funktionen.',
     target: 'finder' as AppSection,
   },
   {
@@ -42,19 +68,32 @@ const LEARNING_PATH = [
   {
     step: '3. Verstehen',
     title: 'Wissen testen',
-    desc: 'Überprüfe dein Verständnis in 12 praxisnahen Quiz-Fragen mit sofortigem Feedback.',
+    desc: 'Zufällige 10er-Runden aus 80 Fragen mit gemischten Antworten und direktem Feedback.',
     target: 'quiz' as AppSection,
   },
   {
     step: '4. Anwenden',
-    title: 'Im Praxislabor üben',
-    desc: 'Durchlaufe 5 geführte Schritt-für-Schritt-Module für deinen Arbeitsalltag.',
-    target: 'labs' as AppSection,
+    title: 'Im Praxislabor & Baukasten',
+    desc: 'Geführte Lernmodule durchlaufen oder sofort eigene Profi-Prompts zusammenstellen.',
+    target: 'workbench' as AppSection,
   },
 ];
 
 export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
   const [selectedProduct, setSelectedProduct] = useState<ProductInfo | null>(null);
+  const [availabilityFilter, setAvailabilityFilter] = useState<
+    AvailabilityCategory | 'alle'
+  >('alle');
+  const [impulseIndex, setImpulseIndex] = useState(0);
+
+  const visibleProducts =
+    availabilityFilter === 'alle'
+      ? PRODUCTS
+      : PRODUCTS.filter((p) => p.availabilityCategory === availabilityFilter);
+
+  const currentImpulse = DAILY_IMPULSES[impulseIndex];
+  const nextImpulse = () =>
+    setImpulseIndex((prev) => (prev + 1) % DAILY_IMPULSES.length);
 
   return (
     <div className="space-y-16">
@@ -72,9 +111,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
               Welches Copilot-Werkzeug passt zu deiner Aufgabe?
             </p>
             <p className="mt-4 text-base leading-relaxed text-slate-200 sm:text-lg">
-              Entdecke Microsoft Copilot-Projekte, Notizbücher und Workspaces.
-              Vergleiche ihre Möglichkeiten und finde heraus, wie du sie sinnvoll
-              einsetzen kannst.
+              Entdecke die gesamte Microsoft 365 Copilot-Werkzeugwelt – von sofort nutzbaren Funktionen bis zu kommenden Rollout-Features. Vergleiche Möglichkeiten, teste dein Wissen und baue bessere Prompts.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -110,6 +147,14 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
                 <Library className="h-4 w-4" aria-hidden="true" />
                 <span>Wissensbibliothek</span>
               </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('workbench')}
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-transparent px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+              >
+                <Wand2 className="h-4 w-4" aria-hidden="true" />
+                <span>Prompt-Baukasten</span>
+              </button>
             </div>
 
             <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-3.5 py-2">
@@ -129,63 +174,137 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
         </div>
       </section>
 
-      {/* Drei Produktkarten */}
+      {/* Impuls des Tages + Prompt-Baukasten Quick-Banner */}
+      <section aria-label="Tagesimpuls und Prompt-Baukasten" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-8">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FF7900]/20 px-3 py-1 text-xs font-bold text-[#10243D]">
+                  <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
+                  Impuls für deine Praxis · {currentImpulse.tag}
+                </span>
+                <button
+                  type="button"
+                  onClick={nextImpulse}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#183B61] hover:text-[#10243D]"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Nächster Impuls</span>
+                </button>
+              </div>
+              <h2 className="mt-3 text-lg font-bold text-[#10243D]">
+                {currentImpulse.title}
+              </h2>
+              <p className="mt-1 text-sm leading-relaxed text-[#5E6B78]">
+                {currentImpulse.tip}
+              </p>
+            </div>
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={() => onOpenLibraryModule(currentImpulse.relatedModuleId)}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#183B61] underline decoration-[#FF7900] underline-offset-4 hover:text-[#10243D]"
+              >
+                <span>Passende KiKA-Lerneinheit ({currentImpulse.relatedModuleId}) öffnen</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-2xl bg-[#183B61] p-6 text-white lg:col-span-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF7900]">
+                <Wand2 className="h-4 w-4" aria-hidden="true" />
+                Sofort anwenden
+              </span>
+              <h2 className="mt-2 text-lg font-bold">Prompt-Baukasten</h2>
+              <p className="mt-1 text-xs leading-relaxed text-slate-200">
+                Stelle dir in 4 Klicks einen strukturierten, kopierbaren Profi-Prompt inkl. Qualitätsregeln zusammen.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('workbench')}
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF7900] px-4 py-2.5 text-sm font-bold text-[#10243D] transition hover:bg-[#e56d00]"
+            >
+              <span>Baukasten öffnen</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Erweiterte Werkzeuglandschaft */}
       <section aria-labelledby="products-heading" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h2 id="products-heading" className="text-2xl font-bold text-[#10243D]">
-              Die drei Arbeitsbereiche im Überblick
+              Copilot-Werkzeuglandschaft im Überblick
             </h2>
             <p className="mt-1 text-sm text-[#5E6B78]">
-              Klicke auf eine Karte, um Stärken, Einschränkungen und Voraussetzungen im Detail zu öffnen.
+              Entdecke sofort nutzbare Werkzeuge sowie Funktionen im Rollout – inklusive „Was kann das besser?“ und ehrlichem Verfügbarkeitsstatus.
             </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Verfügbarkeit filtern">
+            {AVAILABILITY_FILTERS.map((filter) => (
+              <button
+                key={filter.id}
+                type="button"
+                onClick={() => setAvailabilityFilter(filter.id)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  availabilityFilter === filter.id
+                    ? 'bg-[#FF7900] text-[#10243D]'
+                    : 'border border-slate-200 bg-white text-[#5E6B78] hover:text-[#10243D]'
+                }`}
+              >
+                {filter.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          {PRODUCTS.map((product) => {
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {visibleProducts.map((product) => {
             const Icon = TOOL_ICONS[product.id];
             return (
               <article
                 key={product.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-[#183B61]/40 hover:shadow-md"
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#183B61]/40 hover:shadow-md"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#10243D] text-white">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#10243D] text-white">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <span className="rounded-full bg-[#F4F6F8] px-3 py-1 text-xs font-semibold text-[#183B61]">
+                    <span className="rounded-full bg-[#F4F6F8] px-2.5 py-1 text-[11px] font-semibold text-[#183B61]">
                       {product.statusBadge}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-xl font-bold text-[#10243D]">
+                  <h3 className="mt-4 text-lg font-bold text-[#10243D]">
                     {product.name}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#5E6B78]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#5E6B78]">
                     {product.shortDescription}
                   </p>
 
-                  <dl className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs">
+                  <div className="mt-4 space-y-2 border-t border-slate-100 pt-3 text-xs">
                     <div>
-                      <dt className="font-semibold text-[#10243D]">Hauptzweck</dt>
-                      <dd className="mt-0.5 text-[#5E6B78]">{product.primaryPurpose}</dd>
+                      <span className="font-semibold text-[#10243D]">Was kann das besser?</span>
+                      <p className="mt-0.5 text-[#5E6B78]">{product.whatItDoesBetter}</p>
                     </div>
-                    <div>
-                      <dt className="font-semibold text-[#10243D]">Typische Anwendung</dt>
-                      <dd className="mt-0.5 text-[#5E6B78]">{product.typicalUseCase}</dd>
-                    </div>
-                  </dl>
+                  </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setSelectedProduct(product)}
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#183B61]/25 bg-[#F4F6F8] px-4 py-2.5 text-sm font-semibold text-[#10243D] transition hover:bg-[#183B61] hover:text-white"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#183B61]/25 bg-[#F4F6F8] px-4 py-2 text-xs font-semibold text-[#10243D] transition hover:bg-[#183B61] hover:text-white"
                 >
-                  <span>Details ansehen</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <span>Details & Voraussetzungen</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </article>
             );
@@ -213,12 +332,12 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
             className="inline-flex items-center gap-2 self-start rounded-xl bg-[#10243D] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#183B61]"
           >
             <Library className="h-4 w-4" aria-hidden="true" />
-            <span>Alle Module in der Wissensbibliothek öffnen</span>
+            <span>Alle {KNOWLEDGE_MODULES.length} Module öffnen</span>
           </button>
         </div>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {KNOWLEDGE_MODULES.map((mod) => (
+          {KNOWLEDGE_MODULES.slice(0, 6).map((mod) => (
             <button
               key={mod.id}
               type="button"
@@ -299,6 +418,7 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}
         onNavigate={onNavigate}
+        onOpenLibraryModule={onOpenLibraryModule}
       />
     </div>
   );

@@ -1,7 +1,7 @@
 import { AlertTriangle, CheckCircle2, Info, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { COMPARISON_CRITERIA } from '../data/comparison';
-import { PRODUCT_MAP, PRODUCTS } from '../data/products';
+import { CORE_COMPARISON_TOOL_IDS, PRODUCT_MAP } from '../data/products';
 import {
   filterComparisonCriteria,
   hasCriterionDifference,
@@ -95,14 +95,15 @@ export function ComparisonView() {
       <div className="mb-6 space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Werkzeuge auswählen">
-            {PRODUCTS.map((product) => {
-              const active = selectedTools.includes(product.id);
+            {CORE_COMPARISON_TOOL_IDS.map((toolId) => {
+              const product = PRODUCT_MAP[toolId];
+              const active = selectedTools.includes(product.id as ToolId);
               return (
                 <button
                   key={product.id}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => toggleTool(product.id)}
+                  onClick={() => toggleTool(product.id as ToolId)}
                   className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
                     active
                       ? 'bg-[#10243D] text-white'

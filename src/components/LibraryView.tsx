@@ -10,6 +10,7 @@ import {
   HelpCircle,
   Lightbulb,
   Search,
+  Shuffle,
   XCircle,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -28,6 +29,27 @@ const LEVELS: (KnowledgeLevel | 'Alle')[] = [
   'Experte',
 ];
 
+const CURATED_TRACKS = [
+  {
+    id: 'track-starter',
+    title: 'Einsteiger-Starterpaket',
+    subtitle: 'KI verstehen, sauber prompten & sicher prüfen',
+    moduleIds: ['KIKA-001', 'KIKA-002', 'KIKA-006', 'KIKA-005', 'KIKA-023'],
+  },
+  {
+    id: 'track-meetings',
+    title: 'Meeting- & Team-Profi',
+    subtitle: 'Teams, Transkripte, Facilitator, Loop & Whiteboard',
+    moduleIds: ['KIKA-012', 'KIKA-013', 'KIKA-014', 'KIKA-026', 'KIKA-016'],
+  },
+  {
+    id: 'track-agents',
+    title: 'Agenten-Baumeister',
+    subtitle: 'Von Agent Builder über Tests bis Copilot Studio & Skills',
+    moduleIds: ['KIKA-019', 'KIKA-020', 'KIKA-027', 'KIKA-021', 'KIKA-022'],
+  },
+];
+
 export function LibraryView({ initialModuleId }: LibraryViewProps) {
   const [selectedModuleId, setSelectedModuleId] = useState<string | null>(
     initialModuleId ?? null
@@ -38,7 +60,16 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
   }, [initialModuleId]);
   const [searchQuery, setSearchQuery] = useState('');
   const [levelFilter, setLevelFilter] = useState<KnowledgeLevel | 'Alle'>('Alle');
+  const [categoryFilter, setCategoryFilter] = useState<string>('Alle');
   const [copiedPrompt, setCopiedPrompt] = useState(false);
+
+  const categories = useMemo(
+    () => [
+      'Alle',
+      ...Array.from(new Set(KNOWLEDGE_MODULES.map((m) => m.category))).sort(),
+    ],
+    []
+  );
 
   // Modul-Kurzquiz-State
   const [quizAnswers, setQuizAnswers] = useState<Record<number, string>>({});
@@ -50,6 +81,9 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
       .sort((a, b) => a.id.localeCompare(b.id))
       .filter((mod) => {
         if (levelFilter !== 'Alle' && mod.level !== levelFilter) return false;
+        if (categoryFilter !== 'Alle' && mod.category !== categoryFilter) {
+          return false;
+        }
         if (!q) return true;
         return (
           mod.title.toLowerCase().includes(q) ||
@@ -58,7 +92,7 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
           mod.id.toLowerCase().includes(q)
         );
       });
-  }, [searchQuery, levelFilter]);
+  }, [searchQuery, levelFilter, categoryFilter]);
 
   const activeModule: KnowledgeModule | null =
     KNOWLEDGE_MODULES.find((m) => m.id === selectedModuleId) ?? null;
@@ -387,52 +421,120 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
     );
   }
 
+  const handleOpenRandom = () => {
+    const pool = filteredModules.length > 0 ? filteredModules : KNOWLEDGE_MODULES;
+    const randomMod = pool[Math.floor(Math.random() * pool.length)];
+    if (randomMod) {
+      handleOpenModule(randomMod.id);
+    }
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-8">
-        <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
-          KiKA-Wissensbibliothek · Nachschlagewerk
-        </p>
-        <h1 className="mt-1 text-3xl font-extrabold text-[#10243D]">
-          Copilot-Wissensbibliothek
-        </h1>
-        <p className="mt-2 text-sm text-[#5E6B78]">
-          Kompakte, öffentlich freigegebene Lerneinheiten mit Praxisbeispielen, Übungen und Kurz-Checks.
-        </p>
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
+            KiKA-Wissensbibliothek · Nachschlagewerk
+          </p>
+          <h1 className="mt-1 text-3xl font-extrabold text-[#10243D]">
+            Copilot-Wissensbibliothek ({KNOWLEDGE_MODULES.length} Module)
+          </h1>
+          <p className="mt-2 text-sm text-[#5E6B78]">
+            Kompakte, öffentlich freigegebene Lerneinheiten mit Praxisbeispielen, Übungen und Kurz-Checks.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleOpenRandom}
+          className="inline-flex items-center gap-2 self-start rounded-xl bg-[#FF7900] px-4 py-2.5 text-xs font-bold text-[#10243D] transition hover:bg-[#e56d00]"
+        >
+          <Shuffle className="h-4 w-4" aria-hidden="true" />
+          <span>Überraschungs-Modul öffnen</span>
+        </button>
       </div>
 
+      {/* Kuratierte Lernpfade */}
+      <section aria-label="Kuratierte Lernpfade" className="mb-8 grid gap-4 md:grid-cols-3">
+        {CURATED_TRACKS.map((track) => (
+          <div
+            key={track.id}
+            className="flex flex-col justify-between rounded-2xl border border-[#183B61]/20 bg-white p-5"
+          >
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#B85300]">
+                Lernpfad · {track.moduleIds.length} Module
+              </span>
+              <h2 className="mt-1 font-bold text-[#10243D]">{track.title}</h2>
+              <p className="mt-1 text-xs text-[#5E6B78]">{track.subtitle}</p>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {track.moduleIds.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => handleOpenModule(id)}
+                  className="rounded-md bg-[#F4F6F8] px-2 py-1 text-[11px] font-semibold text-[#183B61] hover:bg-[#10243D] hover:text-white"
+                >
+                  {id}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+
       {/* Filterleiste */}
-      <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Niveau filtern">
-          {LEVELS.map((lvl) => (
+      <div className="mb-8 space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Niveau filtern">
+            {LEVELS.map((lvl) => (
+              <button
+                key={lvl}
+                type="button"
+                onClick={() => setLevelFilter(lvl)}
+                className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+                  levelFilter === lvl
+                    ? 'bg-[#FF7900] text-[#10243D]'
+                    : 'bg-[#F4F6F8] text-[#5E6B78] hover:text-[#10243D]'
+                }`}
+              >
+                {lvl}
+              </button>
+            ))}
+          </div>
+
+          <div className="relative w-full sm:w-80">
+            <Search
+              className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#5E6B78]"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Thema, Kategorie oder ID suchen..."
+              aria-label="Thema, Kategorie oder ID suchen"
+              className="w-full rounded-lg border border-slate-300 bg-[#F4F6F8] py-2 pl-9 pr-3 text-sm text-[#172B45] placeholder:text-[#5E6B78] focus:bg-white"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3" role="group" aria-label="Kategorie filtern">
+          {categories.map((cat) => (
             <button
-              key={lvl}
+              key={cat}
               type="button"
-              onClick={() => setLevelFilter(lvl)}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
-                levelFilter === lvl
-                  ? 'bg-[#FF7900] text-[#10243D]'
+              onClick={() => setCategoryFilter(cat)}
+              className={`rounded-lg px-3 py-1 text-xs font-medium transition ${
+                categoryFilter === cat
+                  ? 'bg-[#10243D] text-white'
                   : 'bg-[#F4F6F8] text-[#5E6B78] hover:text-[#10243D]'
               }`}
             >
-              {lvl}
+              {cat}
             </button>
           ))}
-        </div>
-
-        <div className="relative w-full sm:w-80">
-          <Search
-            className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#5E6B78]"
-            aria-hidden="true"
-          />
-          <input
-            type="search"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Thema, Kategorie oder ID suchen..."
-            aria-label="Thema, Kategorie oder ID suchen"
-            className="w-full rounded-lg border border-slate-300 bg-[#F4F6F8] py-2 pl-9 pr-3 text-sm text-[#172B45] placeholder:text-[#5E6B78] focus:bg-white"
-          />
         </div>
       </div>
 

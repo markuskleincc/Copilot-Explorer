@@ -1,5 +1,15 @@
 export type ToolId = 'projects' | 'notebooks' | 'workspaces';
 
+export type CatalogToolId =
+  | ToolId
+  | 'cowork'
+  | 'agent-builder'
+  | 'copilot-studio'
+  | 'facilitator-loop'
+  | 'skills-plugins';
+
+export type AvailabilityCategory = 'sofort' | 'rollout' | 'erweitert';
+
 export type VerificationStatus =
   | 'BESTÄTIGT'
   | 'IN PRÜFUNG'
@@ -25,13 +35,15 @@ export interface SourceEntry {
 }
 
 export interface ProductInfo {
-  id: ToolId;
+  id: CatalogToolId;
   name: string;
   subtitle: string;
   shortDescription: string;
   primaryPurpose: string;
+  whatItDoesBetter: string;
   typicalUseCase: string;
   targetAudience: string;
+  availabilityCategory: AvailabilityCategory;
   keyStrengths: string[];
   knownLimitations: string[];
   prerequisites: string[];
@@ -39,6 +51,7 @@ export interface ProductInfo {
   statusBadge: string;
   officialDocUrl: string;
   sourceIds: string[];
+  relatedLibraryId?: string;
 }
 
 export type WorkMode = 'solo' | 'team' | 'hybrid';
@@ -227,6 +240,7 @@ export type AppSection =
   | 'finder'
   | 'compare'
   | 'library'
+  | 'workbench'
   | 'labs'
   | 'quiz'
   | 'governance';

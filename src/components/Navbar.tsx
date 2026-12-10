@@ -10,6 +10,7 @@ import {
   Library,
   Menu,
   ShieldCheck,
+  Wand2,
   X,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -26,6 +27,7 @@ const NAV_ITEMS: { id: AppSection; label: string; icon: typeof Home }[] = [
   { id: 'finder', label: 'Werkzeugfinder', icon: Compass },
   { id: 'compare', label: 'Vergleich', icon: GitCompare },
   { id: 'library', label: 'Wissensbibliothek', icon: Library },
+  { id: 'workbench', label: 'Prompt-Baukasten', icon: Wand2 },
   { id: 'labs', label: 'Praxislabor', icon: GraduationCap },
   { id: 'quiz', label: 'Wissenscheck', icon: HelpCircle },
   { id: 'governance', label: 'Quellen & Stand', icon: BookOpen },

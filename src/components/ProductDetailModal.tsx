@@ -6,12 +6,14 @@ interface ProductDetailModalProps {
   product: ProductInfo | null;
   onClose: () => void;
   onNavigate: (section: AppSection) => void;
+  onOpenLibraryModule?: (moduleId: string) => void;
 }
 
 export function ProductDetailModal({
   product,
   onClose,
   onNavigate,
+  onOpenLibraryModule,
 }: ProductDetailModalProps) {
   useEffect(() => {
     if (!product) return;
@@ -68,6 +70,13 @@ export function ProductDetailModal({
             <h3 className="font-semibold text-[#10243D]">Hauptzweck</h3>
             <p className="mt-1 leading-relaxed text-[#5E6B78]">
               {product.primaryPurpose}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-[#FF7900]/30 bg-[#FF7900]/[0.06] p-4">
+            <h3 className="font-semibold text-[#10243D]">Was kann dieses Werkzeug besser?</h3>
+            <p className="mt-1 leading-relaxed text-[#172B45]">
+              {product.whatItDoesBetter}
             </p>
           </div>
 
@@ -132,6 +141,19 @@ export function ProductDetailModal({
           </a>
 
           <div className="flex flex-wrap gap-2">
+            {product.relatedLibraryId && onOpenLibraryModule && (
+              <button
+                type="button"
+                onClick={() => {
+                  const modId = product.relatedLibraryId!;
+                  onClose();
+                  onOpenLibraryModule(modId);
+                }}
+                className="rounded-lg border border-[#183B61]/30 bg-[#F4F6F8] px-4 py-2 text-sm font-semibold text-[#183B61] hover:bg-slate-200"
+              >
+                Passendes KiKA-Modul ({product.relatedLibraryId})
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {
