@@ -22,6 +22,8 @@ export const PRACTICE_RECIPES: PracticeRecipe[] = [
       'Den Prompt unten kopieren und absenden.',
       'Erkannte Aufgaben kurz gegenprüfen und in eine Copilot Page übernehmen.',
     ],
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    learnTitle: 'Kostenlose Schulung: Copilot in Teams & Alltag (MS-4004)',
   },
   {
     id: 'recipe-email-triage',
@@ -44,6 +46,8 @@ export const PRACTICE_RECIPES: PracticeRecipe[] = [
       'Prompt absenden und Entscheidungspunkt prüfen.',
       'Antwortentwurf direkt im selben Chat als 4-Zeiler formulieren lassen.',
     ],
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    learnTitle: 'Kostenlose Schulung: Copilot in Outlook & Kommunikation (MS-4004)',
   },
   {
     id: 'recipe-policy-check',
@@ -66,6 +70,8 @@ export const PRACTICE_RECIPES: PracticeRecipe[] = [
       'Vergleichs-Prompt absenden.',
       'Abweichungen gezielt in den Originaldokumenten verifizieren.',
     ],
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4018',
+    learnTitle: 'Kostenlose Schulung: Dokumente analysieren & entwerfen (MS-4018)',
   },
   {
     id: 'recipe-agent-interview',
@@ -88,6 +94,9 @@ export const PRACTICE_RECIPES: PracticeRecipe[] = [
       'Die Rückfragen in kurzen Stichworten beantworten.',
       'Die fertige Anweisung in Agent Builder einfügen und an 2 Testfällen prüfen.',
     ],
+    learnUrl:
+      'https://learn.microsoft.com/de-de/training/paths/create-custom-copilots-ai-studio/',
+    learnTitle: 'Kostenlose Schulung: Eigene Agenten & Copilots bauen',
   },
   {
     id: 'recipe-excel-cleanup',
@@ -110,6 +119,8 @@ export const PRACTICE_RECIPES: PracticeRecipe[] = [
       'Prompt absenden und Vorschläge prüfen.',
       'Errechnete Kennzahlen stichprobenartig gegenrechnen.',
     ],
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4018',
+    learnTitle: 'Kostenlose Schulung: Datenanalyse mit Copilot (MS-4018)',
   },
   {
     id: 'recipe-ppt-outline',
@@ -132,5 +143,7 @@ export const PRACTICE_RECIPES: PracticeRecipe[] = [
       'Gliederung prüfen und ggf. nachschärfen.',
       'In PowerPoint übernehmen und mit realen Zahlen ergänzen.',
     ],
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4018',
+    learnTitle: 'Kostenlose Schulung: Präsentieren mit Copilot (MS-4018)',
   },
 ];

@@ -9,6 +9,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { useState } from 'react';
+import { PRODUCT_MAP } from '../data/products';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   evaluateFinder,
@@ -359,6 +360,18 @@ export function FinderView({ onNavigate, onCompareTools }: FinderViewProps) {
                 <span>{t.finder.docsBtn}</span>
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
+              {PRODUCT_MAP[recommendation.toolIds[0]]?.freeTrainingUrl && (
+                <a
+                  href={PRODUCT_MAP[recommendation.toolIds[0]].freeTrainingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-900 hover:bg-emerald-100"
+                >
+                  <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                  <span>Kostenlose Microsoft Learn Schulung</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
             </div>
           </div>
         </article>

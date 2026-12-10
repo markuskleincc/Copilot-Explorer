@@ -1,4 +1,11 @@
-import { AlertCircle, CheckCircle2, ExternalLink, Info, X } from 'lucide-react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  ExternalLink,
+  GraduationCap,
+  Info,
+  X,
+} from 'lucide-react';
 import { useEffect } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { AppSection, CatalogToolId, ProductInfo } from '../types/domain';
@@ -134,15 +141,30 @@ export function ProductDetailModal({
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
-          <a
-            href={product.officialDocUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#183B61] underline decoration-[#FF7900] decoration-2 underline-offset-4 hover:text-[#10243D]"
-          >
-            <span>Offizielle Microsoft-Dokumentation</span>
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </a>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={product.officialDocUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#183B61] underline decoration-[#FF7900] decoration-2 underline-offset-4 hover:text-[#10243D]"
+            >
+              <span>Offizielle Microsoft-Dokumentation</span>
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </a>
+
+            {product.freeTrainingUrl && (
+              <a
+                href={product.freeTrainingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-900 border border-emerald-200 hover:bg-emerald-100"
+              >
+                <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                <span>{product.freeTrainingTitle ?? 'Kostenlose Microsoft Learn Schulung'}</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
+          </div>
 
           <div className="flex flex-wrap gap-2">
             {product.relatedLibraryId && onOpenLibraryModule && (

@@ -30,6 +30,8 @@ export const PRODUCTS: ProductInfo[] = [
     ],
     statusBadge: 'Sofort nutzbar · Persönlich',
     officialDocUrl: 'https://support.microsoft.com/de-de/copilot',
+    freeTrainingUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    freeTrainingTitle: 'Microsoft Learn: Copilot-Anwendungsfälle (MS-4004)',
     sourceIds: ['ms-support-copilot', 'community-projects-chat-limitation'],
   },
   {
@@ -63,6 +65,8 @@ export const PRODUCTS: ProductInfo[] = [
       'Microsoft entwickelt Copilot-Notizbücher zu Copilot Workspaces weiter. Bestehende Inhalte und Freigaben bleiben laut Microsoft-Dokumentation bei der Umstellung erhalten.',
     statusBadge: 'Übergang zu Workspaces',
     officialDocUrl: 'https://support.microsoft.com/de-de/copilot',
+    freeTrainingUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4018',
+    freeTrainingTitle: 'Microsoft Learn: Entwerfen & Analysieren (MS-4018)',
     sourceIds: ['ms-support-copilot', 'ms-roadmap-m365'],
     relatedLibraryId: 'KIKA-016',
   },
@@ -97,6 +101,9 @@ export const PRODUCTS: ProductInfo[] = [
       'Copilot Workspaces sind die Weiterentwicklung der bisherigen Copilot-Notizbücher mit Fokus auf Team-Zusammenarbeit.',
     statusBadge: 'Rollout / Team-Standard',
     officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
+    freeTrainingUrl:
+      'https://learn.microsoft.com/de-de/training/browse/?products=copilot-for-microsoft-365',
+    freeTrainingTitle: 'Microsoft Learn: Alle M365 Copilot-Trainings',
     sourceIds: ['ms-learn-copilot', 'ms-support-copilot', 'ms-techcommunity-copilot'],
   },
   {
@@ -130,6 +137,9 @@ export const PRODUCTS: ProductInfo[] = [
       'Auch wenn Cowork in deinem Tenant noch nicht freigeschaltet ist, lohnt sich das Einlesen: So erkennst du frühzeitig, welche Routinen künftig delegierbar sind.',
     statusBadge: 'Rollout / Vorschau (Tenant-abhängig)',
     officialDocUrl: 'https://techcommunity.microsoft.com/category/microsoft365copilot',
+    freeTrainingUrl:
+      'https://learn.microsoft.com/de-de/training/modules/fundamentals-generative-ai/',
+    freeTrainingTitle: 'Microsoft Learn: Generative KI & Agenten',
     sourceIds: ['ms-techcommunity-copilot', 'ms-learn-copilot'],
     relatedLibraryId: 'KIKA-028',
   },
@@ -162,6 +172,9 @@ export const PRODUCTS: ProductInfo[] = [
     statusBadge: 'Sofort nutzbar · No-Code',
     officialDocUrl:
       'https://learn.microsoft.com/de-de/microsoft-365/copilot/extensibility/agent-builder-build-agents',
+    freeTrainingUrl:
+      'https://learn.microsoft.com/de-de/training/paths/create-custom-copilots-ai-studio/',
+    freeTrainingTitle: 'Microsoft Learn: Eigene Agenten & Copilots bauen',
     sourceIds: ['ms-learn-copilot'],
     relatedLibraryId: 'KIKA-020',
   },
@@ -195,6 +208,9 @@ export const PRODUCTS: ProductInfo[] = [
     statusBadge: 'Erweiterte Option · Pro-Tool',
     officialDocUrl:
       'https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-overview',
+    freeTrainingUrl:
+      'https://learn.microsoft.com/de-de/training/paths/create-custom-copilots-ai-studio/',
+    freeTrainingTitle: 'Microsoft Learn: Lernpfad Copilot Studio',
     sourceIds: ['ms-learn-copilot'],
     relatedLibraryId: 'KIKA-021',
   },
@@ -227,6 +243,8 @@ export const PRODUCTS: ProductInfo[] = [
     statusBadge: 'Rollout-abhängig · Teams',
     officialDocUrl:
       'https://support.microsoft.com/en-us/office/facilitator-in-microsoft-teams-meetings-37657f91-39b5-40eb-9421-45141e3ce9f6',
+    freeTrainingUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    freeTrainingTitle: 'Microsoft Learn: Zusammenarbeit mit Copilot (MS-4004)',
     sourceIds: ['ms-support-copilot'],
     relatedLibraryId: 'KIKA-014',
   },
@@ -259,6 +277,9 @@ export const PRODUCTS: ProductInfo[] = [
     statusBadge: 'Rollout / Erweiterbar',
     officialDocUrl:
       'https://learn.microsoft.com/de-de/plugins/plugin-type-skills',
+    freeTrainingUrl:
+      'https://learn.microsoft.com/de-de/training/browse/?products=copilot-for-microsoft-365',
+    freeTrainingTitle: 'Microsoft Learn: Copilot-Trainingskatalog',
     sourceIds: ['ms-learn-copilot'],
     relatedLibraryId: 'KIKA-022',
   },
@@ -290,6 +311,9 @@ export const PRODUCTS: ProductInfo[] = [
     ],
     statusBadge: 'Rollout · Reasoning-Agent',
     officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
+    freeTrainingUrl:
+      'https://learn.microsoft.com/de-de/training/modules/fundamentals-generative-ai/',
+    freeTrainingTitle: 'Microsoft Learn: Generative KI & Agenten',
     sourceIds: ['ms-learn-copilot'],
     relatedLibraryId: 'KIKA-004',
   },
@@ -321,6 +345,8 @@ export const PRODUCTS: ProductInfo[] = [
     ],
     statusBadge: 'Rollout · Daten-Agent',
     officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
+    freeTrainingUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4018',
+    freeTrainingTitle: 'Microsoft Learn: Analysieren mit Copilot (MS-4018)',
     sourceIds: ['ms-learn-copilot'],
     relatedLibraryId: 'KIKA-022',
   },
@@ -351,6 +377,8 @@ export const PRODUCTS: ProductInfo[] = [
     ],
     statusBadge: 'Sofort nutzbar · Team-Canvas',
     officialDocUrl: 'https://support.microsoft.com/de-de/copilot',
+    freeTrainingUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4018',
+    freeTrainingTitle: 'Microsoft Learn: Entwerfen & Präsentieren (MS-4018)',
     sourceIds: ['ms-support-copilot'],
     relatedLibraryId: 'KIKA-014',
   },

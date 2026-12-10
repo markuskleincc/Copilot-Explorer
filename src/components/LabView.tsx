@@ -6,6 +6,8 @@ import {
   CheckCircle2,
   Clock,
   Copy,
+  ExternalLink,
+  GraduationCap,
   Info,
   RotateCcw,
   Sparkles,
@@ -245,6 +247,19 @@ export function LabView({ initialLabId }: LabViewProps) {
                         {recipe.copyPrompt}
                       </p>
                     </div>
+
+                    {recipe.learnUrl && (
+                      <a
+                        href={recipe.learnUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#183B61] underline decoration-[#FF7900] underline-offset-4 hover:text-[#10243D]"
+                      >
+                        <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                        <span>{recipe.learnTitle ?? 'Kostenlose Microsoft Learn Schulung'}</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
 
                   <button

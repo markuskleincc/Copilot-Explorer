@@ -4,6 +4,7 @@ import { KNOWLEDGE_MODULES } from '../data/knowledgeLibrary';
 import { LAB_MODULES } from '../data/labs';
 import { PRODUCTS } from '../data/products';
 import { QUIZ_QUESTIONS } from '../data/quiz';
+import { PRACTICE_RECIPES } from '../data/recipes';
 import { SOURCE_MAP, SOURCES } from '../data/sources';
 
 describe('dataIntegrity', () => {
@@ -62,6 +63,17 @@ describe('dataIntegrity', () => {
         expect(cell.value.length).toBeGreaterThan(0);
         expect(SOURCE_MAP[cell.sourceId]).toBeDefined();
       }
+    }
+  });
+
+  it('verlinkt bei Werkzeugen und Rezepten auf gültige kostenlose Microsoft-Learn-Schulungen', () => {
+    for (const product of PRODUCTS) {
+      expect(product.freeTrainingUrl?.startsWith('https://learn.microsoft.com/')).toBe(
+        true
+      );
+    }
+    for (const recipe of PRACTICE_RECIPES) {
+      expect(recipe.learnUrl?.startsWith('https://learn.microsoft.com/')).toBe(true);
     }
   });
 });

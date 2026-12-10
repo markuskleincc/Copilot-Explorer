@@ -53,6 +53,8 @@ export interface ProductInfo {
   transitionNote?: string;
   statusBadge: string;
   officialDocUrl: string;
+  freeTrainingUrl?: string;
+  freeTrainingTitle?: string;
   sourceIds: string[];
   relatedLibraryId?: string;
 }
@@ -105,6 +107,8 @@ export interface FinderRecommendation {
   prerequisites: string[];
   nextStep: string;
   officialDocUrl: string;
+  freeTrainingUrl?: string;
+  freeTrainingTitle?: string;
   sourceIds: string[];
   alternatives: FinderAlternative[];
 }
@@ -255,6 +259,8 @@ export interface PracticeRecipe {
   afterExample: string[];
   copyPrompt: string;
   steps: string[];
+  learnUrl?: string;
+  learnTitle?: string;
 }
 
 export type AppSection =
