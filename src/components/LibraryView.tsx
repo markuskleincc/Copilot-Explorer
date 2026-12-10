@@ -201,6 +201,20 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
               ))}
             </ol>
 
+            {activeModule.exercise.sampleLines &&
+              activeModule.exercise.sampleLines.length > 0 && (
+                <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <span className="text-xs font-bold uppercase text-[#183B61]">
+                    Beispieltext für die Übung
+                  </span>
+                  <ul className="mt-2 space-y-1 font-mono text-xs text-[#172B45]">
+                    {activeModule.exercise.sampleLines.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
             {activeModule.exercise.examplePrompt && (
               <div className="mt-4 rounded-xl border border-slate-200 bg-[#F4F6F8] p-4">
                 <div className="flex items-center justify-between gap-2">

@@ -613,4 +613,137 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewNotes:
       'Agenda- und Notizfunktionen sind durch öffentliche Microsoft-Support-Quellen gestützt.',
   },
+  {
+    id: 'KIKA-013',
+    title: 'Meetingtranskripte mit Copilot sinnvoll auswerten',
+    category: 'Teams und KI-gestützte Wissensarbeit',
+    level: 'Fortgeschritten',
+    estimatedMinutes: 15,
+    learningObjective:
+      'Verstehen, wie Teams-Transkripte entstehen, wie Copilot bei ihrer Auswertung unterstützt und wie Entscheidungen, Aufgaben und offene Fragen zuverlässig abgeleitet werden.',
+    explanation:
+      'Ein Meetingtranskript ist die schriftliche Wiedergabe gesprochener Beiträge. Im Unterschied zu Live-Untertiteln kann ein gespeichertes Transkript nach dem Meeting erneut verwendet werden. Copilot kann verfügbare Meetinginformationen analysieren, zusammenfassen und gezielt nach Entscheidungen, Aufgaben und offenen Fragen durchsuchen. Da automatische Transkripte Fehler bei Fachbegriffen oder der Sprecherzuordnung enthalten können, müssen wichtige Ergebnisse immer mit dem ursprünglichen Gesprächsinhalt verglichen werden.',
+    keyTakeaways: [
+      'Transkripte machen gesprochene Meetinginhalte schriftlich verfügbar.',
+      'Live-Untertitel und gespeicherte Transkripte sind unterschiedliche Funktionen.',
+      'Entscheidungen müssen von Vorschlägen unterschieden werden.',
+      'Unbekannte Verantwortlichkeiten dürfen nicht erfunden werden.',
+      'Wichtige Aussagen sollten mit Textstellen oder Zeitangaben belegt werden.',
+      'KI-generierte Ergebnisse müssen fachlich überprüft werden.',
+    ],
+    practicalExample: {
+      title: 'Ein Teams-Transkript aktivieren und auswerten',
+      origin: 'kika_demonstration',
+      description:
+        'In einer praktischen Vorführung wurde die Transkriptionsfunktion während einer Teams-Besprechung aktiviert und als Grundlage für spätere Copilot-Fragen genutzt.',
+      workflow: [
+        'Eine Teams-Besprechung wird gestartet und die Transkriptionsfunktion aktiviert.',
+        'Teams informiert die Teilnehmer über die Transkription.',
+        'Gesprochene Beiträge werden automatisch in Text umgewandelt.',
+        'Die verwendete Spracheinstellung wird überprüft.',
+        'Das Transkript wird als Grundlage für gezielte Fragen genutzt und gegengeprüft.',
+      ],
+      expectedOutput: [
+        'Schriftliche Wiedergabe des Gesprächs',
+        'Grundlage für spätere Zusammenfassungen',
+        'Möglichkeit zur Überprüfung wichtiger Aussagen',
+      ],
+      learningValue:
+        'Die Demonstration verdeutlicht, wie ein Transkript die Nachbereitung erleichtert und warum die Qualität der Texterkennung wichtig ist.',
+    },
+    exercise: {
+      title: 'Ein fiktives Meetingtranskript mit Copilot auswerten',
+      origin: 'didactic_new',
+      instructions: [
+        'Kopiere den folgenden fiktiven Beispieltext in Copilot.',
+        'Fordere eine strukturierte Auswertung nach Entscheidungen, Aufgaben und offenen Fragen mit Zeitangaben an.',
+        'Vergleiche alle Ergebnisse mit dem Originaltext und korrigiere fehlende oder unklare Angaben.',
+      ],
+      sampleLines: [
+        '00:00 Person A: Wir möchten nächsten Monat eine neue Wissenssammlung testen.',
+        '00:20 Person B: Ich kann bis Freitag drei Beispielartikel vorbereiten.',
+        '00:40 Person C: Wir sollten vorher noch klären, wer die Inhalte freigibt.',
+        '01:00 Person A: Einverstanden. Wir testen zunächst mit drei Artikeln.',
+        '01:20 Person B: Für die Freigabe haben wir noch keine verantwortliche Person festgelegt.',
+      ],
+      examplePrompt:
+        'Analysiere ausschließlich das bereitgestellte fiktive Meetingtranskript. Erstelle drei Abschnitte: bestätigte Entscheidungen, eindeutig vereinbarte Aufgaben und offene Fragen. Nenne zu jedem Punkt die passende Zeitangabe. Unterscheide verbindliche Vereinbarungen von Angeboten und Vorschlägen. Erfinde keine Verantwortlichen oder Termine. Kennzeichne unklare Aussagen ausdrücklich.',
+      expectedResult:
+        'Bestätigte Entscheidung (Test mit drei Artikeln, 01:00) wird sauber von dem unverbindlichen Angebot (00:20) und den offenen Fragen (Freigabe-Zuständigkeit, 00:40/01:20) getrennt.',
+    },
+    knowledgeQuestions: [
+      {
+        question: 'Was unterscheidet ein gespeichertes Transkript von Live-Untertiteln?',
+        options: [
+          'Live-Untertitel sind grundsätzlich genauer.',
+          'Ein gespeichertes Transkript kann nach dem Meeting erneut verwendet werden.',
+          'Ein Transkript enthält grundsätzlich keine Fehler.',
+          'Live-Untertitel werden immer dauerhaft gespeichert.',
+        ],
+        correctIndex: 1,
+        explanation:
+          'Ein gespeichertes Transkript kann abhängig von Berechtigungen und Einstellungen auch nach der Besprechung genutzt werden.',
+      },
+      {
+        question: 'Warum sollten KI-generierte Meetingzusammenfassungen überprüft werden?',
+        options: [
+          'Weil Copilot grundsätzlich keine Meetings analysieren kann.',
+          'Weil Transkripte ausschließlich aus Bildern bestehen.',
+          'Weil Spracherkennung und KI-Auswertung Fehler enthalten können.',
+          'Weil jede Zusammenfassung automatisch veröffentlicht wird.',
+        ],
+        correctIndex: 2,
+        explanation:
+          'Fehler in der Spracherkennung oder Interpretation können zu falschen Entscheidungen, Aufgaben oder Verantwortlichkeiten führen.',
+      },
+      {
+        question: 'Wie sollte Copilot mit einer nicht eindeutig vereinbarten Aufgabe umgehen?',
+        options: [
+          'Eine verantwortliche Person erfinden.',
+          'Die Aufgabe grundsätzlich löschen.',
+          'Immer die organisierende Person als verantwortlich einsetzen.',
+          'Die fehlende Verbindlichkeit ausdrücklich kennzeichnen.',
+        ],
+        correctIndex: 3,
+        explanation:
+          'Ein Vorschlag oder Angebot darf nicht automatisch als verbindlich vereinbarte Aufgabe dargestellt werden.',
+      },
+    ],
+    commonErrors: [
+      'Live-Untertitel mit gespeicherten Transkripten gleichsetzen.',
+      'Vorschläge als bestätigte Entscheidungen dokumentieren.',
+      'Nicht vereinbarte Verantwortlichkeiten oder Fristen ergänzen.',
+      'KI-Zusammenfassungen ohne Quellenprüfung übernehmen.',
+    ],
+    limitations: [
+      'Transkription kann durch organisatorische Richtlinien eingeschränkt sein.',
+      'Audioqualität, Sprache und Fachbegriffe beeinflussen die Erkennungsqualität.',
+      'Transkripte können personenbezogene oder vertrauliche Informationen enthalten.',
+    ],
+    publicLearningResources: [
+      {
+        title: 'Copilot in Microsoft 365 verwenden',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/what-you-can-do-with-microsoft-copilot',
+      },
+      {
+        title: 'Aktuelle Funktionen von Copilot in Teams',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/latest-updates-in-copilot-for-teams',
+      },
+      {
+        title: 'Identität in Teams-Untertiteln und Transkripten verbergen',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/hide-your-identity-in-meeting-captions-and-transcripts-in-microsoft-teams-a1095e1a-a2f0-453e-8101-eca76429ff04',
+      },
+      {
+        title: 'Microsoft Teams Videotraining',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/microsoft-teams-video-training-4f108e54-240b-4351-8084-b1089f0d21d7',
+      },
+    ],
+    reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
+    reviewNotes:
+      'Transkriptions- und Auswertungsprinzipien sind durch Microsoft-Support-Quellen gestützt; Übung wurde neu entwickelt.',
+  },
 ];

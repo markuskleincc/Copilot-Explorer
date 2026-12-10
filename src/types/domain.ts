@@ -209,6 +209,7 @@ export interface KnowledgeModule {
     title: string;
     origin: 'kika_demonstration' | 'didactic_new';
     instructions: string[];
+    sampleLines?: string[];
     examplePrompt?: string;
     expectedResult: string;
     evaluationCriteria?: string[];
