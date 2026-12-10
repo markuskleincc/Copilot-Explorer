@@ -285,4 +285,136 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     recommendedLabId: 'lab-2-notebook-knowledge',
     sourceId: 'ms-support-copilot',
   },
+  {
+    id: 'q13',
+    type: 'single',
+    topic: 'Prompting',
+    question: 'Welche Bestandteile machen einen wirkungsvollen Copilot-Prompt typischerweise aus?',
+    options: [
+      { id: 'a', text: 'Klares Ziel, relevanter Kontext, gewünschtes Format und ggf. Zielgruppe/Tonalität.' },
+      { id: 'b', text: 'Möglichst nur ein einzelnes Stichwort ohne Zusammenhang.' },
+      { id: 'c', text: 'Möglichst viele unzusammenhängende Aufgaben in einem einzigen Satz.' },
+    ],
+    correctOptionIds: ['a'],
+    explanation:
+      'Je klarer Ziel, Kontext, Format und Tonalität formuliert sind, desto treffsicherer und direkt nutzbarer wird das Ergebnis.',
+    recommendedLabId: 'lab-1-personal-project',
+    sourceId: 'ms-support-copilot',
+  },
+  {
+    id: 'q14',
+    type: 'single',
+    topic: 'Grounding & Faktenprüfung',
+    question: 'Was bedeutet „Grounding“ im Zusammenhang mit Microsoft 365 Copilot?',
+    options: [
+      { id: 'a', text: 'Copilot stützt seine Antwort gezielt auf deinen zugelassenen Arbeitskontext (z. B. ausgewählte Dateien, E-Mails, Meetings).' },
+      { id: 'b', text: 'Copilot speichert alle Prompts öffentlich für alle Internetnutzer.' },
+      { id: 'c', text: 'Copilot schaltet die Internetverbindung des Rechners ab.' },
+    ],
+    correctOptionIds: ['a'],
+    explanation:
+      'Grounding verankert die KI-Antwort in realen, für dich berechtigten Arbeitsdaten statt in reinem Allgemeinwissen.',
+    recommendedLabId: 'lab-2-notebook-knowledge',
+    sourceId: 'ms-learn-copilot',
+  },
+  {
+    id: 'q15',
+    type: 'single',
+    topic: 'Halluzinationen & Faktenprüfung',
+    question: 'Wie solltest du mit Zahlen, Fakten oder Zitaten umgehen, die Copilot generiert hat?',
+    options: [
+      { id: 'a', text: 'Vor der Weitergabe anhand der verlinkten Originalquellen kurz gegenprüfen.' },
+      { id: 'b', text: 'Blind übernehmen, da Sprachmodelle niemals Fehler machen.' },
+      { id: 'c', text: 'Grundsätzlich alle KI-Ergebnisse löschen.' },
+    ],
+    correctOptionIds: ['a'],
+    explanation:
+      'Sprachmodelle können trotz Grounding Fehler machen oder Zusammenhänge verkürzen – eine kurze Faktenprüfung bleibt Pflicht.',
+    recommendedLabId: 'lab-2-notebook-knowledge',
+    sourceId: 'ms-learn-copilot',
+  },
+  {
+    id: 'q16',
+    type: 'scenario',
+    topic: 'Teams & Meetingtranskripte',
+    scenario:
+      'Du konntest an einem 60-minütigen Projektmeeting nicht teilnehmen. Eine Aufzeichnung mit Transkript liegt vor.',
+    question: 'Wie nutzt du Copilot hier am sinnvollsten?',
+    options: [
+      { id: 'a', text: 'Entscheidungen, offene Aufgaben mit Verantwortlichen und offene Fragen gezielt aus dem Transkript zusammenfassen lassen und kurz gegenprüfen.' },
+      { id: 'b', text: 'Ein neues leeres Word-Dokument ohne Bezug zum Meeting öffnen.' },
+      { id: 'c', text: 'Das Transkript manuell Wort für Wort abtippen.' },
+    ],
+    correctOptionIds: ['a'],
+    explanation:
+      'Copilot kann Meetingtranskripte strukturiert nach Beschlüssen und To-dos auswerten; kritische Punkte sollten anschließend kurz verifiziert werden.',
+    recommendedLabId: 'lab-3-team-workspace',
+    sourceId: 'ms-support-copilot',
+  },
+  {
+    id: 'q17',
+    type: 'single',
+    topic: 'KI-Agenten & Agent Builder',
+    question: 'Wann lohnt sich ein eigener KI-Agent (z. B. über den Agent Builder) im Vergleich zu einem einzelnen Chat?',
+    options: [
+      { id: 'a', text: 'Wenn eine wiederkehrende Aufgabe feste Regeln, eine definierte Rolle und bestimmte Wissensquellen benötigt.' },
+      { id: 'b', text: 'Nur für eine einmalige kurze Rechtschreibprüfung.' },
+      { id: 'c', text: 'Wenn man gar keine Wissensquellen oder Regeln hat.' },
+    ],
+    correctOptionIds: ['a'],
+    explanation:
+      'Agenten bündeln feste Anweisungen und Wissensquellen für wiederkehrende Aufgaben, sodass nicht jedes Mal neu gepromptet werden muss.',
+    recommendedLabId: 'lab-5-recurring-task-selection',
+    sourceId: 'ms-learn-copilot',
+  },
+  {
+    id: 'q18',
+    type: 'single',
+    topic: 'Datenschutz & Berechtigungen',
+    question: 'Auf welche Unternehmensdaten kann Microsoft 365 Copilot für dich zugreifen?',
+    options: [
+      { id: 'a', text: 'Nur auf Inhalte, für die du selbst bereits die entsprechenden Microsoft-365-Berechtigungen besitzt.' },
+      { id: 'b', text: 'Auf alle vertraulichen Gehalts- und Personaldaten des gesamten Unternehmens.' },
+      { id: 'c', text: 'Auf private Daten anderer Kolleginnen ohne Freigabe.' },
+    ],
+    correctOptionIds: ['a'],
+    explanation:
+      'Copilot respektiert strikt deine bestehenden Microsoft-365-Berechtigungen (SharePoint, OneDrive, Exchange, Teams).',
+    recommendedLabId: 'lab-3-team-workspace',
+    sourceId: 'ms-learn-copilot',
+  },
+  {
+    id: 'q19',
+    type: 'multiple',
+    topic: 'Prompt-Optimierung',
+    question: 'Welche Maßnahmen verbessern ein unbefriedigendes Copilot-Ergebnis? (Mehrere Antworten möglich)',
+    options: [
+      { id: 'a', text: 'Das gewünschte Ausgabeformat konkret vorgeben (z. B. Tabelle oder 5 Bulletpoints).' },
+      { id: 'b', text: 'Passende Referenzdateien als Kontext verknüpfen.' },
+      { id: 'c', text: 'Im selben Chat gezielt nachschärfen (iteratives Prompting).' },
+      { id: 'd', text: 'Denselben unklaren Ein-Wort-Prompt zehnmal unverändert absenden.' },
+    ],
+    correctOptionIds: ['a', 'b', 'c'],
+    explanation:
+      'Konkretes Format, passender Kontext und gezieltes Nachschärfen im Dialog führen schnell zu deutlich besseren Ergebnissen.',
+    recommendedLabId: 'lab-1-personal-project',
+    sourceId: 'ms-support-copilot',
+  },
+  {
+    id: 'q20',
+    type: 'scenario',
+    topic: 'Werkzeugwahl',
+    scenario:
+      'Du möchtest über mehrere Wochen hinweg eigene Prompt-Ideen, Referenzdateien und persönliche Zwischenergebnisse sammeln, ohne dass jemand anderes mitliest.',
+    question: 'Welcher Bereich ist dafür vorgesehen?',
+    options: [
+      { id: 'a', text: 'Ein persönliches Copilot-Projekt.' },
+      { id: 'b', text: 'Ein unternehmensweit freigegebener Team-Workspace.' },
+    ],
+    correctOptionIds: ['a'],
+    explanation:
+      'Copilot-Projekte sind standardmäßig privat für den Ersteller und ideal für fortlaufende Einzelarbeit.',
+    recommendedLabId: 'lab-1-personal-project',
+    sourceId: 'ms-support-copilot',
+  },
 ];

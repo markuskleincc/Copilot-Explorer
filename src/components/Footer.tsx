@@ -13,7 +13,7 @@ export function Footer({ onNavigate }: FooterProps) {
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <div className="space-y-1 text-sm">
           <p className="font-semibold text-[#172B45]">
-            COPILOT EXPLORER · Entdecken. Vergleichen. Verstehen. Anwenden.
+            COPILOT EXPLORER · Entdecken. Vergleichen. Verstehen. Anwenden. · Designed by Markus Klein
           </p>
           <p>
             Version {VERSION_METADATA.version} · Fachlicher Ausgangsstand:{' '}

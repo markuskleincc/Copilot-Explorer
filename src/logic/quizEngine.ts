@@ -2,6 +2,32 @@ import type { QuizQuestion } from '../types/domain';
 
 export type QuizAnswersMap = Record<string, string[]>;
 
+export function shuffleArray<T>(
+  items: T[],
+  rng: () => number = Math.random
+): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+export function createQuizSession(
+  pool: QuizQuestion[],
+  sessionSize = 10,
+  rng: () => number = Math.random
+): QuizQuestion[] {
+  const count = Math.min(sessionSize, pool.length);
+  return shuffleArray(pool, rng)
+    .slice(0, count)
+    .map((question) => ({
+      ...question,
+      options: shuffleArray(question.options, rng),
+    }));
+}
+
 export interface QuizEvaluationResult {
   totalQuestions: number;
   correctCount: number;

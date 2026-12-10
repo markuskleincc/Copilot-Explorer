@@ -26,4 +26,19 @@ describe('dataIntegrity', () => {
       expect(SOURCE_MAP[q.sourceId]).toBeDefined();
     }
   });
+
+  it('enthält keine internen Links oder Aufzeichnungsdateien', () => {
+    const serialized = JSON.stringify({
+      PRODUCTS,
+      COMPARISON_CRITERIA,
+      LAB_MODULES,
+      QUIZ_QUESTIONS,
+      SOURCES,
+    }).toLowerCase();
+
+    expect(serialized).not.toContain('sharepoint.com');
+    expect(serialized).not.toContain('teams.microsoft.com');
+    expect(serialized).not.toContain('.loop');
+    expect(serialized).not.toContain('.mp4');
+  });
 });

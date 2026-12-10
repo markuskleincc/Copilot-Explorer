@@ -9,22 +9,29 @@ import { useState } from 'react';
 import { LAB_MODULES } from '../data/labs';
 import { QUIZ_QUESTIONS } from '../data/quiz';
 import {
+  createQuizSession,
   evaluateQuiz,
   isQuestionAnsweredCorrectly,
   type QuizAnswersMap,
 } from '../logic/quizEngine';
+import type { QuizQuestion } from '../types/domain';
 
 interface QuizViewProps {
   onOpenLab: (labId: string) => void;
 }
 
+const SESSION_SIZE = 10;
+
 export function QuizView({ onOpenLab }: QuizViewProps) {
+  const [sessionQuestions, setSessionQuestions] = useState<QuizQuestion[]>(() =>
+    createQuizSession(QUIZ_QUESTIONS, SESSION_SIZE)
+  );
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswersMap>({});
   const [submittedIds, setSubmittedIds] = useState<Record<string, boolean>>({});
   const [showSummary, setShowSummary] = useState(false);
 
-  const question = QUIZ_QUESTIONS[currentIdx];
+  const question = sessionQuestions[currentIdx];
   const selectedOptions = answers[question.id] ?? [];
   const isSubmitted = Boolean(submittedIds[question.id]);
   const isCorrect = isQuestionAnsweredCorrectly(question, selectedOptions);
@@ -50,7 +57,7 @@ export function QuizView({ onOpenLab }: QuizViewProps) {
   };
 
   const handleNext = () => {
-    if (currentIdx < QUIZ_QUESTIONS.length - 1) {
+    if (currentIdx < sessionQuestions.length - 1) {
       setCurrentIdx((prev) => prev + 1);
     } else {
       setShowSummary(true);
@@ -58,15 +65,16 @@ export function QuizView({ onOpenLab }: QuizViewProps) {
   };
 
   const handleRestart = () => {
+    setSessionQuestions(createQuizSession(QUIZ_QUESTIONS, SESSION_SIZE));
     setCurrentIdx(0);
     setAnswers({});
     setSubmittedIds({});
     setShowSummary(false);
   };
 
-  const evaluation = evaluateQuiz(QUIZ_QUESTIONS, answers);
+  const evaluation = evaluateQuiz(sessionQuestions, answers);
   const progressPercent = Math.round(
-    ((currentIdx + (showSummary ? 1 : 0)) / QUIZ_QUESTIONS.length) * 100
+    ((currentIdx + (showSummary ? 1 : 0)) / sessionQuestions.length) * 100
   );
 
   if (showSummary) {
@@ -129,7 +137,7 @@ export function QuizView({ onOpenLab }: QuizViewProps) {
               className="inline-flex items-center gap-2 rounded-xl bg-[#FF7900] px-5 py-2.5 text-sm font-bold text-[#10243D] hover:bg-[#e56d00]"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              <span>Quiz neu starten</span>
+              <span>Neue Zufallsrunde starten</span>
             </button>
           </div>
         </div>
@@ -141,7 +149,7 @@ export function QuizView({ onOpenLab }: QuizViewProps) {
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-6">
         <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
-          Wissenscheck
+          Wissenscheck · Zufallsrunde ({sessionQuestions.length} aus {QUIZ_QUESTIONS.length} Fragen)
         </p>
         <h1 className="mt-1 text-3xl font-extrabold text-[#10243D]">
           Teste dein Copilot-Wissen
@@ -152,7 +160,7 @@ export function QuizView({ onOpenLab }: QuizViewProps) {
       <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4">
         <div className="flex items-center justify-between text-xs font-semibold text-[#10243D]">
           <span>
-            Frage {currentIdx + 1} von {QUIZ_QUESTIONS.length} · Thema: {question.topic}
+            Frage {currentIdx + 1} von {sessionQuestions.length} · Thema: {question.topic}
           </span>
           <span>{progressPercent} %</span>
         </div>
@@ -178,8 +186,9 @@ export function QuizView({ onOpenLab }: QuizViewProps) {
         <h2 className="text-xl font-bold text-[#10243D]">{question.question}</h2>
 
         <div className="mt-5 space-y-3">
-          {question.options.map((option) => {
+          {question.options.map((option, index) => {
             const isSelected = selectedOptions.includes(option.id);
+            const displayLetter = String.fromCharCode(65 + index);
             return (
               <button
                 key={option.id}
@@ -193,7 +202,7 @@ export function QuizView({ onOpenLab }: QuizViewProps) {
                     : 'border-slate-200 bg-[#F4F6F8] text-[#172B45] hover:border-[#183B61]/50 hover:bg-white'
                 }`}
               >
-                <span className="mt-0.5 font-bold uppercase">{option.id}.</span>
+                <span className="mt-0.5 font-bold uppercase">{displayLetter}.</span>
                 <span>{option.text}</span>
               </button>
             );
@@ -251,7 +260,7 @@ export function QuizView({ onOpenLab }: QuizViewProps) {
               className="inline-flex items-center gap-2 rounded-xl bg-[#10243D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#183B61]"
             >
               <span>
-                {currentIdx < QUIZ_QUESTIONS.length - 1
+                {currentIdx < sessionQuestions.length - 1
                   ? 'Nächste Frage'
                   : 'Ergebnis anzeigen'}
               </span>
