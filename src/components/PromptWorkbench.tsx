@@ -1,4 +1,14 @@
-import { Check, Copy, RotateCcw, Sparkles } from 'lucide-react';
+import {
+  Bot,
+  Check,
+  Copy,
+  ExternalLink,
+  FileText,
+  RotateCcw,
+  ShieldAlert,
+  Sparkles,
+  Wrench,
+} from 'lucide-react';
 import { useMemo, useState } from 'react';
 import {
   WORKBENCH_AUDIENCES,
@@ -233,6 +243,77 @@ export function PromptWorkbench() {
           </button>
         </aside>
       </div>
+
+      {/* Integration: Microsoft 365 Community (PnP) Copilot Prompts Gallery */}
+      <section
+        aria-labelledby="pnp-gallery-heading"
+        className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8"
+      >
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
+              Community-Bibliothek · Open Source (Microsoft 365 PnP)
+            </p>
+            <h2
+              id="pnp-gallery-heading"
+              className="mt-1 text-2xl font-bold text-[#10243D]"
+            >
+              Noch mehr Inspiration: PnP Copilot Prompts Gallery
+            </h2>
+            <p className="mt-1 max-w-2xl text-sm text-[#5E6B78]">
+              Die offizielle Microsoft 365 & Power Platform Community sammelt dort hunderte praxiserprobte Vorlagen – passend zu unseren drei Bausteinen:
+            </p>
+          </div>
+          <a
+            href="https://pnp.github.io/copilot-prompts/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 self-start rounded-xl bg-[#10243D] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#183B61]"
+          >
+            <span>Community-Galerie öffnen</span>
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="rounded-xl border border-slate-200 bg-[#F4F6F8] p-5">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#10243D]">
+              <FileText className="h-4 w-4 text-[#183B61]" aria-hidden="true" />
+              <span>1. Prompt Samples</span>
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-[#5E6B78]">
+              Fertige Aufgaben-Prompts für Word, Excel, PowerPoint, Outlook und Teams – ideal als Startpunkt zum Anpassen im Baukasten oben.
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-[#F4F6F8] p-5">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#10243D]">
+              <Bot className="h-4 w-4 text-[#183B61]" aria-hidden="true" />
+              <span>2. Agent Instructions</span>
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-[#5E6B78]">
+              Erprobte Rollenbeschreibungen, Tonalitätsregeln und Prozess-Grenzen für eigene Agenten im Agent Builder oder Copilot Studio.
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-[#F4F6F8] p-5">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#10243D]">
+              <Wrench className="h-4 w-4 text-[#183B61]" aria-hidden="true" />
+              <span>3. Wiederverwendbare Skills</span>
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-[#5E6B78]">
+              Standardisierte Schritt-für-Schritt-Pakete für wiederkehrende Aufgaben, inkl. Hinweisen zu Voraussetzungen und Einrichtung.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#183B61]/20 bg-[#F4F6F8] p-3.5 text-xs text-[#172B45]">
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#B85300]" aria-hidden="true" />
+          <span>
+            <strong>Praxis-Tipp vor dem Einsatz:</strong> Community-Prompts immer an die eigenen Compliance- und Datenschutzregeln anpassen und neue Vorlagen zuerst mit fiktiven Testdaten ausprobieren.
+          </span>
+        </div>
+      </section>
     </div>
   );
 }

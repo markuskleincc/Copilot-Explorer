@@ -61,6 +61,18 @@ export const SOURCES: SourceEntry[] = [
     summary:
       'Im Dezember 2026 vereinzelt gemeldete Einschränkung beim Start neuer Chats innerhalb von Copilot-Projekten. Ohne offizielle Microsoft-Bestätigung nicht als allgemeiner Softwarefehler eingestuft.',
   },
+  {
+    id: 'pnp-copilot-prompts',
+    title: 'Microsoft 365 & Power Platform Community – Copilot Prompts Gallery',
+    publisher: 'Microsoft 365 & Power Platform Community (PnP)',
+    url: 'https://pnp.github.io/copilot-prompts/',
+    sourceDate: '2026-12-10',
+    reviewedDate: null,
+    status: 'BESTÄTIGT',
+    category: 'offiziell',
+    summary:
+      'Offene Community-Sammlung mit praxiserprobten Prompt Samples, Agent Instructions und wiederverwendbaren Skills für Microsoft 365 Copilot.',
+  },
 ];
 
 export const SOURCE_MAP: Record<string, SourceEntry> = Object.fromEntries(
