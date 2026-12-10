@@ -6,7 +6,10 @@ export type CatalogToolId =
   | 'agent-builder'
   | 'copilot-studio'
   | 'facilitator-loop'
-  | 'skills-plugins';
+  | 'skills-plugins'
+  | 'researcher'
+  | 'analyst'
+  | 'copilot-pages';
 
 export type AvailabilityCategory = 'sofort' | 'rollout' | 'erweitert';
 
@@ -233,6 +236,19 @@ export interface KnowledgeModule {
   publicLearningResources: KnowledgeResource[];
   reviewStatusLabel: string;
   reviewNotes: string;
+}
+
+export interface PracticeRecipe {
+  id: string;
+  title: string;
+  toolName: string;
+  timeSavedLabel: string;
+  difficulty: 'Sofort-Start' | 'Routine' | 'Profi-Tipp';
+  situation: string;
+  beforeExample: string;
+  afterExample: string[];
+  copyPrompt: string;
+  steps: string[];
 }
 
 export type AppSection =

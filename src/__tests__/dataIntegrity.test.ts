@@ -11,7 +11,7 @@ describe('dataIntegrity', () => {
     expect(QUIZ_QUESTIONS.length).toBeGreaterThanOrEqual(10);
     expect(LAB_MODULES.length).toBeGreaterThanOrEqual(5);
     expect(COMPARISON_CRITERIA.length).toBeGreaterThanOrEqual(14);
-    expect(PRODUCTS.length).toBe(8);
+    expect(PRODUCTS.length).toBe(11);
   });
 
   it('verweist nur auf gültige Quellen und HTTPS-Links', () => {

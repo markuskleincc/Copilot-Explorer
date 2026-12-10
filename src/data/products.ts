@@ -262,6 +262,98 @@ export const PRODUCTS: ProductInfo[] = [
     sourceIds: ['ms-learn-copilot'],
     relatedLibraryId: 'KIKA-022',
   },
+  {
+    id: 'researcher',
+    name: 'Researcher Agent',
+    subtitle: 'Tiefenrecherche über Arbeit & Web',
+    shortDescription:
+      'Vorgefertigter Reasoning-Agent in Copilot Chat, der komplexe Recherchen über deine Arbeitsdaten und das Web zu einem belegten Bericht verdichtet.',
+    primaryPurpose:
+      'Mehrstufige Hintergrundanalysen durchführen, statt zehn einzelne Such-Prompts hintereinander abzuschicken.',
+    whatItDoesBetter:
+      'Denkt in mehreren Schritten, verknüpft interne Dateien/Mails mit Webwissen und liefert einen strukturierten Bericht mit Quellen.',
+    typicalUseCase:
+      'Markt-/Themenbriefing, Vorbereitung wichtiger Kundengespräche oder Einarbeitung in neue Themenfelder.',
+    targetAudience: 'Projektleitung, Beratung, Vertrieb & Management',
+    availabilityCategory: 'rollout',
+    keyStrengths: [
+      'Kombiniert Reasoning-Modell mit Arbeitskontext (Work IQ) und Webdaten',
+      'Erstellt strukturierte Berichte mit nachvollziehbaren Quellenangaben',
+      'Direkt in Copilot Chat nutzbar (je nach Rollout-Stand)',
+    ],
+    knownLimitations: [
+      'Längere Laufzeit als ein normaler Kurz-Chat wegen mehrstufiger Analyse',
+      'Quellen und Schlussfolgerungen müssen vor Verwendung geprüft werden',
+    ],
+    prerequisites: [
+      'Berechtigte Microsoft 365 Copilot-Lizenz und aktivierter Researcher Agent',
+    ],
+    statusBadge: 'Rollout · Reasoning-Agent',
+    officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
+    sourceIds: ['ms-learn-copilot'],
+    relatedLibraryId: 'KIKA-004',
+  },
+  {
+    id: 'analyst',
+    name: 'Analyst Agent',
+    subtitle: 'Datenanalyse & Auswertung',
+    shortDescription:
+      'Vorgefertigter Reasoning-Agent für Rohdaten: wertet Tabellen und mehrere Dateien aus, rechnet nachvollziehbar und erstellt Visualisierungen.',
+    primaryPurpose:
+      'Aus unübersichtlichen Excel-/CSV-Daten belastbare Auswertungen, Trends und Diagramme gewinnen.',
+    whatItDoesBetter:
+      'Arbeitet wie ein Datenanalyst über mehrere Tabellen hinweg und führt Berechnungen sauber aus, statt Zahlen nur zu schätzen.',
+    typicalUseCase:
+      'Monatsauswertungen, Kosten-/Aufwandsvergleiche, Ausreißer- und Trendanalysen.',
+    targetAudience: 'Controlling, Service Delivery, Projektleitung & Fachabteilungen',
+    availabilityCategory: 'rollout',
+    keyStrengths: [
+      'Verarbeitet rohe Tabellendaten über mehrere Blätter hinweg',
+      'Erzeugt nachvollziehbare Berechnungen und Visualisierungen',
+      'Keine eigenen Programmierkenntnisse nötig',
+    ],
+    knownLimitations: [
+      'Qualität hängt stark von sauberen Spaltenüberschriften und Ausgangsdaten ab',
+      'Ergebnisse vor Management-Berichten stets stichprobenartig gegenrechnen',
+    ],
+    prerequisites: [
+      'Berechtigte Microsoft 365 Copilot-Lizenz und aktivierter Analyst Agent',
+    ],
+    statusBadge: 'Rollout · Daten-Agent',
+    officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
+    sourceIds: ['ms-learn-copilot'],
+    relatedLibraryId: 'KIKA-022',
+  },
+  {
+    id: 'copilot-pages',
+    name: 'Copilot Pages',
+    subtitle: 'Kollaborative KI-Leinwand',
+    shortDescription:
+      'Verwandelt flüchtige Copilot-Antworten mit einem Klick in eine lebendige, geteilte Seite, auf der du und dein Team gemeinsam weiterarbeiten.',
+    primaryPurpose:
+      'Vom privaten Chat-Entwurf nahtlos in die gemeinsame Team-Bearbeitung wechseln.',
+    whatItDoesBetter:
+      'Hält KI-Ergebnisse dauerhaft fest, erlaubt direktes Umschreiben neben dem Chat und teilt den Stand über SharePoint/OneDrive.',
+    typicalUseCase:
+      'Gemeinsame Konzepte, Workshop-Ergebnisse, abgestimmte Projekt-Briefings.',
+    targetAudience: 'Alle Microsoft 365 Copilot- und Copilot-Chat-Nutzenden',
+    availabilityCategory: 'sofort',
+    keyStrengths: [
+      'Side-by-Side-Bearbeitung: Chat links, lebendige Seite rechts',
+      'In Echtzeit im Team bearbeitbar und teilbar',
+      'Ideal als Vorstufe vor finalen Word- oder PowerPoint-Dokumenten',
+    ],
+    knownLimitations: [
+      'Benötigt SharePoint-/OneDrive-Speicherplatz im Tenant für das Teilen',
+    ],
+    prerequisites: [
+      'Microsoft Copilot / Copilot Chat mit aktivierten Copilot Pages',
+    ],
+    statusBadge: 'Sofort nutzbar · Team-Canvas',
+    officialDocUrl: 'https://support.microsoft.com/de-de/copilot',
+    sourceIds: ['ms-support-copilot'],
+    relatedLibraryId: 'KIKA-014',
+  },
 ];
 
 export const CORE_COMPARISON_TOOL_IDS: ToolId[] = [

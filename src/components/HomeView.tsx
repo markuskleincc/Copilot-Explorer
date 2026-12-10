@@ -1,8 +1,10 @@
 import {
   ArrowRight,
+  BarChart3,
   BookMarked,
   Bot,
   Compass,
+  FileText,
   FolderKanban,
   GitCompare,
   GraduationCap,
@@ -12,6 +14,7 @@ import {
   Lightbulb,
   MessageSquareMore,
   RefreshCw,
+  SearchCheck,
   Sparkles,
   Users,
   Wand2,
@@ -21,6 +24,7 @@ import { useState } from 'react';
 import { KNOWLEDGE_MODULES } from '../data/knowledgeLibrary';
 import { PRODUCTS } from '../data/products';
 import { DAILY_IMPULSES } from '../data/promptBuilder';
+import { PRACTICE_RECIPES } from '../data/recipes';
 import type {
   AppSection,
   AvailabilityCategory,
@@ -43,10 +47,13 @@ const TOOL_ICONS: Record<CatalogToolId, typeof FolderKanban> = {
   'copilot-studio': Layers,
   'facilitator-loop': MessageSquareMore,
   'skills-plugins': Wrench,
+  researcher: SearchCheck,
+  analyst: BarChart3,
+  'copilot-pages': FileText,
 };
 
 const AVAILABILITY_FILTERS: { id: AvailabilityCategory | 'alle'; label: string }[] = [
-  { id: 'alle', label: 'Alle Werkzeuge (8)' },
+  { id: 'alle', label: 'Alle Werkzeuge (11)' },
   { id: 'sofort', label: 'Sofort nutzbar' },
   { id: 'rollout', label: 'Rollout / Vorschau (vorab einlesen)' },
   { id: 'erweitert', label: 'Erweiterte Option' },
@@ -309,6 +316,69 @@ export function HomeView({ onNavigate, onOpenLibraryModule }: HomeViewProps) {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      {/* Sofort-Mitmachen: Praxis-Rezepte */}
+      <section aria-labelledby="recipes-heading" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
+              Sofort mitmachen · Statt trockener Theorie
+            </p>
+            <h2 id="recipes-heading" className="mt-1 text-2xl font-bold text-[#10243D]">
+              Praxis-Rezepte zum direkten Nachbauen
+            </h2>
+            <p className="mt-1 text-sm text-[#5E6B78]">
+              Kein „Hello World“, keine 3-Seiten-Texte: Echte Büro-Aufgaben mit Vorher → Nachher und 1-Klick-Prompt.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('labs')}
+            className="inline-flex items-center gap-2 self-start rounded-xl bg-[#FF7900] px-4 py-2.5 text-xs font-bold text-[#10243D] transition hover:bg-[#e56d00]"
+          >
+            <GraduationCap className="h-4 w-4" aria-hidden="true" />
+            <span>Alle {PRACTICE_RECIPES.length} Rezepte im Praxislabor</span>
+          </button>
+        </div>
+
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          {PRACTICE_RECIPES.slice(0, 3).map((recipe) => (
+            <article
+              key={recipe.id}
+              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-emerald-800 border border-emerald-200">
+                    {recipe.timeSavedLabel}
+                  </span>
+                  <span className="text-[#183B61]">{recipe.difficulty}</span>
+                </div>
+                <h3 className="mt-3 text-lg font-bold text-[#10243D]">
+                  {recipe.title}
+                </h3>
+                <p className="mt-1 text-xs text-[#5E6B78]">{recipe.situation}</p>
+                <div className="mt-4 rounded-xl bg-[#F4F6F8] p-3 text-xs">
+                  <span className="font-bold text-[#10243D]">Ergebnis nach 90 Sek.:</span>
+                  <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[#172B45]">
+                    {recipe.afterExample.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('labs')}
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#10243D] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#183B61]"
+              >
+                <span>Jetzt Schritt für Schritt nachbauen</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </article>
+          ))}
         </div>
       </section>
 
