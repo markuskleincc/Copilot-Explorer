@@ -349,4 +349,268 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewNotes:
       'Öffentliche Lernprinzipien zur Qualitätssicherung von Agenten ohne interne Falldaten.',
   },
+  {
+    id: 'KIKA-022',
+    title: 'Skills und Plugins verstehen und einsetzen',
+    category: 'Wiederverwendbare KI-Arbeitsabläufe',
+    level: 'Fortgeschritten',
+    estimatedMinutes: 15,
+    learningObjective:
+      'Verstehen, was Skills und Plugins sind, beide Konzepte unterscheiden und geeignete wiederkehrende Aufgaben für Skills identifizieren.',
+    explanation:
+      'Ein Skill ist eine wiederverwendbare Anleitung für eine bestimmte Aufgabe – wie ein Kochrezept, das Schritte und erwartetes Ergebnis beschreibt und neben Anweisungen auch unterstützende Dateien oder Skripte enthalten kann. Ein Plugin ist ein installierbares Erweiterungspaket, das zusätzliche Fähigkeiten wie Skills, Werkzeuge oder Agenten bereitstellt. Die konkrete Verfügbarkeit unterscheidet sich je nach Produkt, Lizenz und Freischaltung.',
+    keyTakeaways: [
+      'Skills beschreiben wiederverwendbare Arbeitsabläufe.',
+      'Ein Skill kann Anweisungen und zusätzliche Ressourcen enthalten.',
+      'Plugins können mehrere Fähigkeiten in einem Paket bereitstellen.',
+      'Skills und Plugins sind nicht grundsätzlich dasselbe.',
+      'Skills eignen sich besonders für wiederkehrende Aufgaben (z. B. Tabellen formatieren).',
+      'Neue Skills sollten zunächst mit ungefährlichen Testdaten ausprobiert werden.',
+    ],
+    practicalExample: {
+      title: 'Eine Excel-Tabelle automatisch aufbereiten',
+      origin: 'kika_demonstration',
+      description:
+        'In einer praktischen Vorführung wurde eine unformatierte Tabelle mithilfe einer Copilot-Erweiterung analysiert und übersichtlich formatiert.',
+      workflow: [
+        'Eine unformatierte Beispieltabelle wird geöffnet.',
+        'Eine verfügbare Erweiterung wird ausgewählt.',
+        'Copilot analysiert die Tabellenstruktur.',
+        'Die Tabelle erhält eine übersichtlichere Darstellung.',
+        'Zusätzliche Anforderungen wie Filter können formuliert werden.',
+        'Die Änderungen werden kontrolliert.',
+      ],
+      expectedOutput: [
+        'Übersichtlich formatierte Tabelle',
+        'Erkennbare Spaltenüberschriften',
+        'Einheitliche Darstellung',
+        'Optional ergänzte Filter',
+      ],
+      learningValue:
+        'Das Beispiel zeigt, wie wiederverwendbare KI-Funktionen bei der strukturierten Aufbereitung von Daten unterstützen können.',
+    },
+    exercise: {
+      title: 'Entwickle einen wiederverwendbaren Formatierungsablauf',
+      origin: 'didactic_new',
+      instructions: [
+        'Erstelle eine kleine Tabelle mit erfundenen Daten (Spalten: Artikel, Kategorie, Anzahl, Preis).',
+        'Definiere ein einheitliches Format für Überschriften, Zahlen und Währungen.',
+        'Beschreibe die Formatierung als wiederverwendbare Arbeitsanweisung.',
+        'Erstelle damit einen eigenen Skill (oder nutze die Anweisung als normalen Copilot-Prompt).',
+        'Teste den Ablauf mit einer zweiten Beispieltabelle und kontrolliere, dass Zahlen unverändert bleiben.',
+      ],
+      examplePrompt:
+        'Formatiere die bereitgestellte Tabelle nach folgenden Regeln: Überschriften deutlich hervorheben, Zahlen rechtsbündig darstellen, Preise als Eurobeträge formatieren und eine übersichtliche Tabellenstruktur herstellen. Verändere keine ursprünglichen Werte. Ergänze keine erfundenen Daten. Melde, welche Änderungen vorgenommen wurden.',
+      expectedResult:
+        'Eine wiederverwendbare Arbeitsanweisung, mit der unterschiedliche Tabellen nach denselben Regeln aufbereitet werden können.',
+    },
+    knowledgeQuestions: [
+      {
+        question: 'Was beschreibt ein Skill?',
+        options: [
+          'Ein neues Benutzerkonto',
+          'Eine wiederverwendbare Anleitung für eine bestimmte Aufgabe',
+          'Eine zusätzliche Festplatte',
+          'Eine automatische Administratorberechtigung',
+        ],
+        correctIndex: 1,
+        explanation:
+          'Ein Skill enthält wiederverwendbare Anweisungen und kann zusätzliche Ressourcen für die Aufgabe bereitstellen.',
+      },
+      {
+        question: 'Was ist ein Plugin?',
+        options: [
+          'Ausschließlich eine Formatvorlage',
+          'Ein automatisch erzeugtes Passwort',
+          'Ein installierbares Paket mit zusätzlichen Fähigkeiten',
+          'Ein Ersatz für sämtliche Microsoft-Anwendungen',
+        ],
+        correctIndex: 2,
+        explanation:
+          'Plugins können verschiedene Fähigkeiten bündeln, beispielsweise Skills, Werkzeuge oder Agenten.',
+      },
+      {
+        question: 'Was sollte vor dem Einsatz eines unbekannten Skills passieren?',
+        options: [
+          'Den Skill sofort auf wichtigen Originaldateien verwenden',
+          'Alle Sicherheitsprüfungen deaktivieren',
+          'Dem Ergebnis grundsätzlich vertrauen',
+          'Den Skill mit ungefährlichen Beispieldaten testen',
+        ],
+        correctIndex: 3,
+        explanation:
+          'Ein Test mit ungefährlichen Daten hilft, unerwartete Änderungen und Fehler zu erkennen.',
+      },
+    ],
+    commonErrors: [
+      'Skills und Plugins vollständig gleichsetzen.',
+      'Automatische Skill-Auswahl in jeder Anwendung voraussetzen.',
+      'Unbekannte Skills ohne vorherige Prüfung verwenden.',
+      'Wichtige Originaldateien ohne Sicherung bearbeiten.',
+      'Automatisch veränderte Daten ungeprüft übernehmen.',
+    ],
+    limitations: [
+      'Die Unterstützung von Skills unterscheidet sich zwischen Microsoft-Anwendungen.',
+      'Nicht alle Funktionen stehen mit jeder Lizenz zur Verfügung.',
+      'Automatische Skill-Auswahl ist abhängig von der jeweiligen Umgebung.',
+      'Plugins können zusätzliche Berechtigungen benötigen.',
+    ],
+    publicLearningResources: [
+      {
+        title: 'Skills als Plugin-Funktionen',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/de-de/plugins/plugin-type-skills',
+      },
+      {
+        title: 'Skills für Microsoft 365 Copilot Chat entwickeln',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/de-de/plugins/build-copilot-chat-skills',
+      },
+      {
+        title: 'Skills erstellen oder wiederverwenden',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/de-de/plugins/build-reuse-skills',
+      },
+      {
+        title: 'Microsoft 365 Copilot Plugins verstehen',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/plugins/overview',
+      },
+    ],
+    reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
+    reviewNotes:
+      'Grundlagen von Skills und Plugins sind öffentlich dokumentiert; Verfügbarkeit variiert je nach Zielumgebung.',
+  },
+  {
+    id: 'KIKA-012',
+    title: 'Microsoft Teams: Meetings planen und vorbereiten',
+    category: 'Teams und Zusammenarbeit',
+    level: 'Einsteiger',
+    estimatedMinutes: 12,
+    learningObjective:
+      'Ein Teams-Meeting sinnvoll vorbereiten, eine Agenda festlegen und wichtige Meetingoptionen einschließlich KI-Unterstützung bewusst auswählen.',
+    explanation:
+      'Microsoft Teams unterstützt die Planung, Durchführung und Nachbereitung von Besprechungen. Eine gute Agenda beschreibt nicht nur Gesprächsthemen, sondern auch das Ziel der Besprechung. Über die Meetingoptionen lassen sich Rollen, Zugriffsregeln sowie Optionen für Aufzeichnung, Transkription und Copilot steuern. KI-Funktionen unterstützen bei der Dokumentation, ersetzen aber weder eine gute Vorbereitung noch die Prüfung der Ergebnisse. Vor Aufzeichnungen oder Transkripten müssen die geltenden Datenschutz- und Organisationsregeln berücksichtigt werden.',
+    keyTakeaways: [
+      'Ein Meeting sollte ein klares Ziel besitzen.',
+      'Eine Agenda hilft, Gespräche zu strukturieren.',
+      'Meetingoptionen beeinflussen Zugriff und Zusammenarbeit.',
+      'Teilnehmer sollten frühzeitig über geplante Aufzeichnungen oder Transkriptionen informiert werden.',
+      'Facilitator kann bei Notizen und der Strukturierung von Besprechungen unterstützen.',
+      'KI-generierte Ergebnisse müssen kontrolliert werden.',
+    ],
+    practicalExample: {
+      title: 'Ein strukturiertes Teams-Meeting vorbereiten',
+      origin: 'kika_demonstration',
+      description:
+        'In einer praktischen Teams-Vorführung wurde gezeigt, wie Besprechungen vorbereitet und Agenda sowie Notizen innerhalb des Meetingkontexts genutzt werden können.',
+      workflow: [
+        'Ein geplanter Teams-Termin wird geöffnet.',
+        'Die Agenda wird mit mehreren Gesprächsthemen ergänzt.',
+        'Das Ziel des Meetings wird beschrieben.',
+        'Zusätzliche Notizen werden vorbereitet.',
+        'Die Möglichkeiten zur Dokumentation von Aufgaben werden betrachtet.',
+        'Die Rolle des Facilitators bei KI-generierten Besprechungsnotizen wird erläutert.',
+      ],
+      expectedOutput: [
+        'Strukturierte Meetingagenda',
+        'Klares Besprechungsziel',
+        'Vorbereitete Notizstruktur',
+        'Platz für Entscheidungen und Aufgaben',
+      ],
+      learningValue:
+        'Die Demonstration zeigt, dass Teams für die strukturierte Zusammenarbeit vor, während und nach Meetings eingesetzt werden kann.',
+    },
+    exercise: {
+      title: 'Plane ein fiktives Projektmeeting',
+      origin: 'didactic_new',
+      instructions: [
+        'Stelle dir ein Projekt zur Einführung einer neuen internen Wissensdatenbank vor.',
+        'Definiere ein konkretes Ziel für ein 30-minütiges Meeting.',
+        'Erstelle eine Agenda mit drei Tagesordnungspunkten und je einem erwarteten Ergebnis.',
+        'Prüfe in Teams die verfügbaren Meetingoptionen und formuliere einen kurzen Hinweis zur geplanten KI-Nutzung.',
+        'Erstelle eine Vorlage für Entscheidungen und nächste Schritte (ohne echte Einladung zu versenden).',
+      ],
+      examplePrompt:
+        'Hilf mir, ein fiktives 30-minütiges Projektmeeting vorzubereiten. Ziel ist die Planung einer neuen Wissensdatenbank. Erstelle eine Agenda mit drei Punkten, passenden Zeitfenstern und einem erwarteten Ergebnis pro Punkt. Ergänze eine kurze Vorlage für Entscheidungen und Aufgaben. Verwende keine echten Personen oder Unternehmensdaten.',
+      expectedResult:
+        'Eine vollständige Meetingvorbereitung mit Ziel, Agenda, Zeitplanung, erwarteten Ergebnissen und einer einfachen Dokumentationsstruktur.',
+    },
+    knowledgeQuestions: [
+      {
+        question: 'Was gehört zu einer guten Meetingagenda?',
+        options: [
+          'Nur eine möglichst lange Themenliste',
+          'Gesprächsthemen und erwartete Ergebnisse',
+          'Ausschließlich die Namen der Teilnehmer',
+          'Nur der technische Einwahllink',
+        ],
+        correctIndex: 1,
+        explanation:
+          'Eine gute Agenda beschreibt, worüber gesprochen werden soll und welches Ergebnis erwartet wird.',
+      },
+      {
+        question: 'Warum sollten Meetingoptionen vor einer Besprechung geprüft werden?',
+        options: [
+          'Damit alle Teilnehmer automatisch Administratorrechte erhalten',
+          'Damit Teams grundsätzlich jede Besprechung aufzeichnet',
+          'Damit Zugriffsrechte, Rollen und benötigte Funktionen passend eingerichtet werden',
+          'Damit keine Agenda mehr benötigt wird',
+        ],
+        correctIndex: 2,
+        explanation:
+          'Meetingoptionen steuern wichtige Rahmenbedingungen der Besprechung.',
+      },
+      {
+        question: 'Was ist bei der geplanten Nutzung einer Transkription wichtig?',
+        options: [
+          'Die geltenden Regeln prüfen und die Teilnehmer angemessen informieren',
+          'Die Transkription grundsätzlich heimlich aktivieren',
+          'Alle Teilnehmerdaten öffentlich bereitstellen',
+          'Auf die Prüfung der KI-Ergebnisse verzichten',
+        ],
+        correctIndex: 0,
+        explanation:
+          'Transkriptionen können personenbezogene Informationen enthalten. Deshalb sind Transparenz und die geltenden Datenschutzregeln wichtig.',
+      },
+    ],
+    commonErrors: [
+      'Meetings ohne klares Ziel planen.',
+      'Eine Agenda ohne erwartete Ergebnisse erstellen.',
+      'Meetingoptionen ungeprüft übernehmen.',
+      'KI-Funktionen ohne vorherige Information aktivieren.',
+      'KI-generierte Aufgaben ungeprüft als verbindlich behandeln.',
+    ],
+    limitations: [
+      'Nicht alle Meetingfunktionen stehen in jeder Teams-Version zur Verfügung.',
+      'Einige KI-Funktionen benötigen zusätzliche Lizenzen.',
+      'Facilitator ist nicht für jede Meetingart verfügbar.',
+      'Die Nutzung von Transkription und Aufzeichnung unterliegt geltenden Datenschutzregeln.',
+    ],
+    publicLearningResources: [
+      {
+        title: 'Microsoft Teams Videotraining',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/microsoft-teams-video-training-4f108e54-240b-4351-8084-b1089f0d21d7',
+      },
+      {
+        title: 'Meetings in Outlook planen',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/schedule-a-meeting-or-event-in-outlook-5c9877bc-ab91-4a7c-99fb-b0b68d7ea94f',
+      },
+      {
+        title: 'Facilitator in Microsoft Teams Meetings',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/facilitator-in-microsoft-teams-meetings-37657f91-39b5-40eb-9421-45141e3ce9f6',
+      },
+      {
+        title: 'Microsoft Copilot in Teams nutzen',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/what-you-can-do-with-microsoft-copilot',
+      },
+    ],
+    reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
+    reviewNotes:
+      'Agenda- und Notizfunktionen sind durch öffentliche Microsoft-Support-Quellen gestützt.',
+  },
 ];
