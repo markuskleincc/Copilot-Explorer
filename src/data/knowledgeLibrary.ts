@@ -243,111 +243,106 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     level: 'Fortgeschritten',
     estimatedMinutes: 15,
     learningObjective:
-      'Einen Agenten mit bekannten Testfällen überprüfen, Fehler erkennen und seine Anweisungen gezielt verbessern.',
+      'Agentenantworten anhand überprüfbarer Testfälle bewerten und Änderungen nachvollziehbar testen.',
     explanation:
-      'Ein Agent sollte nicht allein danach beurteilt werden, ob seine Antworten überzeugend klingen. Entscheidend ist, ob er die Aufgabe richtig erfüllt. Dafür werden Testfälle mit bekannten Ergebnissen verwendet. Die tatsächlichen Antworten werden mit den erwarteten Ergebnissen verglichen. Fehler werden dokumentiert und die Anweisungen gezielt angepasst. Danach wird derselbe Test erneut durchgeführt – ergänzt um neue Testfälle für Grenzfälle.',
+      'Ein Agent kann flüssig schreiben und dennoch Fehler machen. Deshalb werden vor der Nutzung erwartete Ergebnisse festgelegt. Testfälle sollten normale Aufgaben, fehlende Informationen und Grenzfälle enthalten. Nach einer Änderung wird derselbe Test erneut ausgeführt. Zusätzliche Fälle prüfen, ob eine Korrektur neue Fehler verursacht. Ein erfolgreicher Test ist keine Garantie für alle künftigen Antworten.',
     keyTakeaways: [
-      'Ein überzeugend formulierter Text kann sachlich falsch sein.',
-      'Testfälle benötigen klare Erwartungen.',
-      'Bekannte Ergebnisse erleichtern die Fehlererkennung.',
-      'Änderungen sollten nachvollziehbar dokumentiert werden.',
-      'Nach jeder Änderung muss erneut getestet werden.',
-      'Auch fehlende Informationen und Grenzfälle gehören zum Test.',
+      'Vor dem Test ein Soll-Ergebnis festlegen.',
+      'Fehler und Abweichungen dokumentieren.',
+      'Keine Fristen oder Zuständigkeiten erfinden lassen.',
+      'Nur gezielte Änderungen vornehmen.',
+      'Nach jeder Änderung erneut testen.',
     ],
     practicalExample: {
-      title: 'Einen Agenten nach einem fehlerhaften Test korrigieren',
+      title: 'Meetingvorbereitungsagent prüfen',
       origin: 'kika_demonstration',
       description:
-        'Im Workshop wurde erläutert, wie ein Agent verbessert wird, wenn er Anforderungen nicht vollständig berücksichtigt.',
+        'Eine wiederkehrende Meetingvorbereitung wurde mit einem bekannten Fall getestet; unpassende Anweisungen wurden in der Entwicklungsunterhaltung korrigiert.',
       workflow: [
-        'Ein Agent wird mit einer bekannten Aufgabe getestet.',
-        'Die Antwort wird mit dem gewünschten Ergebnis verglichen.',
-        'Fehlende oder falsche Bestandteile werden identifiziert.',
-        'Die ursprüngliche Entwicklungsunterhaltung wird erneut verwendet.',
-        'Die Anforderungen werden korrigiert oder ergänzt.',
-        'Der Agent erhält die aktualisierte Anweisung und wird erneut getestet.',
+        'Aufgabe und erwartetes Ergebnis festlegen.',
+        'Agentenantwort mit dem bekannten Ergebnis vergleichen.',
+        'Fehlende Bestandteile notieren.',
+        'Vollständige Anweisung gezielt überarbeiten.',
+        'Erneut testen.',
       ],
       learningValue:
         'Die Vorführung verdeutlicht den Nutzen einer nachvollziehbaren und schrittweisen Verbesserung.',
     },
     exercise: {
-      title: 'Teste einen Agenten mit drei Beispielen',
+      title: 'Drei Testfälle für einen Aufgabenagenten',
       origin: 'didactic_new',
       instructions: [
-        'Erstelle oder verwende einen Agenten, der aus kurzen Texten Aufgaben erkennt.',
-        'Testfall 1: „Bitte sende den Bericht bis Freitag.“ → Erwartung: Aufgabe und Frist werden erkannt.',
-        'Testfall 2: „Der Bericht wurde gestern versendet.“ → Erwartung: Keine neue Aufgabe wird erfunden.',
-        'Testfall 3: „Wir sollten irgendwann den Bericht prüfen.“ → Erwartung: Mögliche Aufgabe wird erkannt, keine konkrete Frist erfunden.',
-        'Vergleiche die Antworten, verbessere die Anweisungen und wiederhole alle drei Tests.',
+        'Fall 1: Bitte sende den Bericht bis Freitag.',
+        'Fall 2: Der Bericht wurde gestern versendet.',
+        'Fall 3: Wir sollten irgendwann den Bericht prüfen.',
+        'Vergleiche Aufgabenstatus und Fristen mit dem Text.',
+        'Korrigiere die Anweisung und teste alle Fälle erneut.',
       ],
+      examplePrompt:
+        'Erkenne nur ausdrücklich vereinbarte Aufgaben. Gib Aufgabe, Status, Frist und Beleg an. Kennzeichne unbekannte Angaben; erfinde nichts.',
       expectedResult:
-        'Der Agent unterscheidet eindeutige Aufgaben von erledigten Tätigkeiten und unklaren Absichten; fehlende Fristen werden nicht erfunden.',
-      evaluationCriteria: [
-        'Sachliche Richtigkeit',
-        'Vollständigkeit',
-        'Keine erfundenen Angaben',
-        'Einhaltung des Ausgabeformats',
-      ],
+        'Fall 1: Aufforderung mit Frist Freitag; Fall 2: erledigter Vorgang, keine neue Aufgabe; Fall 3: unverbindlicher Vorschlag ohne Frist.',
     },
     knowledgeQuestions: [
       {
-        question: 'Warum sollte ein Agent mit bekannten Ergebnissen getestet werden?',
+        question: 'Warum ein bekanntes Soll-Ergebnis?',
         options: [
-          'Damit er schneller antwortet.',
-          'Damit sich seine Antworten mit einer überprüfbaren Erwartung vergleichen lassen.',
-          'Damit er automatisch zusätzliche Berechtigungen erhält.',
-          'Damit keine weiteren Tests erforderlich sind.',
+          'Für kürzere Antworten',
+          'Zum objektiven Vergleich',
+          'Für neue Berechtigungen',
+          'Damit keine Tests mehr nötig sind',
         ],
         correctIndex: 1,
-        explanation:
-          'Ein bekanntes Ergebnis ermöglicht die objektive Prüfung, ob der Agent die Aufgabe korrekt erfüllt.',
+        explanation: 'Ein Soll-Ergebnis macht Abweichungen sichtbar.',
       },
       {
-        question: 'Was sollte nach einer Änderung der Agentenanweisung passieren?',
+        question: 'Was folgt nach einer Promptänderung?',
         options: [
-          'Der Agent wird sofort veröffentlicht.',
-          'Alle bisherigen Tests werden gelöscht.',
-          'Die Änderung wird dokumentiert und der Agent erneut getestet.',
-          'Die Ergebnisse werden grundsätzlich als richtig betrachtet.',
+          'Sofortige Freigabe',
+          'Löschen der Tests',
+          'Erneutes Testen',
+          'Keine weitere Kontrolle',
         ],
         correctIndex: 2,
-        explanation:
-          'Erneute Tests zeigen, ob die Änderung geholfen hat und ob bestehende Funktionen weiterhin korrekt arbeiten.',
+        explanation: 'Regressionstests prüfen auch bereits funktionierende Fälle.',
       },
       {
-        question: 'Wie sollte ein Agent mit einer unbekannten Frist umgehen?',
+        question: 'Wie mit unbekannter Frist umgehen?',
         options: [
-          'Eine plausible Frist erfinden.',
-          'Immer den nächsten Werktag einsetzen.',
-          'Die Aufgabe ignorieren.',
-          'Die Frist als unbekannt kennzeichnen oder nachfragen.',
+          'Erfinden',
+          'Immer morgen einsetzen',
+          'Weglassen ohne Hinweis',
+          'Als unbekannt kennzeichnen',
         ],
         correctIndex: 3,
-        explanation:
-          'Nicht vorhandene Informationen dürfen nicht als Tatsachen ausgegeben werden.',
+        explanation: 'Fehlende Fakten dürfen nicht ergänzt werden.',
       },
     ],
     commonErrors: [
-      'Nur einen einzigen Testfall verwenden.',
-      'Antworten ausschließlich nach sprachlicher Qualität beurteilen.',
-      'Fehler nicht dokumentieren.',
-      'Nach einer Korrektur nicht erneut testen.',
-      'Unbekannte Informationen als bestätigte Fakten behandeln.',
+      'Nur einen Testfall nutzen.',
+      'Sprachstil mit sachlicher Richtigkeit verwechseln.',
+      'Mehrere Änderungen ohne Dokumentation durchführen.',
     ],
     limitations: [
-      'Ein erfolgreicher Test garantiert keine fehlerfreien zukünftigen Antworten.',
-      'Automatische Bewertungen ersetzen keine fachliche Kontrolle.',
+      'Antworten können zwischen Läufen variieren.',
+      'Tests decken nicht alle Fälle ab.',
+      'Erweiterte Bewertungsfunktionen sind lizenzabhängig.',
     ],
     publicLearningResources: [
       {
-        title: 'Erstellen eines neuen Agents in Copilot Studio',
+        title: 'Agent in Copilot Studio testen',
         provider: 'Microsoft Learn',
-        url: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/build-new-agent',
+        url: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-test-bot',
+      },
+      {
+        title: 'Microsoft Copilot im Arbeitsalltag',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/what-you-can-do-with-microsoft-copilot',
       },
     ],
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes:
-      'Öffentliche Lernprinzipien zur Qualitätssicherung von Agenten ohne interne Falldaten.',
+      'Die Testmethode ist belegt; konkrete Produktoberflächen sind vor Freigabe zu prüfen.',
   },
   {
     id: 'KIKA-022',
@@ -745,5 +740,648 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes:
       'Transkriptions- und Auswertungsprinzipien sind durch Microsoft-Support-Quellen gestützt; Übung wurde neu entwickelt.',
+  },
+  {
+    id: 'KIKA-014',
+    title: 'Facilitator und Loop in Microsoft Teams',
+    category: 'Zusammenarbeit',
+    level: 'Fortgeschritten',
+    estimatedMinutes: 15,
+    learningObjective:
+      'KI-generierte Besprechungsnotizen und gemeinsam bearbeitbare Inhalte unterscheiden und kritisch nutzen.',
+    explanation:
+      'Facilitator unterstützt Besprechungen mit KI-generierten Notizen, Themen und möglichen Folgeaufgaben. Loop bietet gemeinsam bearbeitbare Inhalte wie Agenda und Notizen. Die beiden Funktionen erfüllen unterschiedliche Aufgaben: automatische Unterstützung und gemeinsame Bearbeitung. Verfügbarkeit und Berechtigungen sind abhängig von der Umgebung. Aussagen der KI sind keine automatisch bestätigten Beschlüsse.',
+    keyTakeaways: [
+      'Facilitator unterstützt die Dokumentation.',
+      'Loop ermöglicht gemeinsame Bearbeitung.',
+      'Vorschläge von Beschlüssen trennen.',
+      'Aufgaben vor der Übernahme bestätigen.',
+      'Freigaben und Berechtigungen prüfen.',
+    ],
+    practicalExample: {
+      title: 'KI-Notizen im Meeting',
+      origin: 'kika_demonstration',
+      description:
+        'Die Nutzung von Facilitator für Zwischenstände und strukturierte Meetingnotizen wurde im Rahmen einer Besprechung sichtbar.',
+      workflow: [
+        'Agenda festlegen.',
+        'Besprechung mit KI-Notizen begleiten.',
+        'Erzeugte Zusammenfassung betrachten.',
+        'Aufgaben und Entscheidungen prüfen.',
+      ],
+      learningValue:
+        'Zeigt die klare Trennung zwischen automatischer KI-Unterstützung und gemeinsamer menschlicher Bearbeitung.',
+    },
+    exercise: {
+      title: 'Fiktive Lernveranstaltung dokumentieren',
+      origin: 'didactic_new',
+      instructions: [
+        'Lege die Bereiche Agenda, Entscheidungen, Aufgaben und offene Fragen an.',
+        'Nutze erfundene Aussagen über eine 30-minütige Schulung.',
+        'Unterscheide Angebote von verbindlichen Aufgaben.',
+        'Prüfe bei vorhandener Funktion die gemeinsame Bearbeitung.',
+      ],
+      examplePrompt:
+        'Strukturiere diese erfundenen Meetingnotizen. Kennzeichne Angebote, Vorschläge und bestätigte Entscheidungen getrennt. Ergänze keine Verantwortlichen oder Termine.',
+      expectedResult:
+        'Eine geordnete Notiz mit bestätigten Entscheidungen, offenen Fragen und ausdrücklich als unbestätigt markierten Angeboten.',
+    },
+    knowledgeQuestions: [
+      {
+        question: 'Was leistet Facilitator?',
+        options: [
+          'Er ersetzt alle Teilnehmer',
+          'Er unterstützt mit KI-Notizen',
+          'Er vergibt Administratorrechte',
+          'Er veröffentlicht Meetings',
+        ],
+        correctIndex: 1,
+        explanation: 'Facilitator unterstützt, ersetzt aber keine menschliche Entscheidung.',
+      },
+      {
+        question: 'Wofür dient Loop?',
+        options: [
+          'Nur Video',
+          'Nur Lizenzverwaltung',
+          'Gemeinsame Bearbeitung',
+          'Nur Aufzeichnung',
+        ],
+        correctIndex: 2,
+        explanation: 'Loop-Inhalte lassen sich gemeinsam bearbeiten.',
+      },
+      {
+        question: 'Was gilt für KI-Aufgaben?',
+        options: [
+          'Immer verbindlich',
+          'Immer falsch',
+          'Immer automatisch zuweisen',
+          'Vereinbarung prüfen',
+        ],
+        correctIndex: 3,
+        explanation: 'Eine erkannte Aufgabe kann nur ein Vorschlag sein.',
+      },
+    ],
+    commonErrors: [
+      'KI-Notizen ungeprüft übernehmen.',
+      'Loop und Facilitator gleichsetzen.',
+      'Berechtigungen ignorieren.',
+    ],
+    limitations: [
+      'Nicht jede Besprechung unterstützt Facilitator.',
+      'KI-Notizen können unvollständig sein.',
+      'Freigabe und Lizenz bestimmen die Funktionen.',
+    ],
+    publicLearningResources: [
+      {
+        title: 'Facilitator in Teams-Besprechungen',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/facilitator-in-microsoft-teams-meetings-37657f91-39b5-40eb-9421-45141e3ce9f6',
+      },
+      {
+        title: 'Zusammenarbeit mit Copilot-Agenten',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/video-use-agents-in-microsoft-365-copilot',
+      },
+    ],
+    reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
+    reviewNotes:
+      'Die inhaltliche Unterscheidung ist belastbar; konkrete Loop-Integration vor Veröffentlichung prüfen.',
+  },
+  {
+    id: 'KIKA-016',
+    title: 'Copilot-Notizbücher zur Wissensarbeit',
+    category: 'Wissensorganisation',
+    level: 'Fortgeschritten',
+    estimatedMinutes: 15,
+    learningObjective:
+      'Ein thematisches Copilot-Notizbuch mit geeigneten Referenzen planen und Antworten quellenbewusst prüfen.',
+    explanation:
+      'Copilot-Notizbücher bündeln Referenzen zu einer abgegrenzten Aufgabe. Statt den Kontext bei jeder Frage neu zu erklären, können Nutzende passende Quellen hinzufügen und im Themenzusammenhang befragen. Ein Notizbuch ist kein Ersatz für die Qualitätskontrolle. Besonders beim Teilen ist Vorsicht nötig: Die Freigabe kann auch Zugriffe auf verknüpfte Inhalte betreffen.',
+    keyTakeaways: [
+      'Thema und Zweck vorab festlegen.',
+      'Nur relevante Referenzen aufnehmen.',
+      'Fragen konkret auf die Quellen beziehen.',
+      'Quellen und Ergebnisse prüfen.',
+      'Freigaben vor dem Teilen kontrollieren.',
+    ],
+    practicalExample: {
+      title: 'Thematisches Recherche-Notizbuch',
+      origin: 'kika_demonstration',
+      description:
+        'In einer Sitzung wurden Notizbücher als dauerhaft fokussierter Arbeitsbereich mit Referenzen und möglichen Präsentationsaufgaben erläutert.',
+      workflow: [
+        'Ein Thema auswählen.',
+        'Referenzen zusammenstellen.',
+        'Gezielte Fragen stellen.',
+        'Ergebnis mit den Quellen vergleichen.',
+        'Freigabefolgen besprechen.',
+      ],
+      learningValue:
+        'Zeigt, wie fokussierte Quellenarbeit wiederkehrende Kontext-Erklärungen erspart.',
+    },
+    exercise: {
+      title: 'Notizbuch für ein fiktives Lernprojekt',
+      origin: 'didactic_new',
+      instructions: [
+        'Erfinde drei kurze Textquellen zu einem Schulungsthema.',
+        'Ordne die Quellen einem einzigen Lernziel zu.',
+        'Lege, sofern verfügbar, ein Notizbuch mit diesen Referenzen an.',
+        'Frage nach Gemeinsamkeiten und Widersprüchen.',
+        'Prüfe jede Antwort gegen die drei Texte.',
+      ],
+      examplePrompt:
+        'Nutze ausschließlich die bereitgestellten drei Beispielquellen. Fasse fünf Kernaussagen zusammen, nenne die zugehörige Quelle und markiere Widersprüche.',
+      expectedResult:
+        'Eine quellenbezogene Zusammenfassung mit erkennbaren Lücken und ohne erfundene Fakten.',
+    },
+    knowledgeQuestions: [
+      {
+        question: 'Wozu dient ein Notizbuch?',
+        options: [
+          'Für beliebige unverbundene Fragen',
+          'Zum Bündeln thematischer Referenzen',
+          'Für automatische Administratorrechte',
+          'Nur als Kalender',
+        ],
+        correctIndex: 1,
+        explanation: 'Ein Notizbuch hält Quellen zu einem Thema zusammen.',
+      },
+      {
+        question: 'Was ist vor dem Teilen wichtig?',
+        options: [
+          'Alle Quellen entfernen',
+          'Alle Links veröffentlichen',
+          'Zugriffsrechte prüfen',
+          'Ergebnisse ungeprüft übernehmen',
+        ],
+        correctIndex: 2,
+        explanation: 'Teilen kann den Zugriff auf Referenzen beeinflussen.',
+      },
+      {
+        question: 'Was bei Quellenwiderspruch?',
+        options: [
+          'Eine Version erfinden',
+          'Den Widerspruch ignorieren',
+          'Immer die längere Quelle wählen',
+          'Widerspruch kenntlich machen',
+        ],
+        correctIndex: 3,
+        explanation: 'Abweichungen müssen sichtbar bleiben.',
+      },
+    ],
+    commonErrors: [
+      'Zu viele unpassende Quellen sammeln.',
+      'Notizbuch und OneNote gleichsetzen.',
+      'Verknüpfte Inhalte ohne Freigabeprüfung teilen.',
+    ],
+    limitations: [
+      'Unterstützte Referenztypen variieren.',
+      'Geteilte Notizbücher können verknüpfte Dateiberechtigungen beeinflussen.',
+      'KI kann Quellen falsch zusammenfassen.',
+    ],
+    publicLearningResources: [
+      {
+        title: 'Berechtigungen von Copilot-Notizbüchern',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/microsoft-365/loop/cpcn-permission?view=o365-worldwide',
+      },
+      {
+        title: 'Microsoft Copilot: Funktionen',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/what-you-can-do-with-microsoft-copilot',
+      },
+    ],
+    reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
+    reviewNotes:
+      'Der Fokus auf Referenzen und Freigaben ist belegt. Einzelne Importformate und Oberflächen sind vor Freigabe zu prüfen.',
+  },
+  {
+    id: 'KIKA-026',
+    title: 'Whiteboard mit Copilot',
+    category: 'Visuelle Zusammenarbeit',
+    level: 'Einsteiger',
+    estimatedMinutes: 12,
+    learningObjective:
+      'Ideen auf einem digitalen Whiteboard sammeln, thematisch ordnen und KI-Zusammenfassungen kritisch prüfen.',
+    explanation:
+      'Microsoft Whiteboard bietet eine gemeinsame Fläche für Ideen, Haftnotizen und Gruppenarbeit. In unterstützten Umgebungen kann Copilot bei der Ordnung und Zusammenfassung von Ideen helfen. Die Zuordnung ist ein Vorschlag: Ähnliche Formulierungen müssen nicht dasselbe bedeuten. Bei paralleler Bearbeitung sind unbeabsichtigte Änderungen möglich.',
+    keyTakeaways: [
+      'Ideen zunächst einzeln sammeln.',
+      'Gemeinsam Themenbereiche bilden.',
+      'KI-Gruppierungen prüfen.',
+      'Änderungen bei vielen Beteiligten koordinieren.',
+      'Keine sensiblen Inhalte in öffentliche Boards schreiben.',
+    ],
+    practicalExample: {
+      title: 'Ideen auf einem Whiteboard sortieren',
+      origin: 'kika_demonstration',
+      description:
+        'Eine praktische Vorführung zeigte Haftnotizen, gemeinsames Bearbeiten und das KI-gestützte Gruppieren ähnlicher Inhalte.',
+      workflow: [
+        'Haftnotizen anlegen.',
+        'Mehrere Beiträge gemeinsam betrachten.',
+        'Ähnliche Ideen gruppieren lassen.',
+        'Sortierung kontrollieren.',
+        'Unbeabsichtigte Änderungen erkennen.',
+      ],
+      learningValue:
+        'Hilft Teams beim strukturierten Sortieren großer Ideensammlungen unter menschlicher Kontrolle.',
+    },
+    exercise: {
+      title: 'Ideen für eine fiktive Veranstaltung sammeln',
+      origin: 'didactic_new',
+      instructions: [
+        'Schreibe sechs Ideen für eine öffentliche Lernveranstaltung auf Haftnotizen.',
+        'Ordne sie den Bereichen Inhalt, Organisation und Technik zu.',
+        'Prüfe eine KI-Gruppierung, falls verfügbar.',
+        'Korrigiere falsch zugeordnete Ideen.',
+      ],
+      examplePrompt:
+        'Fasse die folgenden sechs erfundenen Ideen in maximal drei Themenclustern zusammen. Nenne zu jedem Cluster die zugehörigen Originalideen und erfinde keine weiteren.',
+      expectedResult:
+        'Drei nachvollziehbare Themencluster mit vollständig erhaltenen sechs Ideen.',
+    },
+    knowledgeQuestions: [
+      {
+        question: 'Was ist ein Whiteboard?',
+        options: [
+          'Ein Passwortmanager',
+          'Eine gemeinsame Ideenfläche',
+          'Eine Datenbankpflicht',
+          'Ein Transkript',
+        ],
+        correctIndex: 1,
+        explanation: 'Whiteboard unterstützt visuelle Zusammenarbeit.',
+      },
+      {
+        question: 'Wie mit KI-Clustern umgehen?',
+        options: [
+          'Immer übernehmen',
+          'Alle Ideen löschen',
+          'Zuordnung prüfen',
+          'Nur eine Gruppe erlauben',
+        ],
+        correctIndex: 2,
+        explanation: 'KI kann ähnliche Begriffe falsch zusammenfassen.',
+      },
+      {
+        question: 'Was hilft bei vielen Beteiligten?',
+        options: [
+          'Ohne Regeln löschen',
+          'Alle Zugriffe öffentlich machen',
+          'Nur KI schreiben lassen',
+          'Bearbeitungsregeln vereinbaren',
+        ],
+        correctIndex: 3,
+        explanation: 'Absprachen verringern unbeabsichtigte Änderungen.',
+      },
+    ],
+    commonErrors: [
+      'Unbeabsichtigt fremde Haftnotizen verändern.',
+      'KI-Cluster ungeprüft akzeptieren.',
+      'Unklare Zugriffsrechte.',
+    ],
+    limitations: [
+      'Copilot-Funktionen im Whiteboard sind nicht überall verfügbar.',
+      'Gemeinsame Bearbeitung kann Änderungen überlagern.',
+      'Die verlinkte allgemeine Teams-Ressource belegt nicht die konkrete Whiteboard-Copilot-Funktion.',
+    ],
+    publicLearningResources: [
+      {
+        title: 'Microsoft Teams Videotraining',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/microsoft-teams-video-training-4f108e54-240b-4351-8084-b1089f0d21d7',
+      },
+    ],
+    reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
+    reviewNotes:
+      'Whiteboard-Demonstration ist belegt; ein spezifischer öffentlich verifizierter Microsoft-Link zur Copilot-Whiteboard-Funktion fehlt noch.',
+  },
+  {
+    id: 'KIKA-006',
+    title: 'Grundlagen des Promptings',
+    category: 'KI-Grundlagen',
+    level: 'Einsteiger',
+    estimatedMinutes: 12,
+    learningObjective:
+      'Einen verständlichen Prompt mit Aufgabe, Kontext, Regeln und Ausgabeformat schreiben.',
+    explanation:
+      'Ein Prompt ist die Anweisung oder Frage an eine KI. Ein guter Prompt beschreibt, was erreicht werden soll, welche Informationen gelten und wie das Ergebnis aussehen soll. Eine Rolle oder Zielgruppe kann helfen, die Sprache anzupassen. Mehr Text bedeutet nicht automatisch bessere Ergebnisse. Entscheidend sind klare, widerspruchsfreie Anforderungen.',
+    keyTakeaways: [
+      'Aufgabe klar formulieren.',
+      'Relevanten Kontext nennen.',
+      'Ausgabeformat festlegen.',
+      'Grenzen und fehlende Daten ansprechen.',
+      'Ergebnisse überprüfen.',
+    ],
+    practicalExample: {
+      title: 'Von einer vagen Aufgabe zur konkreten Anweisung',
+      origin: 'kika_demonstration',
+      description:
+        'Im Lernformat wurde erläutert, dass eine bloße Rollenbeschreibung für einen Arbeitsagenten nicht genügt; Ziel, Quellen, Regeln und Ausgabe gehören dazu.',
+      workflow: [
+        'Vage Aufgabenstellung formulieren.',
+        'Ziel und Kontext ergänzen.',
+        'Ausgabeformat definieren.',
+        'Antwort vergleichen.',
+      ],
+      learningValue:
+        'Zeigt, wie präzise Strukturvorgaben sofort zu deutlich nutzbareren Antworten führen.',
+    },
+    exercise: {
+      title: 'Zwei Prompts vergleichen',
+      origin: 'didactic_new',
+      instructions: [
+        'Prompt A: Schreibe etwas über Lernen.',
+        'Prompt B: Erstelle fünf einfache Lerntipps für Berufseinsteiger, je ein Satz, ohne Fachbegriffe.',
+        'Vergleiche Verständlichkeit und Zielbezug.',
+        'Verbessere Prompt A gezielt.',
+      ],
+      examplePrompt:
+        'Erstelle fünf kurze Lerntipps für Einsteiger in die Arbeit mit KI. Nutze einfache Sprache, je einen Satz pro Tipp und keine unbelegten Produktbehauptungen.',
+      expectedResult:
+        'Fünf verständliche, zielgruppengerechte Tipps ohne unnötige Zusätze.',
+    },
+    knowledgeQuestions: [
+      {
+        question: 'Was ist ein Prompt?',
+        options: [
+          'Ein Dateiformat',
+          'Eine KI-Anweisung',
+          'Ein Kalender',
+          'Eine Lizenz',
+        ],
+        correctIndex: 1,
+        explanation: 'Ein Prompt beschreibt die gewünschte Aufgabe.',
+      },
+      {
+        question: 'Welche Angabe verbessert die Zielgenauigkeit?',
+        options: [
+          'Nur mehr Wörter',
+          'Nur ein Emoji',
+          'Kontext und Ausgabeformat',
+          'Keine Regeln',
+        ],
+        correctIndex: 2,
+        explanation: 'Kontext und Form helfen bei der Ausrichtung.',
+      },
+      {
+        question: 'Was tun bei fehlenden Fakten?',
+        options: [
+          'Raten',
+          'Ignorieren',
+          'Fakten erfinden',
+          'Lücke kennzeichnen',
+        ],
+        correctIndex: 3,
+        explanation: 'Unbekannte Angaben sollen erkennbar bleiben.',
+      },
+    ],
+    commonErrors: [
+      'Zu vage formulieren.',
+      'Widersprüchliche Regeln geben.',
+      'Antwort ungeprüft übernehmen.',
+    ],
+    limitations: [
+      'Auch klare Prompts verhindern Fehler nicht vollständig.',
+      'Unzureichende Quellen bleiben ein Problem.',
+      'Produktfunktionen unterscheiden sich nach Lizenz.',
+    ],
+    publicLearningResources: [
+      {
+        title: 'Microsoft Copilot: Möglichkeiten',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/what-you-can-do-with-microsoft-copilot',
+      },
+      {
+        title: 'Prompts mit einem Team teilen',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/learn-about-copilot-prompts/sharing-prompts-with-a-team',
+      },
+    ],
+    reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
+    reviewNotes: 'Das Grundprinzip ist belegt; die Übungen wurden neu entwickelt.',
+  },
+  {
+    id: 'KIKA-007',
+    title: 'Prompt-Optimierung',
+    category: 'Prompting',
+    level: 'Fortgeschritten',
+    estimatedMinutes: 15,
+    learningObjective:
+      'Einen bestehenden Prompt schrittweise verbessern und Änderungen mit Testfällen nachvollziehen.',
+    explanation:
+      'Prompt-Optimierung ist ein wiederholbarer Prozess: Zuerst wird eine konkrete Schwäche erkannt. Dann wird die Anweisung angepasst und erneut mit derselben Aufgabe getestet. Eine separate Entwicklungsunterhaltung kann helfen, Anforderungen durch Rückfragen zu klären. Automatische Verbesserungsvorschläge sollten nicht blind übernommen werden, da sie wichtige Regeln verändern können.',
+    keyTakeaways: [
+      'Erst Ziel und Soll-Ausgabe klären.',
+      'Nur erkennbare Schwächen verbessern.',
+      'Rückfragen zur Anforderung nutzen.',
+      'Versionen nachvollziehbar halten.',
+      'Nach jeder Änderung vergleichen.',
+    ],
+    practicalExample: {
+      title: 'Prompt im Interview-Modus entwickeln',
+      origin: 'kika_demonstration',
+      description:
+        'In einem Workshop wurde eine Aufgabe durch schrittweise Rückfragen geklärt und die vollständige Anweisung anschließend gezielt überarbeitet.',
+      workflow: [
+        'Ziel erläutern.',
+        'Rückfragen beantworten.',
+        'Verständnis zusammenfassen lassen.',
+        'Prompt vollständig ausgeben.',
+        'Mit bekanntem Beispiel testen.',
+        'Fehler gezielt korrigieren.',
+      ],
+      learningValue:
+        'Zeigt, wie strukturierte Rückfragen zu klaren und wiederverwendbaren Prompts führen.',
+    },
+    exercise: {
+      title: 'Einen ungenauen Prompt optimieren',
+      origin: 'didactic_new',
+      instructions: [
+        'Beginne mit: Fasse diesen Text zusammen.',
+        'Ergänze Zielgruppe, maximale Länge und feste Rubriken.',
+        'Lege fest, dass keine Informationen erfunden werden.',
+        'Teste beide Versionen mit demselben erfundenen Text.',
+        'Dokumentiere den Unterschied.',
+      ],
+      examplePrompt:
+        'Stelle mir höchstens fünf gezielte Fragen zu Ziel, Eingaben, Grenzen und Ausgabeformat. Fasse mein Ziel danach zusammen und erstelle einen vollständigen, kurzen Prompt. Erfinde keine fehlenden Anforderungen.',
+      expectedResult:
+        'Ein nachvollziehbar verbesserter Prompt mit eindeutigem Format und dokumentierten Testunterschieden.',
+    },
+    knowledgeQuestions: [
+      {
+        question: 'Was ist der erste Optimierungsschritt?',
+        options: [
+          'Zufällig umschreiben',
+          'Schwäche und Soll-Ergebnis bestimmen',
+          'Alle Regeln löschen',
+          'Sofort veröffentlichen',
+        ],
+        correctIndex: 1,
+        explanation: 'Ohne Ziel lässt sich Verbesserung nicht bewerten.',
+      },
+      {
+        question: 'Was ist bei automatischen Vorschlägen wichtig?',
+        options: [
+          'Blind übernehmen',
+          'Nie testen',
+          'Mit ursprünglichen Regeln vergleichen',
+          'Alle Versionen löschen',
+        ],
+        correctIndex: 2,
+        explanation: 'Automatische Änderungen können wichtige Anforderungen entfernen.',
+      },
+      {
+        question: 'Was ist ein guter Vergleich?',
+        options: [
+          'Verschiedene Texte und Ziele',
+          'Nur den Stil bewerten',
+          'Keine Erwartungen formulieren',
+          'Gleicher Testfall vor und nach der Änderung',
+        ],
+        correctIndex: 3,
+        explanation: 'Ein konstanter Testfall zeigt den Einfluss der Änderung.',
+      },
+    ],
+    commonErrors: [
+      'Zu viele Änderungen gleichzeitig.',
+      'Alte Version überschreiben ohne Sicherung.',
+      'Promptlänge mit Qualität gleichsetzen.',
+    ],
+    limitations: [
+      'Optimierung garantiert keine korrekten Antworten.',
+      'Modell und Kontext können Ergebnisse verändern.',
+      'Feste Zeichenlimits sind produktabhängig und werden nicht pauschal behauptet.',
+    ],
+    publicLearningResources: [
+      {
+        title: 'Prompts speichern und teilen',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/learn-about-copilot-prompts/sharing-prompts-with-a-team',
+      },
+      {
+        title: 'Microsoft Copilot im Überblick',
+        provider: 'Microsoft Support',
+        url: 'https://support.microsoft.com/en-us/office/what-you-can-do-with-microsoft-copilot',
+      },
+    ],
+    reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
+    reviewNotes: 'Die iterative Methode ist durch Workshop-Zusammenfassungen belegt.',
+  },
+  {
+    id: 'KIKA-023',
+    title: 'Datenschutz und Berechtigungen',
+    category: 'Sicherheit und Verantwortung',
+    level: 'Einsteiger',
+    estimatedMinutes: 15,
+    learningObjective:
+      'Datenzugriff, Freigaben und Veröffentlichung bei Copilot bewusst prüfen.',
+    explanation:
+      'Microsoft Copilot berücksichtigt in Microsoft 365 die bestehenden Zugriffsberechtigungen. Das bedeutet nicht, dass jede vorhandene Freigabe richtig ist: Zu weit geteilte Inhalte können durch Copilot leichter auffindbar werden. Vor der Verarbeitung sind Klassifizierung, Zweck, Berechtigung und organisatorische Regeln zu prüfen. Für öffentliche Lernmaterialien werden nur selbst erstellte, unkritische Beispiele oder ausdrücklich freigegebene Inhalte verwendet.',
+    keyTakeaways: [
+      'Copilot ersetzt keine Berechtigungsprüfung.',
+      'Zu breite Freigaben können Risiken verstärken.',
+      'Nur benötigte Daten verwenden.',
+      'Sensible Inhalte nicht öffentlich exportieren.',
+      'Ergebnisse vor Weitergabe prüfen.',
+    ],
+    practicalExample: {
+      title: 'Zugriff auf Agentenquellen begrenzen',
+      origin: 'kika_demonstration',
+      description:
+        'Bei einer Agentenübung wurde erläutert, dass nur passende Datenbereiche aktiviert und Ergebnisse vor Folgeaktionen geprüft werden sollen.',
+      workflow: [
+        'Benötigte Informationsarten bestimmen.',
+        'Zugriffe passend konfigurieren.',
+        'Mit Testdaten prüfen.',
+        'Ergebnis vor Weitergabe kontrollieren.',
+      ],
+      learningValue:
+        'Schärft das Bewusstsein für das Minimalprinzip bei Datenquellen und Freigaben.',
+    },
+    exercise: {
+      title: 'Öffentlich oder intern?',
+      origin: 'didactic_new',
+      instructions: [
+        'Erstelle vier erfundene Informationsarten: allgemeiner Lerntipp, internes Protokoll, personenbezogene Liste, selbst erstellte Übung.',
+        'Ordne jeder Art eine Freigabeentscheidung zu.',
+        'Begründe, welche Inhalte öffentlich verwendet werden dürfen.',
+        'Entferne vertrauliche Angaben aus einem Beispieltext.',
+      ],
+      examplePrompt:
+        'Prüfe diese erfundenen Inhaltsarten für einen öffentlichen Lernkatalog. Kennzeichne öffentlich geeignet, nur intern oder Freigabe erforderlich. Begründe jede Einstufung kurz und entscheide bei Unsicherheit konservativ.',
+      expectedResult:
+        'Allgemeiner Lerntipp und selbst erstellte Übung sind grundsätzlich geeignet; interne Protokolle und personenbezogene Listen werden nicht veröffentlicht.',
+    },
+    knowledgeQuestions: [
+      {
+        question: 'Welche Daten kann Copilot im Arbeitskontext nutzen?',
+        options: [
+          'Immer alle Unternehmensdaten',
+          'Daten im Rahmen bestehender Berechtigungen',
+          'Nur öffentliche Webseiten',
+          'Alle privaten Konten',
+        ],
+        correctIndex: 1,
+        explanation:
+          'Copilot berücksichtigt die für den Nutzer geltenden Zugriffsrechte.',
+      },
+      {
+        question: 'Was bedeutet Oversharing?',
+        options: [
+          'Zu kurze Antworten',
+          'Zu wenig Speicher',
+          'Zu weit gefasste Freigaben',
+          'Zu viele Prompts',
+        ],
+        correctIndex: 2,
+        explanation:
+          'Zu breite Freigaben können sensible Inhalte sichtbar machen.',
+      },
+      {
+        question: 'Was gehört in einen öffentlichen Lernkatalog?',
+        options: [
+          'Interne Originalprotokolle',
+          'Personenlisten',
+          'Vertrauliche Dokumente',
+          'Freigegebene oder neu erstellte allgemeine Übungen',
+        ],
+        correctIndex: 3,
+        explanation:
+          'Öffentliche Inhalte müssen freigabefähig und datensparsam sein.',
+      },
+    ],
+    commonErrors: [
+      'Freigaben nicht kontrollieren.',
+      'Vertrauliche Daten in öffentliche Prompts kopieren.',
+      'Automatische Quellenangaben mit Freigaben verwechseln.',
+    ],
+    limitations: [
+      'Datenschutzanforderungen unterscheiden sich nach Kontext und Rechtsraum.',
+      'Microsoft-Dokumentation ersetzt keine organisationsinterne Freigabe.',
+      'Externe Plugins können gesonderte Prüfungen erfordern.',
+    ],
+    publicLearningResources: [
+      {
+        title: 'Datenschutz und Sicherheit von Copilot',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy',
+      },
+      {
+        title: 'Sicherheit für Microsoft Copilot',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/microsoft-365/copilot/security-microsoft-copilot',
+      },
+      {
+        title: 'Copilot-Sicherheits- und Governance-Kontrollen',
+        provider: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-controls/copilot-controls-security-governance',
+      },
+    ],
+    reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
+    reviewNotes:
+      'Allgemeine Microsoft-Sicherheitsprinzipien sind dokumentiert; konkrete interne Richtlinien sind bewusst nicht enthalten.',
   },
 ];
