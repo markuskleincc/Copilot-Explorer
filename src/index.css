@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --color-navy: #10243D;
+  --color-blue: #183B61;
+  --color-orange: #FF7900;
+  --color-orange-text: #B85300;
+  --color-soft-white: #F4F6F8;
+  --color-ink: #172B45;
+  --color-slate: #5E6B78;
+}
+
+@layer base {
+  html {
+    font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    color: var(--color-ink);
+    background-color: var(--color-soft-white);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-orange);
+    outline-offset: 2px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-orange);
+  color: var(--color-navy);
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 0.5rem 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
