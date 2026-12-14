@@ -11,11 +11,13 @@ import {
 import type {
   CatalogToolId,
   CriterionCategory,
+  ProductInfo,
   VerificationStatus,
 } from '../types/domain';
 
 interface ComparisonViewProps {
   initialTools?: CatalogToolId[] | null;
+  onSelectProduct?: (product: ProductInfo) => void;
 }
 
 const CATEGORIES: (CriterionCategory | 'Alle')[] = [
@@ -66,7 +68,10 @@ function VerificationBadge({ status }: { status: VerificationStatus }) {
   );
 }
 
-export function ComparisonView({ initialTools }: ComparisonViewProps) {
+export function ComparisonView({
+  initialTools,
+  onSelectProduct,
+}: ComparisonViewProps) {
   const { t } = useLanguage();
   const [selectedTools, setSelectedTools] = useState<CatalogToolId[]>(
     initialTools && initialTools.length > 0
@@ -235,11 +240,26 @@ export function ComparisonView({ initialTools }: ComparisonViewProps) {
                   <th scope="col" className="w-56 p-4 font-bold">
                     {t.compare.criterionCol}
                   </th>
-                  {selectedTools.map((toolId) => (
-                    <th key={toolId} scope="col" className="p-4 font-bold">
-                      {PRODUCT_MAP[toolId].name}
-                    </th>
-                  ))}
+                  {selectedTools.map((toolId) => {
+                    const product = PRODUCT_MAP[toolId];
+                    return (
+                      <th key={toolId} scope="col" className="p-4 font-bold">
+                        <div className="flex items-center justify-between gap-2">
+                          <span>{product.name}</span>
+                          {onSelectProduct && (
+                            <button
+                              type="button"
+                              onClick={() => onSelectProduct(product)}
+                              className="inline-flex items-center gap-1 rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-[#FF7900] hover:bg-white/20"
+                            >
+                              <Info className="h-3 w-3" aria-hidden="true" />
+                              <span>Steckbrief</span>
+                            </button>
+                          )}
+                        </div>
+                      </th>
+                    );
+                  })}
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">

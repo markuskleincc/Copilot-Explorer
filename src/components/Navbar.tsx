@@ -9,6 +9,7 @@ import {
   Home,
   Library,
   Menu,
+  Search,
   ShieldCheck,
   Wand2,
   X,
@@ -22,6 +23,7 @@ interface NavbarProps {
   activeSection: AppSection;
   onNavigate: (section: AppSection) => void;
   freshness: FreshnessEvaluation;
+  onOpenToolLookup?: () => void;
 }
 
 const LANG_OPTIONS: { id: AppLanguage; label: string }[] = [
@@ -30,7 +32,12 @@ const LANG_OPTIONS: { id: AppLanguage; label: string }[] = [
   { id: 'fr', label: 'FR' },
 ];
 
-export function Navbar({ activeSection, onNavigate, freshness }: NavbarProps) {
+export function Navbar({
+  activeSection,
+  onNavigate,
+  freshness,
+  onOpenToolLookup,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { language, setLanguage, t } = useLanguage();
 
@@ -102,6 +109,19 @@ export function Navbar({ activeSection, onNavigate, freshness }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-2">
+          {onOpenToolLookup && (
+            <button
+              type="button"
+              onClick={onOpenToolLookup}
+              aria-label="Werkzeug-Lexikon öffnen"
+              title="Werkzeug nachschlagen (Strg+K)"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20"
+            >
+              <Search className="h-3.5 w-3.5 text-[#FF7900]" aria-hidden="true" />
+              <span className="hidden sm:inline">Werkzeug-Suche</span>
+            </button>
+          )}
+
           <div
             className="inline-flex items-center rounded-lg border border-white/15 bg-white/5 p-0.5"
             role="group"

@@ -14,6 +14,7 @@ import {
   Lightbulb,
   MessageSquareMore,
   RefreshCw,
+  Search,
   SearchCheck,
   Sparkles,
   Users,
@@ -91,6 +92,7 @@ export function HomeView({
   const [availabilityFilter, setAvailabilityFilter] = useState<
     AvailabilityCategory | 'alle'
   >('alle');
+  const [toolSearchQuery, setToolSearchQuery] = useState('');
   const [impulseIndex, setImpulseIndex] = useState(0);
 
   const availabilityFilters: { id: AvailabilityCategory | 'alle'; label: string }[] = [
@@ -100,10 +102,22 @@ export function HomeView({
     { id: 'erweitert', label: t.home.filterExtended },
   ];
 
-  const visibleProducts =
-    availabilityFilter === 'alle'
-      ? PRODUCTS
-      : PRODUCTS.filter((p) => p.availabilityCategory === availabilityFilter);
+  const visibleProducts = PRODUCTS.filter((p) => {
+    if (
+      availabilityFilter !== 'alle' &&
+      p.availabilityCategory !== availabilityFilter
+    ) {
+      return false;
+    }
+    const q = toolSearchQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      p.name.toLowerCase().includes(q) ||
+      p.subtitle.toLowerCase().includes(q) ||
+      p.shortDescription.toLowerCase().includes(q) ||
+      p.primaryPurpose.toLowerCase().includes(q)
+    );
+  });
 
   const currentImpulse = DAILY_IMPULSES[impulseIndex];
   const nextImpulse = () =>
@@ -261,7 +275,22 @@ export function HomeView({
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Verfügbarkeit filtern">
+          <div className="flex flex-col gap-2 sm:items-end">
+            <div className="relative w-full sm:w-72">
+              <Search
+                className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#5E6B78]"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={toolSearchQuery}
+                onChange={(e) => setToolSearchQuery(e.target.value)}
+                placeholder="Werkzeug suchen (z. B. Pages, Loop)..."
+                aria-label="Werkzeug in der Werkzeuglandschaft suchen"
+                className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-9 pr-3 text-xs text-[#172B45] placeholder:text-[#5E6B78]"
+              />
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Verfügbarkeit filtern">
             {availabilityFilters.map((filter) => (
               <button
                 key={filter.id}
@@ -276,6 +305,7 @@ export function HomeView({
                 {filter.label}
               </button>
             ))}
+            </div>
           </div>
         </div>
 
