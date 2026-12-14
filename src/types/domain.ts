@@ -57,6 +57,8 @@ export interface ProductInfo {
   freeTrainingTitle?: string;
   sourceIds: string[];
   relatedLibraryId?: string;
+  licenseSummary?: string;
+  whenNotToUse?: string;
 }
 
 export type FinderTask =
@@ -248,10 +250,26 @@ export interface KnowledgeModule {
   reviewNotes: string;
 }
 
+export type RecipeRole =
+  | 'Büro & Assistenz'
+  | 'Projektmanagement'
+  | 'Vertrieb & Beratung'
+  | 'HR & People'
+  | 'IT-Admin & Support'
+  | 'Software Engineering';
+
+export type RecipeLicenseTier =
+  | 'Copilot Chat (Basis / Kostenlos)'
+  | 'M365 Copilot Lizenz'
+  | 'Copilot Studio (Credits)'
+  | 'GitHub Copilot';
+
 export interface PracticeRecipe {
   id: string;
   title: string;
   toolName: string;
+  role?: RecipeRole;
+  licenseTier?: RecipeLicenseTier;
   timeSavedLabel: string;
   difficulty: 'Sofort-Start' | 'Routine' | 'Profi-Tipp';
   situation: string;
@@ -259,6 +277,7 @@ export interface PracticeRecipe {
   afterExample: string[];
   copyPrompt: string;
   steps: string[];
+  pitfall?: string;
   learnUrl?: string;
   learnTitle?: string;
 }

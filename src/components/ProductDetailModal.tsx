@@ -138,6 +138,28 @@ export function ProductDetailModal({
               ))}
             </ul>
           </div>
+
+          {product.licenseSummary && (
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
+              <h3 className="font-semibold text-emerald-950">
+                Lizenz & Kosten-Einordnung
+              </h3>
+              <p className="mt-1 leading-relaxed text-emerald-900">
+                {product.licenseSummary}
+              </p>
+            </div>
+          )}
+
+          {product.whenNotToUse && (
+            <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-4">
+              <h3 className="font-semibold text-amber-950">
+                Wann ausdrücklich NICHT einsetzen?
+              </h3>
+              <p className="mt-1 leading-relaxed text-amber-900">
+                {product.whenNotToUse}
+              </p>
+            </div>
+          )}
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">

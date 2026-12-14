@@ -33,6 +33,10 @@ export const PRODUCTS: ProductInfo[] = [
     freeTrainingUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
     freeTrainingTitle: 'Microsoft Learn: Copilot-Anwendungsfälle (MS-4004)',
     sourceIds: ['ms-support-copilot', 'community-projects-chat-limitation'],
+    licenseSummary:
+      'Erfordert die kostenpflichtige Microsoft 365 Copilot-Lizenz (inkl. Work-IQ-Kontext). In der kostenlosen Copilot-Chat-Basisversion stehen keine persistenten M365-Projekte mit Graph-Integration zur Verfügung.',
+    whenNotToUse:
+      'Nicht verwenden, wenn mehrere Teammitglieder gleichzeitig an denselben Inhalten arbeiten oder Ergebnisse gemeinsam pflegen müssen – dafür sind Copilot Workspaces oder Copilot Pages gedacht.',
   },
   {
     id: 'notebooks',
@@ -69,6 +73,10 @@ export const PRODUCTS: ProductInfo[] = [
     freeTrainingTitle: 'Microsoft Learn: Entwerfen & Analysieren (MS-4018)',
     sourceIds: ['ms-support-copilot', 'ms-roadmap-m365'],
     relatedLibraryId: 'KIKA-016',
+    licenseSummary:
+      'Verfügbar mit berechtigter M365 Copilot- oder Copilot-Chat-Lizenz sowie OneDrive-/SharePoint-Dienstplan.',
+    whenNotToUse:
+      'Nicht für neue, rein teamzentrierte Arbeitsströme als Langzeit-Basis neu aufsetzen, wenn in eurem Tenant bereits Copilot Workspaces ausgerollt sind (Notizbücher gehen darin auf).',
   },
   {
     id: 'workspaces',
@@ -105,6 +113,10 @@ export const PRODUCTS: ProductInfo[] = [
       'https://learn.microsoft.com/de-de/training/browse/?products=copilot-for-microsoft-365',
     freeTrainingTitle: 'Microsoft Learn: Alle M365 Copilot-Trainings',
     sourceIds: ['ms-learn-copilot', 'ms-support-copilot', 'ms-techcommunity-copilot'],
+    licenseSummary:
+      'Setzt eine qualifizierte Microsoft Copilot- / Copilot-Chat-Lizenz sowie aktive SharePoint- und OneDrive-Dienstpläne für alle Teammitglieder voraus.',
+    whenNotToUse:
+      'Nicht nötig für reine Einzelarbeit oder vertrauliche persönliche Entwürfe (dafür reichen Copilot-Projekte) und kein Ersatz für formale Dokumentenlenkung mit strengen Freigabeworkflows.',
   },
   {
     id: 'cowork',
@@ -142,6 +154,10 @@ export const PRODUCTS: ProductInfo[] = [
     freeTrainingTitle: 'Microsoft Learn: Generative KI & Agenten',
     sourceIds: ['ms-techcommunity-copilot', 'ms-learn-copilot'],
     relatedLibraryId: 'KIKA-028',
+    licenseSummary:
+      'Erfordert eine berechtigte Microsoft 365 Copilot-Lizenz sowie IT-Governance-Freigabe; je nach Tarif/Aktion können nutzungsbasierte Copilot Credits anfallen.',
+    whenNotToUse:
+      'Nicht einsetzen für einfache Einzelfragen (normaler Chat ist schneller) oder für kritische Transaktionen ohne menschliche Kontrollpflicht.',
   },
   {
     id: 'agent-builder',
@@ -177,6 +193,10 @@ export const PRODUCTS: ProductInfo[] = [
     freeTrainingTitle: 'Microsoft Learn: Eigene Agenten & Copilots bauen',
     sourceIds: ['ms-learn-copilot'],
     relatedLibraryId: 'KIKA-020',
+    licenseSummary:
+      'Erfordert eine Microsoft 365 Copilot-Lizenz (oder aktivierte Pay-As-You-Go-Abrechnung im Tenant). Keine separaten Entwickler-Gebühren für einfache deklarative Agenten.',
+    whenNotToUse:
+      'Nicht geeignet, sobald externe APIs, komplexe Verzweigungen, Genehmigungs-Workflows oder Daten außerhalb von Microsoft 365 benötigt werden – dann direkt in Copilot Studio wechseln.',
   },
   {
     id: 'copilot-studio',
@@ -213,6 +233,10 @@ export const PRODUCTS: ProductInfo[] = [
     freeTrainingTitle: 'Microsoft Learn: Lernpfad Copilot Studio',
     sourceIds: ['ms-learn-copilot'],
     relatedLibraryId: 'KIKA-021',
+    licenseSummary:
+      'Verbrauchsbasierte Abrechnung über Copilot Credits (monatliches Tenant-Kontingent oder Azure Pay-As-You-Go). Maker benötigen passende Power-Platform-/Dataverse-Berechtigungen.',
+    whenNotToUse:
+      'Überdimensioniert für reine Q&A-Assistenten auf SharePoint-Dokumenten ohne externe Aktionen – dafür ist der Agent Builder deutlich schneller und günstiger.',
   },
   {
     id: 'facilitator-loop',
@@ -247,6 +271,10 @@ export const PRODUCTS: ProductInfo[] = [
     freeTrainingTitle: 'Microsoft Learn: Zusammenarbeit mit Copilot (MS-4004)',
     sourceIds: ['ms-support-copilot'],
     relatedLibraryId: 'KIKA-014',
+    licenseSummary:
+      'Erfordert eine Microsoft 365 Copilot-Lizenz sowie im Tenant aktivierte Teams-Transkription und Loop-Komponenten.',
+    whenNotToUse:
+      'Nicht verwenden in vertraulichen Personal- oder Betriebsratsgesprächen ohne explizite Zustimmung aller Teilnehmenden zur KI-Protokollierung.',
   },
   {
     id: 'skills-plugins',
@@ -282,6 +310,10 @@ export const PRODUCTS: ProductInfo[] = [
     freeTrainingTitle: 'Microsoft Learn: Copilot-Trainingskatalog',
     sourceIds: ['ms-learn-copilot'],
     relatedLibraryId: 'KIKA-022',
+    licenseSummary:
+      'Abhängig von der jeweiligen M365 Copilot-Anwendung und den vom IT-Admin freigegebenen Plugins/Erweiterungen im M365 Admin Center.',
+    whenNotToUse:
+      'Nicht für einmalige Ad-hoc-Aufgaben bauen; der Aufwand lohnt sich erst bei wiederkehrenden, standardisierbaren Abläufen.',
   },
   {
     id: 'researcher',
@@ -316,6 +348,10 @@ export const PRODUCTS: ProductInfo[] = [
     freeTrainingTitle: 'Microsoft Learn: Generative KI & Agenten',
     sourceIds: ['ms-learn-copilot'],
     relatedLibraryId: 'KIKA-004',
+    licenseSummary:
+      'Enthalten in der kostenpflichtigen Microsoft 365 Copilot-Lizenz (inkl. Priority-Zugriff und Work-IQ-Verknüpfung). Nicht Teil der kostenlosen Copilot-Chat-Basisversion.',
+    whenNotToUse:
+      'Nicht für schnelle 5-Sekunden-Fragen nutzen (der normale Chat antwortet sofort, Researcher denkt bewusst mehrere Minuten nach).',
   },
   {
     id: 'analyst',
@@ -349,6 +385,10 @@ export const PRODUCTS: ProductInfo[] = [
     freeTrainingTitle: 'Microsoft Learn: Analysieren mit Copilot (MS-4018)',
     sourceIds: ['ms-learn-copilot'],
     relatedLibraryId: 'KIKA-022',
+    licenseSummary:
+      'Enthalten in der kostenpflichtigen Microsoft 365 Copilot-Lizenz. Nicht Teil der kostenlosen Copilot-Chat-Basisversion.',
+    whenNotToUse:
+      'Kein Ersatz für geprüfte BI-Systeme (Power BI) oder rechtsverbindliche Finanzabschlüsse – Kennzahlen immer stichprobenartig gegenrechnen.',
   },
   {
     id: 'copilot-pages',
@@ -381,6 +421,10 @@ export const PRODUCTS: ProductInfo[] = [
     freeTrainingTitle: 'Microsoft Learn: Entwerfen & Präsentieren (MS-4018)',
     sourceIds: ['ms-support-copilot'],
     relatedLibraryId: 'KIKA-014',
+    licenseSummary:
+      'Verfügbar in Microsoft 365 Copilot und Copilot Chat (mit Enterprise Data Protection); Teilen im Team nutzt den SharePoint-/OneDrive-Speicher des Tenants.',
+    whenNotToUse:
+      'Nicht als Ersatz für streng versionierte Verträge oder finale Kundenangebote nutzen – dafür nach der Abstimmung in Word exportieren.',
   },
 ];
 

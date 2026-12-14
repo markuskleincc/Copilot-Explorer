@@ -16,7 +16,17 @@ import { useState } from 'react';
 import { LAB_MODULES } from '../data/labs';
 import { PRACTICE_RECIPES } from '../data/recipes';
 import { useLanguage } from '../i18n/LanguageContext';
-import type { LabModule } from '../types/domain';
+import type { LabModule, RecipeRole } from '../types/domain';
+
+const RECIPE_ROLES: (RecipeRole | 'Alle Rollen')[] = [
+  'Alle Rollen',
+  'Büro & Assistenz',
+  'Projektmanagement',
+  'Vertrieb & Beratung',
+  'HR & People',
+  'IT-Admin & Support',
+  'Software Engineering',
+];
 
 interface LabViewProps {
   initialLabId?: string | null;
@@ -36,6 +46,14 @@ export function LabView({ initialLabId }: LabViewProps) {
   >({});
   const [copiedRecipeId, setCopiedRecipeId] = useState<string | null>(null);
   const [doneRecipes, setDoneRecipes] = useState<Record<string, boolean>>({});
+  const [roleFilter, setRoleFilter] = useState<RecipeRole | 'Alle Rollen'>(
+    'Alle Rollen'
+  );
+
+  const visibleRecipes =
+    roleFilter === 'Alle Rollen'
+      ? PRACTICE_RECIPES
+      : PRACTICE_RECIPES.filter((r) => r.role === roleFilter);
 
   const activeLab: LabModule =
     LAB_MODULES.find((m) => m.id === activeLabId) ?? LAB_MODULES[0];
@@ -157,12 +175,33 @@ export function LabView({ initialLabId }: LabViewProps) {
               {PRACTICE_RECIPES.length} Rezepten ausprobiert
             </span>
             <span className="text-xs text-[#5E6B78]">
-              Tipp: Prompt kopieren, direkt in Copilot einfügen und danach hier abhaken.
+              Tipp: Rolle wählen, Prompt kopieren, direkt in Copilot einfügen und danach abhaken.
             </span>
           </div>
 
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Nach Rolle im IT-Unternehmen filtern"
+          >
+            {RECIPE_ROLES.map((role) => (
+              <button
+                key={role}
+                type="button"
+                onClick={() => setRoleFilter(role)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  roleFilter === role
+                    ? 'bg-[#10243D] text-white'
+                    : 'border border-slate-200 bg-white text-[#5E6B78] hover:text-[#10243D]'
+                }`}
+              >
+                {role}
+              </button>
+            ))}
+          </div>
+
           <div className="grid gap-6 lg:grid-cols-2">
-            {PRACTICE_RECIPES.map((recipe) => {
+            {visibleRecipes.map((recipe) => {
               const isDone = Boolean(doneRecipes[recipe.id]);
               const isCopied = copiedRecipeId === recipe.id;
               return (
@@ -174,12 +213,26 @@ export function LabView({ initialLabId }: LabViewProps) {
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
-                      <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-emerald-800 border border-emerald-200">
-                        {recipe.timeSavedLabel}
-                      </span>
-                      <span className="rounded-full bg-[#F4F6F8] px-2.5 py-0.5 text-[#183B61]">
-                        {recipe.toolName}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {recipe.role && (
+                          <span className="rounded-full bg-[#10243D] px-2.5 py-0.5 text-white">
+                            {recipe.role}
+                          </span>
+                        )}
+                        <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-emerald-800">
+                          {recipe.timeSavedLabel}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {recipe.licenseTier && (
+                          <span className="rounded-full border border-[#FF7900]/40 bg-[#FF7900]/10 px-2.5 py-0.5 text-[#10243D]">
+                            {recipe.licenseTier}
+                          </span>
+                        )}
+                        <span className="rounded-full bg-[#F4F6F8] px-2.5 py-0.5 text-[#183B61]">
+                          {recipe.toolName}
+                        </span>
+                      </div>
                     </div>
 
                     <h2 className="mt-3 text-xl font-bold text-[#10243D]">
@@ -217,6 +270,18 @@ export function LabView({ initialLabId }: LabViewProps) {
                         ))}
                       </ol>
                     </div>
+
+                    {recipe.pitfall && (
+                      <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
+                        <AlertTriangle
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#B85300]"
+                          aria-hidden="true"
+                        />
+                        <div>
+                          <strong>Praxis-Stolperfalle:</strong> {recipe.pitfall}
+                        </div>
+                      </div>
+                    )}
 
                     <div className="mt-4 rounded-xl border border-slate-200 bg-[#10243D] p-4 text-white">
                       <div className="flex items-center justify-between gap-2">
