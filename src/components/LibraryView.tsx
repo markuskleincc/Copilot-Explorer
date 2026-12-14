@@ -95,6 +95,7 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
   const [levelFilter, setLevelFilter] = useState<KnowledgeLevel | 'Alle'>('Alle');
   const [categoryFilter, setCategoryFilter] = useState<string>('Alle');
   const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const [copiedSample, setCopiedSample] = useState(false);
 
   const existingCategories = useMemo(
     () => Array.from(new Set(modules.map((m) => m.category))).sort(),
@@ -161,6 +162,16 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
       setTimeout(() => setCopiedPrompt(false), 2000);
     } catch {
       setCopiedPrompt(false);
+    }
+  };
+
+  const handleCopySample = async (lines: string[]) => {
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      setCopiedSample(true);
+      setTimeout(() => setCopiedSample(false), 2000);
+    } catch {
+      setCopiedSample(false);
     }
   };
 
@@ -398,6 +409,34 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
           </p>
         </header>
 
+        {(activeModule.practicalBenefit || activeModule.whereToStart) && (
+          <section
+            aria-label="Nutzen und Startpunkt"
+            className="grid gap-4 md:grid-cols-2"
+          >
+            {activeModule.practicalBenefit && (
+              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-emerald-900">
+                  Was bringt dir das konkret?
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-emerald-950">
+                  {activeModule.practicalBenefit}
+                </p>
+              </div>
+            )}
+            {activeModule.whereToStart && (
+              <div className="rounded-2xl border border-[#183B61]/25 bg-white p-5">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-[#183B61]">
+                  Wo fängst du an? (Tool &amp; Klickpfad)
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#172B45]">
+                  {activeModule.whereToStart}
+                </p>
+              </div>
+            )}
+          </section>
+        )}
+
         {/* Erklärung & Erkenntnisse */}
         <section className="grid gap-6 md:grid-cols-12">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 md:col-span-7">
@@ -469,9 +508,30 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
             {activeModule.exercise.sampleLines &&
               activeModule.exercise.sampleLines.length > 0 && (
                 <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
-                  <span className="text-xs font-bold uppercase text-[#183B61]">
-                    Beispieltext für die Übung
-                  </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold uppercase text-[#183B61]">
+                      Beispieltext für die Übung
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleCopySample(activeModule.exercise.sampleLines!)
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-[#10243D] hover:bg-slate-100"
+                    >
+                      {copiedSample ? (
+                        <>
+                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Kopiert</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Text kopieren</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                   <ul className="mt-2 space-y-1 font-mono text-xs text-[#172B45]">
                     {activeModule.exercise.sampleLines.map((line) => (
                       <li key={line}>{line}</li>
@@ -518,6 +578,23 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
             </p>
           </div>
         </section>
+
+        {activeModule.tipsAndTricks && activeModule.tipsAndTricks.length > 0 && (
+          <section className="rounded-2xl border border-[#FF7900]/40 bg-[#FF7900]/[0.06] p-6">
+            <h2 className="flex items-center gap-2 text-base font-bold text-[#10243D]">
+              <Lightbulb className="h-5 w-5 text-[#B85300]" aria-hidden="true" />
+              Tipps &amp; Tricks beim Nachbauen
+            </h2>
+            <ul className="mt-3 grid gap-2 text-sm text-[#172B45] sm:grid-cols-2">
+              {activeModule.tipsAndTricks.map((tip) => (
+                <li key={tip} className="flex items-start gap-2">
+                  <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#FF7900]" />
+                  <span>{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Modul-Kurzquiz */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6">

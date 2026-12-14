@@ -248,6 +248,9 @@ export interface KnowledgeModule {
   publicLearningResources: KnowledgeResource[];
   reviewStatusLabel: string;
   reviewNotes: string;
+  practicalBenefit?: string;
+  whereToStart?: string;
+  tipsAndTricks?: string[];
 }
 
 export type RecipeRole =

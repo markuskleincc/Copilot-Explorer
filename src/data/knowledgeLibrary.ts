@@ -114,6 +114,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes:
       'Die Grundprinzipien sind durch öffentliche Microsoft-Dokumentation gestützt.',
+    practicalBenefit:
+      'Du erkennst sofort, bei welchen wiederkehrenden Routineaufgaben sich ein eigener Agent lohnt – statt jedes Mal denselben langen Prompt neu zu tippen.',
+    whereToStart:
+      'Öffne in deinem Browser copilot.cloud.microsoft (oder die M365 Copilot App in Teams) und schau links in der Leiste nach „Agents“ bzw. „Agent erstellen“.',
+    tipsAndTricks: [
+      'Faustregel für den Start: Wenn du denselben Prompt öfter als 3-mal pro Woche benutzt, lohnt sich ein eigener Agent.',
+      'Beginne immer mit einer klar abgegrenzten Aufgabe (z. B. nur Meeting-Vorbereitung), nicht mit einem „Alleskönner“.',
+      'Notiere vor dem Bauen 3 Dinge: Was bekommt der Agent als Input? Welche Regeln gelten? Wie soll das Ergebnis aussehen?',
+    ],
   },
   {
     id: 'KIKA-020',
@@ -235,6 +244,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes:
       'Die Interviewmethode ist eine Workshop-Empfehlung; konkrete Oberflächenschritte sind vor Veröffentlichung erneut zu prüfen.',
+    practicalBenefit:
+      'In 10 Minuten steht dein erster eigener Spezial-Assistent ohne eine einzige Zeile Code – inklusive fester Quellen und einheitlichem Ausgabeformat.',
+    whereToStart:
+      'Gehe auf copilot.cloud.microsoft → links auf „Agents“ → „Agent erstellen“. Wähle zum Starten den Reiter „Beschreiben“ (Interview per Chat) oder „Konfigurieren“ für direkte Felder.',
+    tipsAndTricks: [
+      'Nutze die Interview-Methode: Lass dir von Copilot 5 Rückfragen stellen, statt sofort eine riesige Systemanweisung selbst zu schreiben.',
+      'Lege maximal 3–5 gezielte SharePoint-Dokumente als Wissensquelle fest – weniger, aber saubere Quellen liefern deutlich präzisere Antworten.',
+      'Schreibe eine explizite Verbots-Regel in die Anweisung: „Erfinde keine Fristen oder Namen; kennzeichne fehlende Infos als [offen].“',
+    ],
   },
   {
     id: 'KIKA-027',
@@ -343,6 +361,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes:
       'Die Testmethode ist belegt; konkrete Produktoberflächen sind vor Freigabe zu prüfen.',
+    practicalBenefit:
+      'Du vermeidest peinliche KI-Fehler im Team, weil du deinen Agenten vor der Freigabe an 3 kniffligen Testfällen prüfst statt blind auf den ersten guten Eindruck zu vertrauen.',
+    whereToStart:
+      'Öffne deinen Agenten im Agent Builder (rechts im Vorschau-Chat „Testen“) oder in Copilot Studio im Bereich „Test your agent“.',
+    tipsAndTricks: [
+      'Teste immer 3 Fälle: 1) Normalfall, 2) Fall mit fehlender Info (z. B. ohne Datum), 3) Unverbindlicher Vorschlag statt echter Aufgabe.',
+      'Ändere nach einem Fehler immer nur EINE Regel in der Anweisung und teste danach alle 3 Fälle erneut (Regressionstest).',
+      'Lege dir eine kleine Textdatei mit deinen 3–5 Standard-Testprompts an, damit du nach jeder Änderung vergleichen kannst.',
+    ],
   },
   {
     id: 'KIKA-022',
@@ -475,6 +502,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes:
       'Grundlagen von Skills und Plugins sind öffentlich dokumentiert; Verfügbarkeit variiert je nach Zielumgebung.',
+    practicalBenefit:
+      'Wiederkehrende Standardarbeiten (z. B. Export-Tabellen bereinigen oder Berichte formatieren) laufen im gesamten Team nach demselben Qualitätsstandard.',
+    whereToStart:
+      'In Excel (Datei in OneDrive/SharePoint gespeichert, Daten als Tabelle formatiert) oder in Copilot Chat über das Plugin-/Erweiterungs-Menü (sofern vom IT-Admin freigegeben).',
+    tipsAndTricks: [
+      'Drücke in Excel zuerst Strg+T („Als Tabelle formatieren“), bevor du Copilot startest – sonst erkennt Copilot die Spaltenstruktur oft nicht sauber.',
+      'Teste neue Formatierungs-Skills oder Plugins grundsätzlich zuerst an einer Kopie mit Testdaten, nie direkt an der einzigen Originaldatei.',
+      'Wenn ein Plugin im Firmen-Tenant nicht sichtbar ist, liegt das meist an der Admin-Freigabe im M365 Admin Center.',
+    ],
   },
   {
     id: 'KIKA-012',
@@ -607,6 +643,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes:
       'Agenda- und Notizfunktionen sind durch öffentliche Microsoft-Support-Quellen gestützt.',
+    practicalBenefit:
+      'Meetings laufen fokussierter ab, weil Agenda, Zeitbudget und Vorab-Fragen schon vor dem Call stehen und alle Teilnehmenden vorbereitet erscheinen.',
+    whereToStart:
+      'Öffne Microsoft Teams → „Kalender“ → „Neue Besprechung“ (oder Outlook → „Neuer Termin“ mit Teams-Schalter) und bereite die Agenda vorab in Loop oder Copilot Chat vor.',
+    tipsAndTricks: [
+      'Füge in die Besprechungseinladung eine geteilte Loop-Agenda ein – so können alle schon vor dem Termin Themen ergänzen.',
+      'Formuliere jeden Agendapunkt als Frage oder Ziel („Entscheidung: Budget Q3“ statt nur „Budget“).',
+      'Lass dir in Copilot Chat aus der letzten Meeting-Mail automatisch die offene Punkteliste als Agenda-Entwurf vorschlagen.',
+    ],
   },
   {
     id: 'KIKA-013',
@@ -740,6 +785,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes:
       'Transkriptions- und Auswertungsprinzipien sind durch Microsoft-Support-Quellen gestützt; Übung wurde neu entwickelt.',
+    practicalBenefit:
+      'Du sparst 20–30 Minuten Protokollarbeit nach jedem längeren Meeting und bekommst Beschlüsse, Aufgaben und offene Fragen sauber getrennt.',
+    whereToStart:
+      'Im laufenden Teams-Meeting: Oben auf „Weitere Aktionen (…)“ → „Aufzeichnen und transkribieren“ → „Transkription starten“. Nach dem Meeting im Chat-Reiter des Termins „Zusammenfassung / Copilot“ öffnen.',
+    tipsAndTricks: [
+      'Sage am Anfang des Meetings kurz an, dass transkribiert wird – Transparenz schafft Akzeptanz im Team.',
+      'Wenn das Meeting auf Deutsch läuft, prüfe unter „Transkriptionseinstellungen“, ob die gesprochene Sprache auch auf Deutsch gestellt ist.',
+      'Nutze den Prompt „Trenne streng in bestätigte Entscheidungen vs. unverbindliche Ideen“, sonst macht Copilot aus lockeren Vorschlägen schnell feste To-dos.',
+    ],
   },
   {
     id: 'KIKA-014',
@@ -846,6 +900,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes:
       'Die inhaltliche Unterscheidung ist belastbar; konkrete Loop-Integration vor Veröffentlichung prüfen.',
+    practicalBenefit:
+      'Protokolle veralten nicht mehr als statische Word-Datei, sondern leben direkt im Meeting-Chat als synchronisierte Loop-Aufgabenliste weiter.',
+    whereToStart:
+      'Im Teams-Meeting über das „Notizen“-Panel (Loop-Besprechungsnotizen) oder über „Copilot / Facilitator“ im Meeting-Header (sofern im Tenant ausgerollt).',
+    tipsAndTricks: [
+      'Weise Aufgaben in Loop direkt mit `@Name` zu – die Aufgabe synchronisiert sich automatisch mit Microsoft Planner / To Do der Person.',
+      'Prüfe am Meeting-Ende 60 Sekunden lang gemeinsam die erkannten To-dos auf dem geteilten Bildschirm, bevor alle auflegen.',
+      'Wenn Facilitator noch nicht ausgerollt ist, kannst du denselben Effekt mit dem Loop-Notizen-Tab + anschließendem Copilot-Recap erreichen.',
+    ],
   },
   {
     id: 'KIKA-016',
@@ -954,6 +1017,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes:
       'Der Fokus auf Referenzen und Freigaben ist belegt. Einzelne Importformate und Oberflächen sind vor Freigabe zu prüfen.',
+    practicalBenefit:
+      'Statt 10 Dokumente einzeln zu durchsuchen, bündelst du alle Projektquellen an einem Ort und stellst gezielte Rückfragen nur auf dieser Basis.',
+    whereToStart:
+      'Öffne copilot.cloud.microsoft → links in der Navigation „Notizbücher“ (bzw. „Workspaces“, je nach Rollout-Stand) → „Neues Notizbuch“ und füge deine Referenzdateien hinzu.',
+    tipsAndTricks: [
+      'Hänge gezielt nur die 5–10 wirklich relevanten Dateien an – veraltete Entwürfe „v1_alt“ vorher aussortieren, sonst zitiert Copilot sie mit.',
+      'Schreibe in deinen Prompt: „Beziehe dich ausschließlich auf die hinterlegten Quellen und nenne zu jeder Aussage den Dateinamen.“',
+      'Nutze die erzeugten Antworten direkt als „Copilot Page“, wenn du mit Kolleginnen gemeinsam weiterarbeiten willst.',
+    ],
   },
   {
     id: 'KIKA-026',
@@ -1056,6 +1128,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes:
       'Whiteboard-Demonstration ist belegt; ein spezifischer öffentlich verifizierter Microsoft-Link zur Copilot-Whiteboard-Funktion fehlt noch.',
+    practicalBenefit:
+      'Unordentliche Brainstorming-Zettel aus Workshops werden in Sekunden geclustert und als strukturierte Zusammenfassung weiterverarbeitet.',
+    whereToStart:
+      'In Microsoft Teams (Meeting → „Freigeben“ → „Microsoft Whiteboard“) oder in der Whiteboard-App über das Copilot-Symbol (Glitzer-Icon) in der Werkzeugleiste.',
+    tipsAndTricks: [
+      'Lass zuerst alle Teilnehmenden 5 Minuten still Notizen kleben – erst danach Copilot zum „Kategorisieren / Clustern“ einsetzen.',
+      'Überprüfe die vorgeschlagenen Cluster-Überschriften gemeinsam im Team; KI fasst manchmal zwei gegensätzliche Ideen unter einem Oberbegriff zusammen.',
+      'Exportiere das geclusterte Ergebnis anschließend als Loop-Komponente oder Text-Zusammenfassung ins Protokoll.',
+    ],
   },
   {
     id: 'KIKA-006',
@@ -1161,6 +1242,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     ],
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes: 'Das Grundprinzip ist belegt; die Übungen wurden neu entwickelt.',
+    practicalBenefit:
+      'Schon mit einer klaren 4-teiligen Prompt-Struktur (Ziel, Kontext, Quelle, Format) sparst du 2–3 Nachbesserungsrunden pro Aufgabe.',
+    whereToStart:
+      'Öffne copilot.cloud.microsoft (oder den Copilot-Seitenbereich in Word/Outlook) und starte einen neuen Chat.',
+    tipsAndTricks: [
+      'Nutze die GCFE-Formel von Microsoft: Goal (Was?) + Context (Für wen?) + Source (Worauf basierend? mit `/` Datei wählen) + Expectations (Welches Format?).',
+      'Gib immer ein Längen- oder Format-Limit vor (z. B. „als Tabelle mit 3 Spalten“ oder „maximal 120 Wörter“).',
+      'Wenn die erste Antwort nicht perfekt ist, starte NICHT neu, sondern steuere im selben Chat nach: „Kürze Punkt 2 und formuliere sachlicher.“',
+    ],
   },
   {
     id: 'KIKA-007',
@@ -1269,6 +1359,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     ],
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes: 'Die iterative Methode ist durch Workshop-Zusammenfassungen belegt.',
+    practicalBenefit:
+      'Statt ewig an einem perfekten Prompt zu feilen, lässt du dir von Copilot gezielte Rückfragen stellen – ideal für komplexe Aufgaben.',
+    whereToStart:
+      'In copilot.cloud.microsoft oder in unserem Prompt-Baukasten. Starte mit einer kurzen Aufgabenidee und dem Zusatz „Stelle mir zuerst 5 Rückfragen“.',
+    tipsAndTricks: [
+      'Antworte auf die Rückfragen einfach mit knappen Stichworten („1: Geschäftsführung, 2: max. 1 Seite, 3: neutral“).',
+      'Lass dir am Ende den finalen, optimierten Prompt als wiederverwendbare Vorlage ausgeben und speichere ihn in deiner Prompt-Bibliothek.',
+      'Nutze in Copilot Chat das Stift-/Bearbeiten-Symbol am eigenen Prompt, um Varianten schnell zu testen.',
+    ],
   },
   {
     id: 'KIKA-023',
@@ -1383,6 +1482,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes:
       'Allgemeine Microsoft-Sicherheitsprinzipien sind dokumentiert; konkrete interne Richtlinien sind bewusst nicht enthalten.',
+    practicalBenefit:
+      'Du weißt genau, welche Daten in Copilot erlaubt sind, wie Microsoft-Rechte vererbt werden und warum du keine privaten KI-Tools für Firmendaten nutzen darfst.',
+    whereToStart:
+      'Prüfe auf copilot.cloud.microsoft oben rechts dein Firmenkonto-Schild („Enterprise Data Protection“ / grünes Schutz-Symbol) und eure internen IT-Richtlinien im Intranet.',
+    tipsAndTricks: [
+      'Copilot sieht immer nur genau die SharePoint-/OneDrive-Dateien, auf die DEIN Konto ohnehin Zugriff hat – aber prüfe vor dem Teilen eines Agenten, wer die Quelle lesen darf!',
+      'Niemals Zugangsdaten, API-Keys, Passwörter oder streng geheime Personaldaten in Prompts kopieren.',
+      'Nutze für dienstliche Themen immer den angemeldeten M365 Copilot Chat statt privater Web-Chatbots.',
+    ],
   },
   {
     id: 'KIKA-001',
@@ -1486,6 +1594,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes:
       'Vereinfachte Erklärung wurde fachlich präzisiert; keine Gleichsetzung des Modells mit einer Bibliothek.',
+    practicalBenefit:
+      'Du verstehst, warum Copilot keine „allwissende Datenbank“ ist, sondern Wahrscheinlichkeiten berechnet – und kannst Fehler sofort einordnen.',
+    whereToStart:
+      'Direkt in copilot.cloud.microsoft mit zwei kleinen Vergleichs-Prompts (einmal mit eigenen Stichworten, einmal ohne Kontext).',
+    tipsAndTricks: [
+      'Je vager dein Prompt, desto stärker „rät“ das Sprachmodell wahrscheinliche Standard-Antworten.',
+      'Wenn du Fakten statt Kreativität willst, gib die konkrete Quelle per `/` oder Textausschnitt direkt mit.',
+      'Achte auf Zahlen, Daten und Paragraphen: Sprachmodelle klingen auch dann 100 % überzeugt, wenn sie danebenliegen.',
+    ],
   },
   {
     id: 'KIKA-002',
@@ -1588,6 +1705,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     ],
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes: 'Technische Vereinfachungen wurden fachlich präzisiert.',
+    practicalBenefit:
+      'Du erkennst, warum Reihenfolge, klare Begriffe und kurze Sätze im Prompt die Antwortqualität massiv verbessern.',
+    whereToStart:
+      'In copilot.cloud.microsoft: Teste denselben Sachverhalt einmal als unstrukturierten Bandwurmsatz und einmal mit nummerierten Anforderungen.',
+    tipsAndTricks: [
+      'Wichtige Regeln gehören an den Anfang oder ganz ans Ende des Prompts – mitten in langen Textwänden gehen Details eher unter.',
+      'Nutze klare Trennzeichen (z. B. `### Text ###` oder Anführungszeichen), um deine Anweisung vom zu bearbeitenden Text abzugrenzen.',
+      'Bei sehr langen Dokumenten lieber kapitelweise vorgehen statt 80 Seiten auf einmal einzuwerfen.',
+    ],
   },
   {
     id: 'KIKA-004',
@@ -1691,6 +1817,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     ],
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes: 'Grounding- und Berechtigungsprinzipien durch Microsoft Learn belegt.',
+    practicalBenefit:
+      'Du nutzt „Grounding“ gezielt: Copilot antwortet auf Basis eurer echten Firmendokumente statt mit allgemeinem Internet-Wissen.',
+    whereToStart:
+      'In copilot.cloud.microsoft (Schalter „Arbeit“ / „Work“ aktivieren, falls M365-Lizenz vorhanden) oder durch Tippen von `/` im Eingabefeld, um eine konkrete Datei auszuwählen.',
+    tipsAndTricks: [
+      'Tippe `/` im Chatfeld, um gezielt 1–2 konkrete Word-/PDF-Dateien als Quelle zu verknüpfen – das ist viel genauer als eine Suche über ganz SharePoint.',
+      'Klicke nach der Antwort immer auf die kleinen hochgestellten Quellen-Ziffern `[1]`, `[2]`, um zu prüfen, ob der Beleg wirklich zur Aussage passt.',
+      'Wenn Copilot „Ich habe dazu nichts gefunden“ sagt, prüfe, ob du im Reiter „Arbeit“ bist und ob die Datei in deinem OneDrive/SharePoint liegt.',
+    ],
   },
   {
     id: 'KIKA-005',
@@ -1795,6 +1930,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     ],
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes: 'Faktenprüfung aus Workshop-Methodik abgeleitet.',
+    practicalBenefit:
+      'Du erkennst typische KI-Halluzinationen in 30 Sekunden, bevor sie in Kundenmails, Verträgen oder Präsentationen landen.',
+    whereToStart:
+      'Nimm eine beliebige Copilot-Antwort (z. B. aus einer Dokumenten-Zusammenfassung) und prüfe sie mit unserer 3-Punkte-Checkliste.',
+    tipsAndTricks: [
+      'Prüfe immer drei Dinge zuerst: 1) Zahlen & Beträge, 2) Datumsangaben & Fristen, 3) Eigennamen & Links.',
+      'Ergänze Prompts bei Analysen um: „Zitiere zu jeder Zahl die genaue Fundstelle aus dem Text. Wenn etwas fehlt, schreibe [nicht angegeben].“',
+      'Lass dir bei Unsicherheit von Copilot selbst die Gegenprobe machen: „Welche Annahmen in deiner Antwort sind nicht direkt durch den Text belegt?“',
+    ],
   },
   {
     id: 'KIKA-011',
@@ -1899,6 +2043,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes:
       'PowerPoint-Grundfunktionen über Microsoft Support belegt.',
+    practicalBenefit:
+      'Aus einem fertigen Word-Konzept entsteht in unter 5 Minuten ein strukturierter Folien-Entwurf im Firmen-Design inklusive Sprechernotizen.',
+    whereToStart:
+      'Öffne zuerst eure leere Firmen-Vorlage (.potx/.pptx) in PowerPoint (nicht eine völlig leere Standard-Datei!) und klicke oben rechts im Menüband auf das Copilot-Symbol.',
+    tipsAndTricks: [
+      'Immer zuerst euer Corporate-Design-Template öffnen, damit Copilot direkt die richtigen Farben, Schriftarten und Master-Layouts verwendet.',
+      'Nutze den Befehl „Erstelle eine Präsentation aus /[Dateiname.docx]“ und gib die gewünschte Folienzahl an (z. B. „maximal 8 Folien“).',
+      'Kürze überfüllte Folien nachträglich per Chat: „Fasse Folie 3 in maximal 4 kurze Stichpunkte zusammen und schiebe die Details in die Sprechernotizen.“',
+    ],
   },
   {
     id: 'KIKA-021',
@@ -2010,6 +2163,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes:
       'Funktionen anhand öffentlicher Microsoft-Learn-Dokumentation beschrieben.',
+    practicalBenefit:
+      'Du weißt genau, wann der einfache Agent Builder nicht mehr reicht und wann du für echte Systemintegrationen in Copilot Studio wechselst.',
+    whereToStart:
+      'Öffne copilotstudio.microsoft.com (mit Power-Platform-/Maker-Berechtigung) – oder starte im Agent Builder und nutze bei Bedarf die „In Copilot Studio kopieren“-Funktion.',
+    tipsAndTricks: [
+      'Starte einfache Q&A-Ideen immer im Agent Builder – erst wenn du externe APIs, Genehmigungen oder Teams-/Web-Kanäle brauchst, lohnt sich Copilot Studio.',
+      'Behalte die Kosten im Blick: Copilot Studio rechnet verbrauchsbasiert über „Copilot Credits“ ab (anders als die feste M365-Userlizenz).',
+      'Nutze in Copilot Studio getrennte Umgebungen (Dev → Test → Prod), bevor du einen Bot für das ganze Unternehmen freischaltest.',
+    ],
   },
   {
     id: 'KIKA-024',
@@ -2114,6 +2276,15 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     ],
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes: 'Ausschließlich anonymisierte Muster ohne interne Falldaten.',
+    practicalBenefit:
+      'Du kannst Fachabteilungen in einem 15-Minuten-Erstgespräch sauber beraten, ob ein Thema per Normal-Chat, Agent Builder oder Copilot Studio gelöst wird.',
+    whereToStart:
+      'Nutze den Fragenkatalog aus dem Praxisbeispiel direkt in deinem nächsten Discovery-Call mit einer Fachabteilung (oder ergänzend unseren Werkzeugfinder).',
+    tipsAndTricks: [
+      'Frage immer zuerst nach der Häufigkeit und dem Schmerzpunkt – nicht nach dem Wunsch-Tool.',
+      'Kläre früh: „Wo liegen die Daten heute (SharePoint, Excel, CRM, ERP)?“ – das entscheidet sofort über Agent Builder vs. Copilot Studio.',
+      'Starte jedes Pilotprojekt mit 2–3 echten Beispielfällen der Fachabteilung als Akzeptanztest.',
+    ],
   },
   {
     id: 'KIKA-028',
@@ -2224,5 +2395,14 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     reviewStatusLabel: 'Fachlich vorbereitet (Freigabe ausstehend)',
     reviewNotes:
       'Sicherheits- und Freigabeprinzipien für automatisierte Abläufe ohne interne Falldaten.',
+    practicalBenefit:
+      'Du verstehst, wie autonome/mehrstufige Workflows (z. B. Copilot Cowork oder Copilot Studio Flows) sicher mit menschlichen Freigabe-Schranken gestaltet werden.',
+    whereToStart:
+      'In Copilot Studio unter „Flows / Actions“ (mit Trigger- und Freigabeschritt) bzw. in Copilot Cowork für mehrstufige M365-Aufgaben (sofern im Tenant freigeschaltet).',
+    tipsAndTricks: [
+      'Baue bei jedem schreibenden Workflow (Mail senden, Ticket schließen, Bestellung auslösen) zwingend einen „Human-in-the-Loop“-Bestätigungsschritt ein.',
+      'Beginne Automatisierungen immer erst im „Nur-Entwurf“-Modus (z. B. Mail als Entwurf speichern statt direkt absenden).',
+      'Dokumentiere klar, welche Berechtigungen der Flow nutzt (User-Kontext vs. Service-Konto), um unbeabsichtigte Datenzugriffe zu verhindern.',
+    ],
   },
 ];
