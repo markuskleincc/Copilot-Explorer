@@ -6,19 +6,29 @@ import {
   CheckCircle2,
   Clock,
   Copy,
+  Download,
   ExternalLink,
   GraduationCap,
   HelpCircle,
   Lightbulb,
+  Pencil,
+  Plus,
+  RotateCcw,
   Search,
   Shuffle,
+  Trash2,
+  Upload,
   XCircle,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
-import { KNOWLEDGE_MODULES } from '../data/knowledgeLibrary';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
+import {
+  createEmptyKnowledgeModule,
+  knowledgeStore,
+} from '../logic/knowledgeStore';
 import { shuffleArray } from '../logic/quizEngine';
 import type { KnowledgeLevel, KnowledgeModule } from '../types/domain';
+import { KnowledgeModuleEditorModal } from './KnowledgeModuleEditorModal';
 
 interface LibraryViewProps {
   initialModuleId?: string | null;
@@ -54,6 +64,26 @@ const CURATED_TRACKS = [
 
 export function LibraryView({ initialModuleId }: LibraryViewProps) {
   const { t } = useLanguage();
+  const [modules, setModules] = useState<KnowledgeModule[]>(() =>
+    knowledgeStore.readSync()
+  );
+  const [hasCustomOverrides, setHasCustomOverrides] = useState<boolean>(() =>
+    knowledgeStore.hasCustomOverrides()
+  );
+  const [isEditMode, setIsEditMode] = useState(false);
+  const [editorState, setEditorState] = useState<{
+    mode: 'create' | 'edit';
+    targetModule: KnowledgeModule;
+    originalId?: string;
+  } | null>(null);
+  const [deleteCandidate, setDeleteCandidate] =
+    useState<KnowledgeModule | null>(null);
+  const [statusBanner, setStatusBanner] = useState<{
+    type: 'success' | 'error';
+    text: string;
+  } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
   const [selectedModuleId, setSelectedModuleId] = useState<string | null>(
     initialModuleId ?? null
   );
@@ -66,12 +96,14 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
   const [categoryFilter, setCategoryFilter] = useState<string>('Alle');
   const [copiedPrompt, setCopiedPrompt] = useState(false);
 
+  const existingCategories = useMemo(
+    () => Array.from(new Set(modules.map((m) => m.category))).sort(),
+    [modules]
+  );
+
   const categories = useMemo(
-    () => [
-      'Alle',
-      ...Array.from(new Set(KNOWLEDGE_MODULES.map((m) => m.category))).sort(),
-    ],
-    []
+    () => ['Alle', ...existingCategories],
+    [existingCategories]
   );
 
   // Modul-Kurzquiz-State
@@ -80,7 +112,7 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
 
   const filteredModules = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return [...KNOWLEDGE_MODULES]
+    return [...modules]
       .sort((a, b) => a.id.localeCompare(b.id))
       .filter((mod) => {
         if (levelFilter !== 'Alle' && mod.level !== levelFilter) return false;
@@ -95,10 +127,10 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
           mod.id.toLowerCase().includes(q)
         );
       });
-  }, [searchQuery, levelFilter, categoryFilter]);
+  }, [modules, searchQuery, levelFilter, categoryFilter]);
 
   const activeModule: KnowledgeModule | null =
-    KNOWLEDGE_MODULES.find((m) => m.id === selectedModuleId) ?? null;
+    modules.find((m) => m.id === selectedModuleId) ?? null;
 
   const shuffledQuizItems = useMemo(() => {
     if (!activeModule) return [];
@@ -132,17 +164,205 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
     }
   };
 
+  const handleOpenCreate = () => {
+    setStatusBanner(null);
+    setEditorState({
+      mode: 'create',
+      targetModule: createEmptyKnowledgeModule(modules),
+    });
+  };
+
+  const handleOpenEdit = (mod: KnowledgeModule) => {
+    setStatusBanner(null);
+    setEditorState({
+      mode: 'edit',
+      targetModule: mod,
+      originalId: mod.id,
+    });
+  };
+
+  const handleSaveModule = async (saved: KnowledgeModule) => {
+    if (!editorState) return;
+    if (editorState.mode === 'create') {
+      const next = await knowledgeStore.create(saved);
+      setModules(next);
+      setHasCustomOverrides(true);
+      setStatusBanner({
+        type: 'success',
+        text: `Modul "${saved.title}" (${saved.id}) wurde angelegt.`,
+      });
+    } else {
+      const originalId = editorState.originalId ?? saved.id;
+      const next = await knowledgeStore.update(originalId, saved);
+      setModules(next);
+      setHasCustomOverrides(true);
+      if (selectedModuleId === originalId) {
+        setSelectedModuleId(saved.id);
+      }
+      setStatusBanner({
+        type: 'success',
+        text: `Modul "${saved.title}" (${saved.id}) wurde aktualisiert.`,
+      });
+    }
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deleteCandidate) return;
+    const target = deleteCandidate;
+    const next = await knowledgeStore.remove(target.id);
+    setModules(next);
+    setHasCustomOverrides(true);
+    setDeleteCandidate(null);
+    if (selectedModuleId === target.id) {
+      setSelectedModuleId(null);
+    }
+    setStatusBanner({
+      type: 'success',
+      text: `Modul "${target.title}" (${target.id}) wurde gelöscht.`,
+    });
+  };
+
+  const handleResetToDefaults = async () => {
+    const next = await knowledgeStore.reset();
+    setModules(next);
+    setHasCustomOverrides(false);
+    setSelectedModuleId(null);
+    setStatusBanner({
+      type: 'success',
+      text: 'Wissensbibliothek auf die Standard-Module zurückgesetzt.',
+    });
+  };
+
+  const handleExportJson = () => {
+    const blob = new Blob([JSON.stringify(modules, null, 2)], {
+      type: 'application/json',
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'wissensbibliothek-export.json';
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleImportJson = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed: unknown = JSON.parse(text);
+      const next = await knowledgeStore.importAll(parsed as KnowledgeModule[]);
+      setModules(next);
+      setHasCustomOverrides(true);
+      setSelectedModuleId(null);
+      setStatusBanner({
+        type: 'success',
+        text: `${next.length} Module erfolgreich importiert.`,
+      });
+    } catch (err) {
+      setStatusBanner({
+        type: 'error',
+        text:
+          err instanceof Error
+            ? err.message
+            : 'Import fehlgeschlagen: Ungültige JSON-Datei.',
+      });
+    }
+  };
+
+  const deleteConfirmationModal = deleteCandidate ? (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#10243D]/70 p-4 backdrop-blur-xs"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="delete-module-title"
+      onClick={() => setDeleteCandidate(null)}
+    >
+      <div
+        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h2
+          id="delete-module-title"
+          className="text-lg font-extrabold text-[#10243D]"
+        >
+          Wissensmodul löschen?
+        </h2>
+        <p className="mt-2 text-sm text-[#5E6B78]">
+          Möchtest du das Modul{' '}
+          <strong className="text-[#10243D]">
+            {deleteCandidate.id} – {deleteCandidate.title}
+          </strong>{' '}
+          wirklich aus der Wissensbibliothek entfernen?
+        </p>
+        <div className="mt-6 flex justify-end gap-3">
+          <button
+            type="button"
+            onClick={() => setDeleteCandidate(null)}
+            className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-[#10243D] hover:bg-slate-50"
+          >
+            Abbrechen
+          </button>
+          <button
+            type="button"
+            onClick={handleConfirmDelete}
+            className="rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-700"
+          >
+            Endgültig löschen
+          </button>
+        </div>
+      </div>
+    </div>
+  ) : null;
+
+  const editorModal = editorState ? (
+    <KnowledgeModuleEditorModal
+      isOpen={true}
+      mode={editorState.mode}
+      initialModule={editorState.targetModule}
+      existingCategories={existingCategories}
+      onClose={() => setEditorState(null)}
+      onSave={handleSaveModule}
+    />
+  ) : null;
+
   if (activeModule) {
     return (
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
-        <button
-          type="button"
-          onClick={() => setSelectedModuleId(null)}
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#10243D] hover:bg-slate-50"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>{t.library.backToLibrary}</span>
-        </button>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => setSelectedModuleId(null)}
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#10243D] hover:bg-slate-50"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>{t.library.backToLibrary}</span>
+          </button>
+
+          {isEditMode && (
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleOpenEdit(activeModule)}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#10243D] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#183B61]"
+              >
+                <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Modul bearbeiten</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setDeleteCandidate(activeModule)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3.5 py-2 text-xs font-semibold text-red-700 hover:bg-red-50"
+              >
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Löschen</span>
+              </button>
+            </div>
+          )}
+        </div>
 
         {t.library.deNotice && (
           <div className="rounded-xl border border-[#183B61]/25 bg-white p-3 text-xs font-medium text-[#183B61]">
@@ -426,12 +646,14 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
             </ul>
           </div>
         </section>
+        {editorModal}
+        {deleteConfirmationModal}
       </div>
     );
   }
 
   const handleOpenRandom = () => {
-    const pool = filteredModules.length > 0 ? filteredModules : KNOWLEDGE_MODULES;
+    const pool = filteredModules.length > 0 ? filteredModules : modules;
     const randomMod = pool[Math.floor(Math.random() * pool.length)];
     if (randomMod) {
       handleOpenModule(randomMod.id);
@@ -446,7 +668,7 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
             {t.library.eyebrow}
           </p>
           <h1 className="mt-1 text-3xl font-extrabold text-[#10243D]">
-            {t.library.heading} ({KNOWLEDGE_MODULES.length})
+            {t.library.heading} ({modules.length})
           </h1>
           <p className="mt-2 text-sm text-[#5E6B78]">
             {t.library.subtitle}
@@ -458,15 +680,114 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={handleOpenRandom}
-          className="inline-flex items-center gap-2 self-start rounded-xl bg-[#FF7900] px-4 py-2.5 text-xs font-bold text-[#10243D] transition hover:bg-[#e56d00]"
-        >
-          <Shuffle className="h-4 w-4" aria-hidden="true" />
-          <span>{t.library.randomBtn}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 self-start">
+          <button
+            type="button"
+            onClick={() => {
+              setIsEditMode((prev) => !prev);
+              setStatusBanner(null);
+            }}
+            aria-pressed={isEditMode}
+            className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold transition ${
+              isEditMode
+                ? 'border-[#10243D] bg-[#10243D] text-white'
+                : 'border-slate-300 bg-white text-[#10243D] hover:bg-slate-50'
+            }`}
+          >
+            <Pencil className="h-4 w-4" aria-hidden="true" />
+            <span>{isEditMode ? 'Pflege beenden' : 'Bibliothek pflegen'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleOpenRandom}
+            className="inline-flex items-center gap-2 rounded-xl bg-[#FF7900] px-4 py-2.5 text-xs font-bold text-[#10243D] transition hover:bg-[#e56d00]"
+          >
+            <Shuffle className="h-4 w-4" aria-hidden="true" />
+            <span>{t.library.randomBtn}</span>
+          </button>
+        </div>
       </div>
+
+      {statusBanner && (
+        <div
+          role="status"
+          className={`mb-6 flex items-center justify-between gap-4 rounded-xl border px-4 py-3 text-xs font-semibold ${
+            statusBanner.type === 'success'
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-950'
+              : 'border-red-200 bg-red-50 text-red-900'
+          }`}
+        >
+          <span>{statusBanner.text}</span>
+          <button
+            type="button"
+            onClick={() => setStatusBanner(null)}
+            className="underline"
+          >
+            Schließen
+          </button>
+        </div>
+      )}
+
+      {isEditMode && (
+        <section
+          aria-label="Redaktions-Werkzeugleiste"
+          className="mb-8 flex flex-col gap-4 rounded-2xl border border-[#183B61]/30 bg-white p-5 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#183B61]">
+              Redaktionsmodus (Demo ohne Login)
+            </p>
+            <p className="mt-1 text-xs text-[#5E6B78]">
+              Änderungen werden lokal im Browser gespeichert. Produktiv lässt sich derselbe Store per M365-Login an eine SharePoint-Liste anbinden.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleOpenCreate}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#FF7900] px-4 py-2 text-xs font-bold text-[#10243D] hover:bg-[#e56d00]"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              <span>Neues Modul</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleExportJson}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-[#10243D] hover:bg-slate-50"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>JSON exportieren</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-[#10243D] hover:bg-slate-50"
+            >
+              <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>JSON importieren</span>
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".json,application/json"
+              onChange={handleImportJson}
+              className="hidden"
+              aria-label="JSON-Datei importieren"
+            />
+            {hasCustomOverrides && (
+              <button
+                type="button"
+                onClick={handleResetToDefaults}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-800 hover:bg-red-100"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Standard wiederherstellen</span>
+              </button>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Kuratierte Lernpfade */}
       <section aria-label="Kuratierte Lernpfade" className="mb-8 grid gap-4 md:grid-cols-3">
@@ -483,16 +804,18 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
               <p className="mt-1 text-xs text-[#5E6B78]">{track.subtitle}</p>
             </div>
             <div className="mt-4 flex flex-wrap gap-1.5">
-              {track.moduleIds.map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => handleOpenModule(id)}
-                  className="rounded-md bg-[#F4F6F8] px-2 py-1 text-[11px] font-semibold text-[#183B61] hover:bg-[#10243D] hover:text-white"
-                >
-                  {id}
-                </button>
-              ))}
+              {track.moduleIds
+                .filter((id) => modules.some((m) => m.id === id))
+                .map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => handleOpenModule(id)}
+                    className="rounded-md bg-[#F4F6F8] px-2 py-1 text-[11px] font-semibold text-[#183B61] hover:bg-[#10243D] hover:text-white"
+                  >
+                    {id}
+                  </button>
+                ))}
             </div>
           </div>
         ))}
@@ -582,13 +905,35 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => handleOpenModule(mod.id)}
-                className="mt-6 w-full rounded-xl bg-[#F4F6F8] px-4 py-2.5 text-sm font-semibold text-[#10243D] transition hover:bg-[#10243D] hover:text-white"
-              >
-                Lerneinheit öffnen
-              </button>
+              <div className="mt-6 space-y-2">
+                <button
+                  type="button"
+                  onClick={() => handleOpenModule(mod.id)}
+                  className="w-full rounded-xl bg-[#F4F6F8] px-4 py-2.5 text-sm font-semibold text-[#10243D] transition hover:bg-[#10243D] hover:text-white"
+                >
+                  Lerneinheit öffnen
+                </button>
+                {isEditMode && (
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenEdit(mod)}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-[#10243D] hover:bg-slate-50"
+                    >
+                      <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Bearbeiten</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDeleteCandidate(mod)}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-red-200 bg-white px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Löschen</span>
+                    </button>
+                  </div>
+                )}
+              </div>
             </article>
           ))}
         </div>
@@ -678,6 +1023,8 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
           </a>
         </div>
       </section>
+      {editorModal}
+      {deleteConfirmationModal}
     </div>
   );
 }
