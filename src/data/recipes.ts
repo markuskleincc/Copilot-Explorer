@@ -27,8 +27,8 @@ export const PRACTICE_RECIPES: PracticeRecipe[] = [
       'Erkannte Aufgaben gegenprüfen und in eine Copilot Page übernehmen.',
     ],
     m365ClickPath: [
-      'Microsoft Teams → Kalender → beendeten Termin öffnen',
-      'Oben auf den Reiter „Zusammenfassung“ (Recap) klicken',
+      'WICHTIG vorab: Im laufenden Teams-Meeting oben auf „Mehr (…)“ → „Aufzeichnung und Transkription“ → „Transkription starten“ (sonst gibt es nachher keinen Text)',
+      'Nach dem Meeting: Microsoft Teams → Kalender → Termin doppelt anklicken → Reiter „Zusammenfassung“ (Recap)',
       'Oben rechts auf das Copilot-Symbol klicken',
       'Prompt unten einfügen, absenden und Ergebnis per „Auf Seite bearbeiten“ im Team teilen',
     ],

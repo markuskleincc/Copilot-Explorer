@@ -121,6 +121,7 @@ function AppShell() {
             onNavigate={handleNavigate}
             onCompareTools={handleCompareTools}
             onOpenRecipe={handleOpenRecipe}
+            onOpenLibraryModule={handleOpenLibraryModule}
             initialTask={selectedFinderTask}
           />
         )}

@@ -32,6 +32,7 @@ interface FinderViewProps {
   onNavigate: (section: AppSection) => void;
   onCompareTools: (tools: CatalogToolId[]) => void;
   onOpenRecipe?: (recipeId: string) => void;
+  onOpenLibraryModule?: (moduleId: string) => void;
   initialTask?: FinderTask | null;
 }
 
@@ -39,6 +40,7 @@ export function FinderView({
   onNavigate,
   onCompareTools,
   onOpenRecipe,
+  onOpenLibraryModule,
   initialTask,
 }: FinderViewProps) {
   const { t } = useLanguage();
@@ -62,6 +64,9 @@ export function FinderView({
   const recommendation = evaluateFinder(answers);
   const linkedRecipe = recommendation?.relatedRecipeId
     ? PRACTICE_RECIPES.find((r) => r.id === recommendation.relatedRecipeId)
+    : undefined;
+  const linkedLibraryId = recommendation?.toolIds[0]
+    ? PRODUCT_MAP[recommendation.toolIds[0]]?.relatedLibraryId
     : undefined;
   const lastTrackedRecIdRef = useRef<string | null>(null);
 
@@ -326,6 +331,45 @@ export function FinderView({
               ))}
             </ul>
           </div>
+
+          {recommendation.plainGlossary && recommendation.plainGlossary.length > 0 && (
+            <div className="mt-6 rounded-2xl border border-[#183B61]/20 bg-[#F4F6F8] p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-bold text-[#10243D]">
+                  Begriffe einfach erklärt &amp; Wo finde ich das?
+                </h3>
+                {linkedLibraryId && onOpenLibraryModule && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenLibraryModule(linkedLibraryId)}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#183B61] underline decoration-[#FF7900] underline-offset-4 hover:text-[#10243D]"
+                  >
+                    <span>Ausführlich nachlesen ({linkedLibraryId})</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+              <div className="mt-3 grid gap-3 md:grid-cols-3">
+                {recommendation.plainGlossary.map((entry) => (
+                  <div
+                    key={entry.term}
+                    className="rounded-xl border border-slate-200 bg-white p-3.5 text-xs"
+                  >
+                    <span className="block font-bold text-[#10243D]">
+                      {entry.term}
+                    </span>
+                    <p className="mt-1 leading-relaxed text-[#5E6B78]">
+                      {entry.explanation}
+                    </p>
+                    <p className="mt-2 border-t border-slate-100 pt-2 text-[11px] leading-relaxed text-[#172B45]">
+                      <strong className="text-[#183B61]">So kommst du hin:</strong>{' '}
+                      {entry.howToOpen}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {linkedRecipe && (
             <div className="mt-6 rounded-2xl border border-[#FF7900]/40 bg-[#FF7900]/[0.06] p-5">

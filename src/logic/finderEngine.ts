@@ -193,6 +193,22 @@ const RECOMMENDATIONS: Record<string, FinderRecommendation> = {
     officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
     sourceIds: ['ms-learn-copilot'],
     relatedRecipeId: 'recipe-excel-cleanup',
+    plainGlossary: [
+      {
+        term: 'Copilot in Excel',
+        explanation:
+          'Die Copilot-Seitenleiste direkt in deiner geöffneten Excel-Tabelle – ideal für einzelne Dateien.',
+        howToOpen:
+          'Datei auf OneDrive/SharePoint speichern → Tabelle mit Strg+T formatieren → Menüband „Start“ → rechts auf „Copilot“ klicken.',
+      },
+      {
+        term: 'Analyst Agent',
+        explanation:
+          'Ein spezieller Daten-Assistent in Copilot Chat, der auch mehrere Tabellen/CSV-Dateien zusammen auswertet und Diagramme baut.',
+        howToOpen:
+          'Microsoft 365 Copilot Chat öffnen → links unter „Agents“ den „Analyst“ wählen → Excel-/CSV-Dateien per „+“ anhängen.',
+      },
+    ],
     alternatives: [
       {
         toolId: 'notebooks',
@@ -254,6 +270,22 @@ const RECOMMENDATIONS: Record<string, FinderRecommendation> = {
     officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
     sourceIds: ['ms-learn-copilot'],
     relatedRecipeId: 'recipe-excel-cleanup',
+    plainGlossary: [
+      {
+        term: 'Copilot in Excel',
+        explanation:
+          'Die Copilot-Seitenleiste direkt in deiner geöffneten Excel-Tabelle – ideal für einzelne Dateien.',
+        howToOpen:
+          'Datei auf OneDrive/SharePoint speichern → Tabelle mit Strg+T formatieren → Menüband „Start“ → rechts auf „Copilot“ klicken.',
+      },
+      {
+        term: 'Analyst Agent',
+        explanation:
+          'Ein spezieller Daten-Assistent in Copilot Chat, der auch mehrere Tabellen/CSV-Dateien zusammen auswertet und Diagramme baut.',
+        howToOpen:
+          'Microsoft 365 Copilot Chat öffnen → links unter „Agents“ den „Analyst“ wählen → Excel-/CSV-Dateien per „+“ anhängen.',
+      },
+    ],
     alternatives: [
       {
         toolId: 'skills-plugins',
@@ -496,6 +528,29 @@ const RECOMMENDATIONS: Record<string, FinderRecommendation> = {
       'https://support.microsoft.com/en-us/office/facilitator-in-microsoft-teams-meetings-37657f91-39b5-40eb-9421-45141e3ce9f6',
     sourceIds: ['ms-support-copilot'],
     relatedRecipeId: 'recipe-meeting-90s',
+    plainGlossary: [
+      {
+        term: 'Teams Transkript',
+        explanation:
+          'Die automatische Wort-für-Wort-Mitschrift des Meetings (wer hat wann was gesagt). Ohne Transkript weiß Copilot nach dem Termin nichts vom Gespräch.',
+        howToOpen:
+          'Während des Meetings oben auf „Mehr (…)“ → „Aufzeichnung und Transkription“ → „Transkription starten“. Nach dem Termin im Kalender-Eintrag unter „Zusammenfassung“.',
+      },
+      {
+        term: 'Facilitator',
+        explanation:
+          'Ein KI-Assistent in Teams, der während des Meetings live Themen, Entscheidungen und Aufgaben mitschreibt (rollout-abhängig).',
+        howToOpen:
+          'Im Teams-Meeting unter „Notizen“ oder in den Besprechungsoptionen aktivieren (falls von deiner IT freigeschaltet).',
+      },
+      {
+        term: 'Microsoft Loop',
+        explanation:
+          'Eine gemeinsame Live-Notiz-Box: Alle können gleichzeitig Agenda und Aufgaben abhaken – Änderungen aktualisieren sich überall automatisch.',
+        howToOpen:
+          'Im Teams-Termin auf „Notizen“ klicken – dort entsteht automatisch eine geteilte Loop-Komponente.',
+      },
+    ],
     alternatives: [
       {
         toolId: 'copilot-pages',

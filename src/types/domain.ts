@@ -115,6 +115,11 @@ export interface FinderRecommendation {
   alternatives: FinderAlternative[];
   relatedRecipeId?: string;
   relatedRecipeIds?: string[];
+  plainGlossary?: {
+    term: string;
+    explanation: string;
+    howToOpen: string;
+  }[];
 }
 
 export type CriterionCategory =
