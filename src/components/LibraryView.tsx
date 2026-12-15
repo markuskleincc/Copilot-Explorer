@@ -760,23 +760,6 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
         <div className="flex flex-wrap items-center gap-2 self-start">
           <button
             type="button"
-            onClick={() => {
-              setIsEditMode((prev) => !prev);
-              setStatusBanner(null);
-            }}
-            aria-pressed={isEditMode}
-            className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold transition ${
-              isEditMode
-                ? 'border-[#10243D] bg-[#10243D] text-white'
-                : 'border-slate-300 bg-white text-[#10243D] hover:bg-slate-50'
-            }`}
-          >
-            <Pencil className="h-4 w-4" aria-hidden="true" />
-            <span>{isEditMode ? 'Pflege beenden' : 'Bibliothek pflegen'}</span>
-          </button>
-
-          <button
-            type="button"
             onClick={handleOpenRandom}
             className="inline-flex items-center gap-2 rounded-xl bg-[#FF7900] px-4 py-2.5 text-xs font-bold text-[#10243D] transition hover:bg-[#e56d00]"
           >
@@ -1100,6 +1083,27 @@ export function LibraryView({ initialModuleId }: LibraryViewProps) {
           </a>
         </div>
       </section>
+
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5 text-xs text-[#5E6B78]">
+        <span>Admin / Redaktion: Inhalte lokal testen oder pflegen</span>
+        <button
+          type="button"
+          onClick={() => {
+            setIsEditMode((prev) => !prev);
+            setStatusBanner(null);
+          }}
+          aria-pressed={isEditMode}
+          className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+            isEditMode
+              ? 'border-[#10243D] bg-[#10243D] text-white'
+              : 'border-slate-300 bg-white text-[#5E6B78] hover:text-[#10243D]'
+          }`}
+        >
+          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>{isEditMode ? 'Pflege beenden' : 'Bibliothek pflegen'}</span>
+        </button>
+      </div>
+
       {editorModal}
       {deleteConfirmationModal}
     </div>

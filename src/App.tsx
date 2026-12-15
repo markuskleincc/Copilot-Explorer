@@ -114,6 +114,7 @@ function AppShell() {
             onCompareTools={handleCompareTools}
             onOpenLibraryModule={handleOpenLibraryModule}
             onStartFinderTask={handleStartFinderTask}
+            onOpenRecipe={handleOpenRecipe}
           />
         )}
         {activeSection === 'finder' && (
@@ -141,7 +142,12 @@ function AppShell() {
             initialRecipeId={selectedRecipeId}
           />
         )}
-        {activeSection === 'quiz' && <QuizView onOpenLab={handleOpenLab} />}
+        {activeSection === 'quiz' && (
+          <QuizView
+            onOpenLab={handleOpenLab}
+            onOpenLibraryModule={handleOpenLibraryModule}
+          />
+        )}
         {activeSection === 'governance' && (
           <GovernanceView freshness={freshness} />
         )}

@@ -197,10 +197,10 @@ export const TRANSLATIONS: Record<AppLanguage, UiTranslations> = {
       nextImpulse: 'Nächster Impuls',
       openModule: 'Passende KiKA-Lerneinheit öffnen',
       workbenchTag: 'Sofort anwenden',
-      workbenchTitle: 'Prompt-Baukasten',
+      workbenchTitle: 'Prompt-Vorlagen',
       workbenchDesc:
         'Stelle dir in 4 Klicks einen strukturierten, kopierbaren Profi-Prompt inkl. Qualitätsregeln zusammen.',
-      workbenchCta: 'Baukasten öffnen',
+      workbenchCta: 'Vorlagen öffnen',
       toolsHeading: 'Copilot-Werkzeuglandschaft im Überblick',
       toolsSubtitle:
         'Entdecke sofort nutzbare Werkzeuge sowie Funktionen im Rollout – inklusive „Was kann das besser?“ und ehrlichem Verfügbarkeitsstatus.',

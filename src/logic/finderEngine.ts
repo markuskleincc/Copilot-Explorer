@@ -161,6 +161,22 @@ const RECOMMENDATIONS: Record<string, FinderRecommendation> = {
       'Klicke unter einer guten Copilot-Antwort auf „Auf Seite bearbeiten“ und teile den Link mit deinem Team.',
     officialDocUrl: 'https://support.microsoft.com/de-de/copilot',
     sourceIds: ['ms-support-copilot'],
+    plainGlossary: [
+      {
+        term: 'Copilot Pages',
+        explanation:
+          'Eine dauerhafte, teilbare Arbeitsseite direkt neben dem Copilot-Chat – wie ein gemeinsames Dokument, das direkt aus einer Chat-Antwort entsteht.',
+        howToOpen:
+          'In Copilot Chat unter einer Antwort auf „Auf Seite bearbeiten“ klicken → Seite öffnet sich rechts daneben.',
+      },
+      {
+        term: 'SharePoint / OneDrive',
+        explanation:
+          'Der zentrale Microsoft-365-Dateispeicher im Hintergrund, auf dem deine geteilten Copilot-Seiten sicher abgelegt werden.',
+        howToOpen:
+          'Über den „Teilen“-Button oben rechts in der Copilot Page direkt als Link für Kolleginnen freigeben.',
+      },
+    ],
     alternatives: [
       {
         toolId: 'workspaces',
@@ -239,6 +255,16 @@ const RECOMMENDATIONS: Record<string, FinderRecommendation> = {
       'Lege ein Notizbuch bzw. einen Workspace mit 3–5 kuratierten Kerndokumenten an und stelle gezielte Vergleichsfragen.',
     officialDocUrl: 'https://support.microsoft.com/de-de/copilot',
     sourceIds: ['ms-support-copilot', 'ms-roadmap-m365'],
+    relatedRecipeId: 'recipe-policy-check',
+    plainGlossary: [
+      {
+        term: 'Copilot-Notizbuch / Workspace',
+        explanation:
+          'Ein abgeschotteter Arbeitsbereich, in dem Copilot sich streng auf deine selbst ausgewählten Dokumente und Links stützt – ohne Ablenkung durch fremde Dateien.',
+        howToOpen:
+          'In der Microsoft 365 Copilot App links im Menü „Notizbücher“ bzw. „Workspaces“ öffnen → „Neu“ → 3–5 Kerndokumente hinzufügen.',
+      },
+    ],
     alternatives: [
       {
         toolId: 'researcher',
@@ -347,6 +373,23 @@ const RECOMMENDATIONS: Record<string, FinderRecommendation> = {
       'Erstelle einen Copilot Workspace, lade nur die aktiv mitarbeitenden Kolleginnen ein und verknüpfe die zentralen Projektdateien.',
     officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
     sourceIds: ['ms-learn-copilot', 'ms-support-copilot'],
+    relatedRecipeId: 'recipe-steering-status',
+    plainGlossary: [
+      {
+        term: 'Copilot Workspace',
+        explanation:
+          'Der gemeinsame Team-Raum in Microsoft 365 Copilot, in dem Dokumente, Besprechungsnotizen und Copilot-Seiten für ein Projekt zusammenlaufen.',
+        howToOpen:
+          'In der Microsoft 365 Copilot App unter „Workspaces“ → „Neuen Workspace erstellen“ → Teammitglieder einladen.',
+      },
+      {
+        term: 'SharePoint-Berechtigungen',
+        explanation:
+          'Regelt, wer im Team welche verknüpften Dateien sehen oder bearbeiten darf – Copilot übernimmt diese Rechte automatisch.',
+        howToOpen:
+          'Beim Einladen in den Workspace nur die Kolleginnen hinzufügen, die auch Zugriff auf den Projektordner haben.',
+      },
+    ],
     alternatives: [
       {
         toolId: 'copilot-pages',
@@ -376,6 +419,22 @@ const RECOMMENDATIONS: Record<string, FinderRecommendation> = {
       'Starte dein Rohkonzept im privaten Copilot-Projekt und stelle den abgestimmten Output anschließend im Team-Workspace bereit.',
     officialDocUrl: 'https://support.microsoft.com/de-de/copilot',
     sourceIds: ['ms-support-copilot'],
+    plainGlossary: [
+      {
+        term: 'Copilot Pages',
+        explanation:
+          'Eine dauerhafte, teilbare Arbeitsseite direkt neben dem Copilot-Chat – wie ein gemeinsames Dokument, das direkt aus einer Chat-Antwort entsteht.',
+        howToOpen:
+          'In Copilot Chat unter einer Antwort auf „Auf Seite bearbeiten“ klicken → Seite öffnet sich rechts daneben.',
+      },
+      {
+        term: 'SharePoint / OneDrive',
+        explanation:
+          'Der zentrale Microsoft-365-Dateispeicher im Hintergrund, auf dem deine geteilten Copilot-Seiten sicher abgelegt werden.',
+        howToOpen:
+          'Über den „Teilen“-Button oben rechts in der Copilot Page direkt als Link für Kolleginnen freigeben.',
+      },
+    ],
     alternatives: [
       {
         toolId: 'workspaces',
@@ -407,6 +466,23 @@ const RECOMMENDATIONS: Record<string, FinderRecommendation> = {
     officialDocUrl:
       'https://learn.microsoft.com/de-de/microsoft-365/copilot/extensibility/agent-builder-build-agents',
     sourceIds: ['ms-learn-copilot'],
+    relatedRecipeId: 'recipe-agent-interview',
+    plainGlossary: [
+      {
+        term: 'Agent Builder',
+        explanation:
+          'Ein einfacher Assistenten-Baukasten in normaler Alltagssprache – du beschreibst, was der Helfer tun soll, und wählst deine M365-Dateien aus.',
+        howToOpen:
+          'In Microsoft 365 Copilot Chat links auf „Agent erstellen“ (oder in SharePoint auf „Agent erstellen“) klicken.',
+      },
+      {
+        term: 'Wissensquellen (Grounding)',
+        explanation:
+          'Die konkreten SharePoint-Ordner, Word-Dateien oder Handbücher, aus denen dein Agent seine Antworten ziehen darf.',
+        howToOpen:
+          'Im Agent Builder unter „Wissen“ per „+“ die gewünschten SharePoint-Sites oder Dateien verknüpfen.',
+      },
+    ],
     alternatives: [
       {
         toolId: 'copilot-studio',
@@ -496,6 +572,22 @@ const RECOMMENDATIONS: Record<string, FinderRecommendation> = {
     sourceIds: ['ms-techcommunity-copilot', 'ms-learn-copilot'],
     relatedRecipeId: 'recipe-email-triage',
     relatedRecipeIds: ['recipe-email-triage', 'recipe-outlook-commitments'],
+    plainGlossary: [
+      {
+        term: 'Copilot Cowork',
+        explanation:
+          'Ein ausführender Assistent, der nicht nur Texte vorschlägt, sondern mehrstufige Abläufe (Mails vorbereiten, Termine planen) nach deiner Freigabe selbst erledigt.',
+        howToOpen:
+          'In der Copilot App prüfen, ob Cowork im Tenant freigeschaltet ist – ansonsten für E-Mail/Kalender direkt Copilot in Outlook nutzen.',
+      },
+      {
+        term: 'Copilot Credits',
+        explanation:
+          'Nutzungsbasierte Abrechnungseinheit für bestimmte erweiterte Agenten-Aktionen – je nach Unternehmenslizenz relevant.',
+        howToOpen:
+          'Im Zweifel kurz bei der IT nachfragen, ob Cowork bereits freigegeben ist.',
+      },
+    ],
     alternatives: [
       {
         toolId: 'projects',

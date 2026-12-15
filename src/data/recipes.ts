@@ -124,6 +124,18 @@ Es geht um die Anbieterauswahl (A vs. B) für den Q2-Workshop inkl. zwingend ben
       'Prompt absenden und die genannten E-Mail-/Chat-Links stichprobenartig öffnen.',
       'Offene Punkte direkt in Microsoft Planner oder To Do übernehmen.',
     ],
+    m365ClickPath: [
+      'Microsoft 365 Copilot Chat öffnen (m365.cloud.microsoft) und oben sicherstellen, dass der Schalter auf „Arbeit“ (Work) steht',
+      'Prompt unten einfügen und absenden',
+      'Quell-Links zu den genannten E-Mails/Chats anklicken und Aufgaben in To Do/Planner übernehmen',
+    ],
+    sampleInput: `Ausgangslage (Montagmorgen):
+- Mail an Kunde Müller (Do): „Ich schicke Ihnen das aktualisierte Angebot bis Dienstag.“
+- Teams-Chat mit Lisa (Fr): „Kannst du die Freigabe für das Testsystem noch anstoßen?“`,
+    sampleOutput: `| Thema | Empfänger | Zugesagter Termin | Fundstelle |
+|---|---|---|---|
+| Aktualisiertes Angebot senden | Kunde Müller | Dienstag | E-Mail vom Do |
+| Testsystem-Freigabe anstoßen | Lisa | Offen (keine Frist genannt) | Teams-Chat vom Fr |`,
     pitfall:
       'Setzt Work-IQ-Zugriff über eine M365 Copilot-Lizenz voraus. Copilot findet nur Inhalte, auf die dein Konto berechtigt ist.',
     learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
@@ -231,6 +243,17 @@ Es geht um die Anbieterauswahl (A vs. B) für den Q2-Workshop inkl. zwingend ben
       'Vergleichs-Prompt absenden.',
       'Abweichungen gezielt in den Originaldokumenten verifizieren.',
     ],
+    m365ClickPath: [
+      'Copilot Chat oder ein Copilot-Notizbuch öffnen',
+      'Über „+“ beide Dokumente (z. B. Pflichtenheft_v1.pdf und Pflichtenheft_v2.pdf) anhängen',
+      'Vergleichs-Prompt einfügen und absenden',
+    ],
+    sampleInput: `Dokument A (v1): „Support-Reaktionszeit max. 4 Stunden; Schulung inklusive.“
+Dokument B (v2): „Support-Reaktionszeit max. 8 Stunden; Schulung optional gegen Aufpreis.“`,
+    sampleOutput: `| Thema | Dokument A | Dokument B | Bewertung |
+|---|---|---|---|
+| Reaktionszeit | Max. 4 Stunden (S. 3) | Max. 8 Stunden (S. 4) | Widerspruch |
+| Schulung | Inklusive (S. 7) | Optional gegen Aufpreis (S. 8) | Widerspruch |`,
     pitfall:
       'Bei sehr langen Dokumenten (>50 Seiten) kann die Detailtiefe sinken – dann abschnittsweise vergleichen und jede Fundstelle im Original gegenlesen.',
     learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4018',
@@ -349,6 +372,16 @@ Es geht um die Anbieterauswahl (A vs. B) für den Q2-Workshop inkl. zwingend ben
       'Copilot in PowerPoint öffnen und das Word-Dokument über `/` verknüpfen.',
       'Folien-Layouts, Zahlen und Grafiken im Nachgang feinschleifen.',
     ],
+    m365ClickPath: [
+      'Word-Konzept auf OneDrive/SharePoint speichern',
+      'PowerPoint mit eurem Firmen-Master öffnen → Menüband „Start“ → „Copilot“ klicken',
+      'Im Copilot-Feld „Präsentation aus Datei erstellen“ wählen oder mit `/` das Word-Konzept auswählen',
+    ],
+    sampleInput: `Word-Konzept (12 Seiten): „Einführung M365 Copilot Pilotgruppe – Kosten: 18.000 €, Nutzen: -25 % Routinezeit, Risiko: fehlende Schulung.“`,
+    sampleOutput: `Folie 1: Management Summary & Zielsetzung (3 Bulletpoints + Sprechernotiz)
+Folie 2: Wirtschaftlichkeit (18.000 € Invest vs. 25 % Zeitersparnis)
+Folie 3: Risiken & Gegenmaßnahmen (Schulungsplan vor Go-Live)
+Folie 4: Nächste Schritte & Entscheidungsvorlage`,
     pitfall:
       'Immer im eigenen Firmen-Master starten, sonst erzeugt PowerPoint ein Standard-Design; das Quelldokument muss in OneDrive/SharePoint liegen.',
     learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
@@ -410,6 +443,14 @@ Es geht um die Anbieterauswahl (A vs. B) für den Q2-Workshop inkl. zwingend ben
       'In Agent Builder einen neuen Agenten anlegen, die SharePoint-Ordner als Wissensquelle wählen und die Systemanweisung einfügen.',
       'Mit 5 typischen Fangfragen testen, bevor der Agent im Team geteilt wird.',
     ],
+    m365ClickPath: [
+      'SharePoint-Ordner mit den 4 gültigen Richtlinien-PDFs öffnen',
+      'In Microsoft 365 Copilot Chat links „Agent erstellen“ wählen → Tab „Konfigurieren“',
+      'Unter „Wissen“ den SharePoint-Ordner verknüpfen und unten die Systemanweisung einfügen',
+    ],
+    sampleInput: `Mitarbeiter-Frage im Chat: „Wie hoch ist die Homeoffice-Pauschale für Monitore und darf ich meinen Hund mitbringen?“`,
+    sampleOutput: `Homeoffice-Ausstattung: Bis 250 € Zuschuss nach Vorlage der Rechnung (Quelle: Homeoffice-Richtlinie.pdf, Abschnitt 3.2).
+Zur Mitnahme von Haustieren liegt mir in den hinterlegten Dokumenten keine verbindliche Regelung vor – bitte wende dich direkt an HR/Office.`,
     pitfall:
       'Agent Builder kann nur M365-Wissensquellen abfragen, aber keine externen Systeme/Workflows (z. B. Urlaubsantrag im HR-System buchen) ausführen – dafür wäre Copilot Studio (mit Copilot Credits) nötig.',
     learnUrl:
@@ -563,6 +604,15 @@ Es geht um die Anbieterauswahl (A vs. B) für den Q2-Workshop inkl. zwingend ben
       'Die Rückfragen in kurzen Stichworten beantworten.',
       'Die fertige Anweisung in Agent Builder einfügen und an 2 Testfällen prüfen.',
     ],
+    m365ClickPath: [
+      'Microsoft 365 Copilot Chat öffnen und den Interview-Prompt unten absenden',
+      'Die 5 kurzen Rückfragen von Copilot in Stichworten beantworten',
+      'Links „Agent erstellen“ öffnen → Tab „Konfigurieren“ → generierte Anweisung in das Feld „Anweisungen“ kopieren',
+    ],
+    sampleInput: `Nutzer-Antwort auf die 5 Rückfragen:
+1) Ziel: Wöchentlichen Projektstatus prüfen. 2) Input: Planner-Export. 3) Regel: Keine Fristen erfinden. 4) Format: Ampel-Tabelle.`,
+    sampleOutput: `Fertige Agenten-Anweisung:
+„Du bist mein Projektstatus-Prüfer. Analysiere hochgeladene Planner-Exporte und erstelle eine Ampel-Tabelle (Grün/Gelb/Rot). Erfinde keine fehlenden Fristen – markiere leere Felder als [Frist fehlt].“`,
     pitfall:
       'Ohne klare Negativ-Regeln („Erfinde keine Zahlen“, „Nenne immer die Quelle“) formulieren Agenten bei fehlenden Daten gerne plausible Lückenfüller.',
     learnUrl:

@@ -20,6 +20,7 @@ import type { QuizQuestion } from '../types/domain';
 
 interface QuizViewProps {
   onOpenLab: (labId: string) => void;
+  onOpenLibraryModule?: (moduleId: string) => void;
 }
 
 const SESSION_SIZE = 10;
@@ -46,7 +47,7 @@ const ALL_QUIZ_QUESTIONS: QuizQuestion[] = [
   ...LIBRARY_QUIZ_QUESTIONS,
 ];
 
-export function QuizView({ onOpenLab }: QuizViewProps) {
+export function QuizView({ onOpenLab, onOpenLibraryModule }: QuizViewProps) {
   const { t } = useLanguage();
   const [sessionQuestions, setSessionQuestions] = useState<QuizQuestion[]>(() =>
     createQuizSession(ALL_QUIZ_QUESTIONS, SESSION_SIZE)
@@ -106,6 +107,20 @@ export function QuizView({ onOpenLab }: QuizViewProps) {
     const recommendedLabs = LAB_MODULES.filter((lab) =>
       evaluation.recommendedLabIds.includes(lab.id)
     );
+    const missedModuleIds = Array.from(
+      new Set(
+        sessionQuestions
+          .filter(
+            (q) =>
+              q.id.startsWith('KIKA-') &&
+              !isQuestionAnsweredCorrectly(q, answers[q.id] ?? [])
+          )
+          .map((q) => q.id.replace(/-q\d+$/, ''))
+      )
+    );
+    const recommendedModules = KNOWLEDGE_MODULES.filter((mod) =>
+      missedModuleIds.includes(mod.id)
+    );
 
     return (
       <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
@@ -119,6 +134,37 @@ export function QuizView({ onOpenLab }: QuizViewProps) {
           <p className="mt-2 text-sm text-[#5E6B78]">
             Deine Antworten wurden ausschließlich lokal im Browser ausgewertet und nicht an Server übertragen.
           </p>
+
+          {recommendedModules.length > 0 && onOpenLibraryModule ? (
+            <div className="mt-6 rounded-2xl bg-[#F4F6F8] p-5">
+              <h2 className="text-sm font-bold text-[#10243D]">
+                Passende KiKA-Lerneinheiten zur Vertiefung
+              </h2>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {recommendedModules.map((mod) => (
+                  <button
+                    key={mod.id}
+                    type="button"
+                    onClick={() => onOpenLibraryModule(mod.id)}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-[#FF7900]"
+                  >
+                    <div>
+                      <span className="text-xs font-bold text-[#B85300]">
+                        {mod.id} · {mod.level}
+                      </span>
+                      <span className="block text-sm font-bold text-[#10243D]">
+                        {mod.title}
+                      </span>
+                    </div>
+                    <GraduationCap
+                      className="h-5 w-5 shrink-0 text-[#183B61]"
+                      aria-hidden="true"
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
 
           {recommendedLabs.length > 0 ? (
             <div className="mt-6 rounded-2xl bg-[#F4F6F8] p-5">

@@ -45,6 +45,7 @@ interface HomeViewProps {
   onCompareTools: (tools: CatalogToolId[]) => void;
   onOpenLibraryModule: (moduleId: string) => void;
   onStartFinderTask?: (task: FinderTask) => void;
+  onOpenRecipe?: (recipeId: string) => void;
 }
 
 const PROBLEM_ENTRY_CARDS: {
@@ -137,6 +138,7 @@ export function HomeView({
   onCompareTools,
   onOpenLibraryModule,
   onStartFinderTask,
+  onOpenRecipe,
 }: HomeViewProps) {
   const { t } = useLanguage();
   const [selectedProduct, setSelectedProduct] = useState<ProductInfo | null>(null);
@@ -503,7 +505,9 @@ export function HomeView({
               </div>
               <button
                 type="button"
-                onClick={() => onNavigate('labs')}
+                onClick={() =>
+                  onOpenRecipe ? onOpenRecipe(recipe.id) : onNavigate('labs')
+                }
                 className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#10243D] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#183B61]"
               >
                 <span>{t.home.recipeStartBtn}</span>

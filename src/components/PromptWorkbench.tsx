@@ -10,6 +10,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { trackEvent } from './ClarityAnalytics';
 import {
   WORKBENCH_AUDIENCES,
   WORKBENCH_FORMATS,
@@ -17,6 +18,45 @@ import {
   WORKBENCH_GUARDS,
 } from '../data/promptBuilder';
 import { useLanguage } from '../i18n/LanguageContext';
+
+const WORKBENCH_PRESETS = [
+  {
+    id: 'preset-meeting',
+    label: 'Meeting-Zusammenfassung',
+    topic: 'Wöchentliches Projektmeeting: Beschlüsse, Zusagen und offene Punkte aus dem Transkript',
+    goalId: 'summarize',
+    audienceId: 'team',
+    formatId: 'table',
+    guards: ['no-hallucination', 'cite-sources'],
+  },
+  {
+    id: 'preset-mail',
+    label: 'Kritische Mail beantworten',
+    topic: 'Eskalierte Kunden- oder Lieferanten-E-Mail sachlich und lösungsorientiert beantworten',
+    goalId: 'draft',
+    audienceId: 'management',
+    formatId: 'bullets',
+    guards: ['no-hallucination', 'mark-conflicts'],
+  },
+  {
+    id: 'preset-onboarding',
+    label: 'Onboarding-Checkliste',
+    topic: 'Einarbeitungsplan für ein neues Teammitglied in den ersten 14 Tagen',
+    goalId: 'draft',
+    audienceId: 'beginner',
+    formatId: 'checklist',
+    guards: ['no-hallucination'],
+  },
+  {
+    id: 'preset-excel',
+    label: 'Zahlen & Optionen vergleichen',
+    topic: 'Zwei Angebots- oder Budgetvarianten für die Entscheidungsvorlage gegenüberstellen',
+    goalId: 'compare',
+    audienceId: 'management',
+    formatId: 'table',
+    guards: ['no-hallucination', 'cite-sources', 'mark-conflicts'],
+  },
+];
 
 export function PromptWorkbench() {
   const { t } = useLanguage();
@@ -57,6 +97,7 @@ export function PromptWorkbench() {
   }, [goalId, audienceId, formatId, selectedGuards, topic]);
 
   const handleCopy = async () => {
+    trackEvent('workbench_prompt_copied', { goalId, formatId });
     try {
       await navigator.clipboard.writeText(generatedPrompt);
       setCopied(true);
@@ -87,6 +128,31 @@ export function PromptWorkbench() {
         <p className="mt-2 text-sm text-[#5E6B78]">
           {t.workbench.subtitle}
         </p>
+      </div>
+
+      <div className="mb-6 rounded-2xl border border-[#183B61]/15 bg-white p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#5E6B78]">
+            Schnellstart-Vorlagen:
+          </span>
+          {WORKBENCH_PRESETS.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              onClick={() => {
+                setTopic(preset.topic);
+                setGoalId(preset.goalId);
+                setAudienceId(preset.audienceId);
+                setFormatId(preset.formatId);
+                setSelectedGuards(preset.guards);
+                setCopied(false);
+              }}
+              className="rounded-lg border border-[#183B61]/25 bg-[#F4F6F8] px-3 py-1.5 text-xs font-semibold text-[#10243D] transition hover:border-[#FF7900] hover:bg-[#FF7900]/10"
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-12">

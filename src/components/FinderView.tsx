@@ -255,9 +255,26 @@ export function FinderView({
       ) : (
         <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <div className="border-b border-slate-200 pb-5">
-            <span className="inline-block rounded-full bg-[#FF7900]/20 px-3 py-1 text-xs font-bold text-[#10243D]">
-              {t.finder.recommendedBadge}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-block rounded-full bg-[#FF7900]/20 px-3 py-1 text-xs font-bold text-[#10243D]">
+                {t.finder.recommendedBadge}
+              </span>
+              {PRODUCT_MAP[recommendation.toolIds[0]] && (
+                <span
+                  className={`inline-block rounded-full border px-3 py-1 text-xs font-semibold ${
+                    PRODUCT_MAP[recommendation.toolIds[0]].availabilityCategory ===
+                    'sofort'
+                      ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                      : PRODUCT_MAP[recommendation.toolIds[0]]
+                            .availabilityCategory === 'rollout'
+                        ? 'border-amber-200 bg-amber-50 text-amber-900'
+                        : 'border-slate-300 bg-slate-100 text-[#172B45]'
+                  }`}
+                >
+                  {PRODUCT_MAP[recommendation.toolIds[0]].statusBadge}
+                </span>
+              )}
+            </div>
             <h2 className="mt-2 text-2xl font-extrabold text-[#10243D] sm:text-3xl">
               {recommendation.recommendedTool}
             </h2>
