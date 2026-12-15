@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { useState } from 'react';
+import { trackEvent } from './ClarityAnalytics';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { AppLanguage } from '../i18n/translations';
 import type { AppSection, FreshnessEvaluation } from '../types/domain';
@@ -41,12 +42,27 @@ export function Navbar({
   const [mobileOpen, setMobileOpen] = useState(false);
   const { language, setLanguage, t } = useLanguage();
 
-  const navItems: { id: AppSection; label: string; icon: typeof Home }[] = [
+  const navItems: {
+    id: AppSection;
+    label: string;
+    icon: typeof Home;
+    title?: string;
+  }[] = [
     { id: 'home', label: t.nav.home, icon: Home },
     { id: 'finder', label: t.nav.finder, icon: Compass },
     { id: 'compare', label: t.nav.compare, icon: GitCompare },
-    { id: 'library', label: t.nav.library, icon: Library },
-    { id: 'workbench', label: t.nav.workbench, icon: Wand2 },
+    {
+      id: 'library',
+      label: t.nav.library,
+      icon: Library,
+      title: 'KiKA-Lernmodule mit Übungen und Wissenschecks',
+    },
+    {
+      id: 'workbench',
+      label: t.nav.workbench,
+      icon: Wand2,
+      title: 'Kopierbare Profi-Prompts für Chat & Agenten',
+    },
     { id: 'labs', label: t.nav.labs, icon: GraduationCap },
     { id: 'quiz', label: t.nav.quiz, icon: HelpCircle },
     { id: 'governance', label: t.nav.governance, icon: BookOpen },
@@ -62,6 +78,11 @@ export function Navbar({
           : 'bg-[#183B61] text-slate-100 border-slate-400/40';
 
   const handleSelect = (section: AppSection) => {
+    if (section === 'workbench' || section === 'library') {
+      trackEvent('nav_label_click', {
+        label: section === 'workbench' ? t.nav.workbench : t.nav.library,
+      });
+    }
     onNavigate(section);
     setMobileOpen(false);
   };
@@ -94,6 +115,7 @@ export function Navbar({
                 key={item.id}
                 type="button"
                 onClick={() => handleSelect(item.id)}
+                title={item.title}
                 aria-current={isActive ? 'page' : undefined}
                 className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
                   isActive

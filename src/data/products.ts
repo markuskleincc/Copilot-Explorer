@@ -123,7 +123,7 @@ export const PRODUCTS: ProductInfo[] = [
     name: 'Copilot Cowork',
     subtitle: 'Agentische Aufgabenausführung',
     shortDescription:
-      'Plant und erledigt mehrstufige Aufgaben über Outlook, Teams, Kalender und Dateien hinweg – mit menschlicher Freigabe vor kritischen Schritten.',
+      'Enthält E-Mail- und Kalender-Automatisierung: Plant und erledigt mehrstufige Aufgaben über Outlook, Teams, Kalender und Dateien hinweg – mit menschlicher Freigabe vor kritischen Schritten.',
     primaryPurpose:
       'Vom reinen Vorschlagen ins tatsächliche Ausführen mehrstufiger Arbeitsabläufe wechseln.',
     whatItDoesBetter:
@@ -358,7 +358,7 @@ export const PRODUCTS: ProductInfo[] = [
     name: 'Analyst Agent',
     subtitle: 'Datenanalyse & Auswertung',
     shortDescription:
-      'Vorgefertigter Reasoning-Agent für Rohdaten: wertet Tabellen und mehrere Dateien aus, rechnet nachvollziehbar und erstellt Visualisierungen.',
+      '(oder Copilot in Excel) Vorgefertigter Reasoning-Agent für Rohdaten: wertet Tabellen und mehrere Dateien aus, rechnet nachvollziehbar und erstellt Visualisierungen.',
     primaryPurpose:
       'Aus unübersichtlichen Excel-/CSV-Daten belastbare Auswertungen, Trends und Diagramme gewinnen.',
     whatItDoesBetter:

@@ -8,7 +8,8 @@ import {
   GraduationCap,
   RotateCcw,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { trackEvent } from './ClarityAnalytics';
 import { PRODUCT_MAP } from '../data/products';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
@@ -29,16 +30,48 @@ import type {
 interface FinderViewProps {
   onNavigate: (section: AppSection) => void;
   onCompareTools: (tools: CatalogToolId[]) => void;
+  onOpenRecipe?: (recipeId: string) => void;
+  initialTask?: FinderTask | null;
 }
 
-export function FinderView({ onNavigate, onCompareTools }: FinderViewProps) {
+export function FinderView({
+  onNavigate,
+  onCompareTools,
+  onOpenRecipe,
+  initialTask,
+}: FinderViewProps) {
   const { t } = useLanguage();
-  const [answers, setAnswers] = useState<FinderAnswers>({});
-  const [step, setStep] = useState<number>(1);
+  const [answers, setAnswers] = useState<FinderAnswers>(() =>
+    initialTask ? { task: initialTask } : {}
+  );
+  const [step, setStep] = useState<number>(() =>
+    initialTask && needsRefinementQuestion({ task: initialTask }) ? 2 : 1
+  );
+
+  useEffect(() => {
+    if (initialTask) {
+      const nextAnswers: FinderAnswers = { task: initialTask };
+      setAnswers(nextAnswers);
+      setStep(needsRefinementQuestion(nextAnswers) ? 2 : 1);
+    }
+  }, [initialTask]);
 
   const totalSteps = getTotalSteps(answers);
   const refinementPrompt = getRefinementPrompt(answers.task);
   const recommendation = evaluateFinder(answers);
+  const lastTrackedRecIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (recommendation && lastTrackedRecIdRef.current !== recommendation.id) {
+      lastTrackedRecIdRef.current = recommendation.id;
+      trackEvent('finder_completed', {
+        recommendedTool: recommendation.recommendedTool,
+        hasRecipeLink: Boolean(recommendation.relatedRecipeId),
+      });
+    } else if (!recommendation) {
+      lastTrackedRecIdRef.current = null;
+    }
+  }, [recommendation]);
 
   const handleTaskSelect = (task: FinderTask) => {
     const nextAnswers: FinderAnswers = { task };
@@ -345,7 +378,13 @@ export function FinderView({ onNavigate, onCompareTools }: FinderViewProps) {
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('labs')}
+                onClick={() => {
+                  if (recommendation.relatedRecipeId && onOpenRecipe) {
+                    onOpenRecipe(recommendation.relatedRecipeId);
+                  } else {
+                    onNavigate('labs');
+                  }
+                }}
                 className="inline-flex items-center gap-2 rounded-lg bg-[#FF7900] px-4 py-2 text-sm font-bold text-[#10243D] hover:bg-[#e56d00]"
               >
                 <GraduationCap className="h-4 w-4" aria-hidden="true" />

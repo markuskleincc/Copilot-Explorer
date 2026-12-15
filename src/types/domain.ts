@@ -113,6 +113,8 @@ export interface FinderRecommendation {
   freeTrainingTitle?: string;
   sourceIds: string[];
   alternatives: FinderAlternative[];
+  relatedRecipeId?: string;
+  relatedRecipeIds?: string[];
 }
 
 export type CriterionCategory =

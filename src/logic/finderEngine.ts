@@ -21,7 +21,7 @@ export const TASK_OPTIONS: FinderOption<FinderTask>[] = [
   },
   {
     value: 'analyze_data',
-    label: 'Tabellen, CSV- oder Zahlendaten auswerten',
+    label: 'Tabellen, Excel-Dateien, CSV oder Zahlendaten auswerten',
     description:
       'Aus unübersichtlichen Rohdaten Trends, Kennzahlen und Diagramme gewinnen.',
   },
@@ -39,7 +39,7 @@ export const TASK_OPTIONS: FinderOption<FinderTask>[] = [
   },
   {
     value: 'delegate_tasks',
-    label: 'Mehrstufige Büro-Aufgaben eigenständig ausführen lassen',
+    label: 'E-Mails, Termine und Aufgaben planen/erledigen',
     description:
       'Mails, Termine, Dokumente und Ablage als zusammenhängenden Ablauf delegieren.',
   },
@@ -87,19 +87,19 @@ export function getRefinementPrompt(task: FinderTask | undefined): {
       options: [
         {
           value: 'm365_knowledge_agent',
-          label: 'Ohne Code auf M365-Wissen & feste Regeln antworten',
+          label: 'Nur Microsoft 365-Dateien und -Infos nutzen',
           description:
             'Schneller Spezial-Assistent für interne Fragen, Checklisten oder Vorbereitungen.',
         },
         {
           value: 'external_workflow_agent',
-          label: 'Externe Systeme, APIs, Trigger oder komplexe Workflows verbinden',
+          label: 'Andere Programme oder Dienste anbinden (z. B. CRM, Datenbank)',
           description:
             'Professioneller Agent mit Konnektoren, Genehmigungen und systematischen Tests.',
         },
         {
           value: 'reusable_skill',
-          label: 'Wiederkehrende Office-Routine (z. B. Tabellen/Folien) standardisieren',
+          label: 'Wiederkehrende Aufgaben in Outlook, Teams, Word automatisieren',
           description:
             'Wie ein Kochrezept, das immer nach denselben Regeln formatiert oder prüft.',
         },
@@ -192,6 +192,7 @@ const RECOMMENDATIONS: Record<string, FinderRecommendation> = {
       'Wähle in Copilot Chat den Researcher Agent aus und gib Thema, Zielgruppe und gewünschte Gliederung vor.',
     officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
     sourceIds: ['ms-learn-copilot'],
+    relatedRecipeId: 'recipe-excel-cleanup',
     alternatives: [
       {
         toolId: 'notebooks',
@@ -252,6 +253,7 @@ const RECOMMENDATIONS: Record<string, FinderRecommendation> = {
       'Öffne deine Testtabelle im Analyst Agent (oder als formatierte Excel-Tabelle) und frage nach den Top-3-Auffälligkeiten.',
     officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
     sourceIds: ['ms-learn-copilot'],
+    relatedRecipeId: 'recipe-excel-cleanup',
     alternatives: [
       {
         toolId: 'skills-plugins',
@@ -460,6 +462,8 @@ const RECOMMENDATIONS: Record<string, FinderRecommendation> = {
       'Prüfe in deiner Copilot App (oder bei deiner IT), ob Cowork bereits freigeschaltet ist, und starte mit einer risikoarmen Vorbereitungsaufgabe.',
     officialDocUrl: 'https://techcommunity.microsoft.com/category/microsoft365copilot',
     sourceIds: ['ms-techcommunity-copilot', 'ms-learn-copilot'],
+    relatedRecipeId: 'recipe-email-triage',
+    relatedRecipeIds: ['recipe-email-triage', 'recipe-outlook-commitments'],
     alternatives: [
       {
         toolId: 'projects',
@@ -491,6 +495,7 @@ const RECOMMENDATIONS: Record<string, FinderRecommendation> = {
     officialDocUrl:
       'https://support.microsoft.com/en-us/office/facilitator-in-microsoft-teams-meetings-37657f91-39b5-40eb-9421-45141e3ce9f6',
     sourceIds: ['ms-support-copilot'],
+    relatedRecipeId: 'recipe-meeting-90s',
     alternatives: [
       {
         toolId: 'copilot-pages',

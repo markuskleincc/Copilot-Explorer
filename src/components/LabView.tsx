@@ -12,7 +12,8 @@ import {
   RotateCcw,
   Sparkles,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { trackEvent } from './ClarityAnalytics';
 import { LAB_MODULES } from '../data/labs';
 import { PRACTICE_RECIPES } from '../data/recipes';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -30,14 +31,21 @@ const RECIPE_ROLES: (RecipeRole | 'Alle Rollen')[] = [
 
 interface LabViewProps {
   initialLabId?: string | null;
+  initialRecipeId?: string | null;
 }
 
-export function LabView({ initialLabId }: LabViewProps) {
+export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
   const { t } = useLanguage();
   const defaultLab =
     LAB_MODULES.find((m) => m.id === initialLabId) ?? LAB_MODULES[0];
+  const hasValidInitialRecipe = Boolean(
+    initialRecipeId && PRACTICE_RECIPES.some((r) => r.id === initialRecipeId)
+  );
   const [activeTab, setActiveTab] = useState<'recipes' | 'modules'>(
-    initialLabId ? 'modules' : 'recipes'
+    hasValidInitialRecipe ? 'recipes' : initialLabId ? 'modules' : 'recipes'
+  );
+  const [focusedRecipeId, setFocusedRecipeId] = useState<string | null>(
+    hasValidInitialRecipe ? (initialRecipeId ?? null) : null
   );
   const [activeLabId, setActiveLabId] = useState<string>(defaultLab.id);
   const [stepIndexByLab, setStepIndexByLab] = useState<Record<string, number>>({});
@@ -49,11 +57,37 @@ export function LabView({ initialLabId }: LabViewProps) {
   const [roleFilter, setRoleFilter] = useState<RecipeRole | 'Alle Rollen'>(
     'Alle Rollen'
   );
+  const lastTrackedDeepLinkRef = useRef<string | null>(null);
 
-  const visibleRecipes =
+  useEffect(() => {
+    if (
+      initialRecipeId &&
+      PRACTICE_RECIPES.some((r) => r.id === initialRecipeId)
+    ) {
+      setFocusedRecipeId(initialRecipeId);
+      setActiveTab('recipes');
+      setRoleFilter('Alle Rollen');
+      if (lastTrackedDeepLinkRef.current !== initialRecipeId) {
+        lastTrackedDeepLinkRef.current = initialRecipeId;
+        trackEvent('recipe_opened_via_deeplink', {
+          recipeId: initialRecipeId,
+          source: 'finder',
+        });
+      }
+    } else {
+      setFocusedRecipeId(null);
+      lastTrackedDeepLinkRef.current = null;
+    }
+  }, [initialRecipeId]);
+
+  const roleFilteredRecipes =
     roleFilter === 'Alle Rollen'
       ? PRACTICE_RECIPES
       : PRACTICE_RECIPES.filter((r) => r.role === roleFilter);
+
+  const visibleRecipes = focusedRecipeId
+    ? roleFilteredRecipes.filter((r) => r.id === focusedRecipeId)
+    : roleFilteredRecipes;
 
   const activeLab: LabModule =
     LAB_MODULES.find((m) => m.id === activeLabId) ?? LAB_MODULES[0];
@@ -102,6 +136,7 @@ export function LabView({ initialLabId }: LabViewProps) {
   };
 
   const handleCopyRecipePrompt = async (recipeId: string, prompt: string) => {
+    trackEvent('recipe_prompt_copied', { recipeId });
     try {
       await navigator.clipboard.writeText(prompt);
       setCopiedRecipeId(recipeId);
@@ -188,7 +223,10 @@ export function LabView({ initialLabId }: LabViewProps) {
               <button
                 key={role}
                 type="button"
-                onClick={() => setRoleFilter(role)}
+                onClick={() => {
+                  setFocusedRecipeId(null);
+                  setRoleFilter(role);
+                }}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   roleFilter === role
                     ? 'bg-[#10243D] text-white'
@@ -200,15 +238,35 @@ export function LabView({ initialLabId }: LabViewProps) {
             ))}
           </div>
 
+          {focusedRecipeId && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#FF7900]/50 bg-[#FF7900]/10 px-4 py-3 text-sm">
+              <span className="font-semibold text-[#10243D]">
+                Direkt aus dem Werkzeugfinder geöffnet: passendes Praxis-Rezept
+              </span>
+              <button
+                type="button"
+                onClick={() => setFocusedRecipeId(null)}
+                className="rounded-lg border border-[#10243D]/20 bg-white px-3 py-1.5 text-xs font-semibold text-[#10243D] hover:bg-slate-50"
+              >
+                Alle {PRACTICE_RECIPES.length} Rezepte anzeigen
+              </button>
+            </div>
+          )}
+
           <div className="grid gap-6 lg:grid-cols-2">
             {visibleRecipes.map((recipe) => {
               const isDone = Boolean(doneRecipes[recipe.id]);
               const isCopied = copiedRecipeId === recipe.id;
+              const isFocused = focusedRecipeId === recipe.id;
               return (
                 <article
                   key={recipe.id}
                   className={`flex flex-col justify-between rounded-2xl border bg-white p-6 shadow-xs transition ${
-                    isDone ? 'border-emerald-400' : 'border-slate-200'
+                    isFocused
+                      ? 'border-[#FF7900] ring-2 ring-[#FF7900]/40'
+                      : isDone
+                        ? 'border-emerald-400'
+                        : 'border-slate-200'
                   }`}
                 >
                   <div>

@@ -20,7 +20,7 @@ describe('App Integration', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: /Werkzeug finden/i }));
+    await user.click(screen.getByRole('button', { name: /Aufgabe finden/i }));
     await user.click(
       screen.getByText(/Laufendes Thema mit Dateien, Chats & Regeln organisieren/i)
     );
@@ -31,5 +31,50 @@ describe('App Integration', () => {
 
     await user.click(screen.getByRole('button', { name: /Neu starten/i }));
     expect(screen.getByText(/Was möchtest du konkret erreichen\?/i)).toBeInTheDocument();
+  });
+
+  it('öffnet aus der Finder-Empfehlung per Deep-Link direkt das passende Praxis-Rezept', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /Aufgabe finden/i }));
+    await user.click(
+      screen.getByText(/Meetings strukturieren, transkribieren & protokollieren/i)
+    );
+
+    expect(
+      screen.getByRole('heading', { name: /Teams Transkript \+ Facilitator & Loop/i })
+    ).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole('button', { name: /Mehr erfahren \(Praxislabor\)/i })
+    );
+
+    expect(
+      screen.getByRole('heading', { name: /60-Minuten-Meeting in 90 Sekunden nachbereiten/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Direkt aus dem Werkzeugfinder geöffnet/i)
+    ).toBeInTheDocument();
+  });
+
+  it('zeigt den Problem-Einstieg auf HomeView und springt per Aufgaben-Karte direkt in den Finder', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(
+      screen.getByRole('heading', { name: /Wobei brauchst du heute Hilfe\?/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Prompt-Vorlagen/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /KiKA-Lernbibliothek/i })
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Excel-Daten auswerten/i }));
+    expect(
+      screen.getByRole('heading', { name: /Analyst Agent \(oder Copilot in Excel\)/i })
+    ).toBeInTheDocument();
   });
 });

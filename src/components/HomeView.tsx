@@ -2,16 +2,19 @@ import {
   ArrowRight,
   BarChart3,
   BookMarked,
+  BookOpenCheck,
   Bot,
+  CalendarCheck,
   Compass,
+  FileSpreadsheet,
   FileText,
   FolderKanban,
   GitCompare,
   GraduationCap,
-  HelpCircle,
   Layers,
   Library,
   Lightbulb,
+  Mail,
   MessageSquareMore,
   RefreshCw,
   Search,
@@ -31,15 +34,62 @@ import type {
   AppSection,
   AvailabilityCategory,
   CatalogToolId,
+  FinderTask,
   ProductInfo,
 } from '../types/domain';
+import { trackEvent } from './ClarityAnalytics';
 import { ProductDetailModal } from './ProductDetailModal';
 
 interface HomeViewProps {
   onNavigate: (section: AppSection) => void;
   onCompareTools: (tools: CatalogToolId[]) => void;
   onOpenLibraryModule: (moduleId: string) => void;
+  onStartFinderTask?: (task: FinderTask) => void;
 }
+
+const PROBLEM_ENTRY_CARDS: {
+  task: FinderTask;
+  analyticsTask: 'meeting' | 'email' | 'excel' | 'knowledge' | 'agent';
+  title: string;
+  desc: string;
+  icon: typeof CalendarCheck;
+}[] = [
+  {
+    task: 'meeting_workflow',
+    analyticsTask: 'meeting',
+    title: 'Meeting nachbereiten',
+    desc: 'Entscheidungen & Aufgaben in 90 Sekunden',
+    icon: CalendarCheck,
+  },
+  {
+    task: 'delegate_tasks',
+    analyticsTask: 'email',
+    title: 'E-Mails & Termine organisieren',
+    desc: 'Postfach aufräumen, Zusagen tracken',
+    icon: Mail,
+  },
+  {
+    task: 'analyze_data',
+    analyticsTask: 'excel',
+    title: 'Excel-Daten auswerten',
+    desc: 'Tabellen analysieren, Visualisierungen erstellen',
+    icon: FileSpreadsheet,
+  },
+  {
+    task: 'capture_share',
+    analyticsTask: 'knowledge',
+    title: 'Team-Wissen bündeln',
+    desc: 'Onboarding, Recherche, geteilte Notizen',
+    icon: BookOpenCheck,
+  },
+  {
+    task: 'build_automation',
+    analyticsTask: 'agent',
+    title: 'KI-Assistenten erstellen',
+    desc: 'Eigene Agenten für wiederkehrende Aufgaben',
+    icon: Bot,
+  },
+];
 
 const TOOL_ICONS: Record<CatalogToolId, typeof FolderKanban> = {
   projects: FolderKanban,
@@ -86,6 +136,7 @@ export function HomeView({
   onNavigate,
   onCompareTools,
   onOpenLibraryModule,
+  onStartFinderTask,
 }: HomeViewProps) {
   const { t } = useLanguage();
   const [selectedProduct, setSelectedProduct] = useState<ProductInfo | null>(null);
@@ -158,30 +209,6 @@ export function HomeView({
               >
                 <GitCompare className="h-4 w-4" aria-hidden="true" />
                 <span>{t.hero.ctaCompare}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('quiz')}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-transparent px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-              >
-                <HelpCircle className="h-4 w-4" aria-hidden="true" />
-                <span>{t.hero.ctaQuiz}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('library')}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-transparent px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-              >
-                <Library className="h-4 w-4" aria-hidden="true" />
-                <span>{t.hero.ctaLibrary}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('workbench')}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-transparent px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-              >
-                <Wand2 className="h-4 w-4" aria-hidden="true" />
-                <span>{t.hero.ctaWorkbench}</span>
               </button>
             </div>
 
@@ -259,6 +286,74 @@ export function HomeView({
               <span>{t.home.workbenchCta}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Problem-zentrierter Aufgaben-Einstieg */}
+      <section
+        id="problem-entry"
+        aria-labelledby="problem-entry-heading"
+        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+      >
+        <div className="rounded-3xl border border-[#183B61]/15 bg-gradient-to-br from-[#10243D]/[0.04] via-white to-[#FF7900]/[0.08] p-6 shadow-xs sm:p-8">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
+                Schnellstart nach Aufgabe
+              </p>
+              <h2
+                id="problem-entry-heading"
+                className="mt-1 text-2xl font-extrabold text-[#10243D]"
+              >
+                Wobei brauchst du heute Hilfe?
+              </h2>
+              <p className="mt-1 text-sm text-[#5E6B78]">
+                Wähle dein konkretes Vorhaben – wir führen dich direkt zum passenden Copilot-Werkzeug.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {PROBLEM_ENTRY_CARDS.map((card) => {
+              const Icon = card.icon;
+              return (
+                <button
+                  key={card.task}
+                  type="button"
+                  onClick={() => {
+                    trackEvent('jtbd_entry_click', {
+                      task: card.analyticsTask,
+                    });
+                    if (onStartFinderTask) {
+                      onStartFinderTask(card.task);
+                    } else {
+                      onNavigate('finder');
+                    }
+                  }}
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[#FF7900] hover:shadow-md"
+                >
+                  <div>
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FF7900]/15 text-[#10243D] transition group-hover:bg-[#FF7900]">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-4 text-base font-bold text-[#10243D] group-hover:text-[#183B61]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#5E6B78]">
+                      {card.desc}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#183B61]">
+                    <span>Passendes Tool finden</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>

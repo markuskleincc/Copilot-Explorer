@@ -70,4 +70,22 @@ describe('finderEngine (Task-First)', () => {
     expect(res?.isCombination).toBe(true);
     expect(res?.toolIds).toEqual(['projects', 'workspaces']);
   });
+
+  it('verknüpft passende Praxis-Rezepte (relatedRecipeId) für Meetings, Mails/Cowork und Excel', () => {
+    expect(evaluateFinder({ task: 'meeting_workflow' })?.relatedRecipeId).toBe(
+      'recipe-meeting-90s'
+    );
+    const coworkRec = evaluateFinder({ task: 'delegate_tasks' });
+    expect(coworkRec?.relatedRecipeId).toBe('recipe-email-triage');
+    expect(coworkRec?.relatedRecipeIds).toEqual([
+      'recipe-email-triage',
+      'recipe-outlook-commitments',
+    ]);
+    expect(evaluateFinder({ task: 'analyze_data' })?.relatedRecipeId).toBe(
+      'recipe-excel-cleanup'
+    );
+    expect(
+      evaluateFinder({ task: 'capture_share' })?.relatedRecipeId
+    ).toBeUndefined();
+  });
 });

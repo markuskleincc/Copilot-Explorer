@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { ClarityAnalytics } from './components/ClarityAnalytics';
 import { ComparisonView } from './components/ComparisonView';
 import { FinderView } from './components/FinderView';
 import { Footer } from './components/Footer';
@@ -14,12 +15,15 @@ import { ToolLookupModal } from './components/ToolLookupModal';
 import { VERSION_METADATA } from './data/version';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { evaluateFreshness } from './logic/freshnessEngine';
-import type { AppSection, CatalogToolId, ProductInfo } from './types/domain';
+import type { AppSection, CatalogToolId, FinderTask, ProductInfo } from './types/domain';
 
 function AppShell() {
   const { t } = useLanguage();
   const [activeSection, setActiveSection] = useState<AppSection>('home');
   const [selectedLabId, setSelectedLabId] = useState<string | null>(null);
+  const [selectedRecipeId, setSelectedRecipeId] = useState<string | null>(null);
+  const [selectedFinderTask, setSelectedFinderTask] =
+    useState<FinderTask | null>(null);
   const [selectedLibraryModuleId, setSelectedLibraryModuleId] = useState<string | null>(
     null
   );
@@ -49,6 +53,12 @@ function AppShell() {
     if (section === 'compare') {
       setSelectedComparisonTools(null);
     }
+    if (section === 'labs') {
+      setSelectedRecipeId(null);
+    }
+    if (section === 'finder') {
+      setSelectedFinderTask(null);
+    }
     setActiveSection(section);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -60,8 +70,22 @@ function AppShell() {
   };
 
   const handleOpenLab = (labId: string) => {
+    setSelectedRecipeId(null);
     setSelectedLabId(labId);
     handleNavigate('labs');
+  };
+
+  const handleOpenRecipe = (recipeId: string) => {
+    setSelectedLabId(null);
+    setSelectedRecipeId(recipeId);
+    setActiveSection('labs');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleStartFinderTask = (task: FinderTask) => {
+    setSelectedFinderTask(task);
+    setActiveSection('finder');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleOpenLibraryModule = (moduleId: string) => {
@@ -89,12 +113,15 @@ function AppShell() {
             onNavigate={handleNavigate}
             onCompareTools={handleCompareTools}
             onOpenLibraryModule={handleOpenLibraryModule}
+            onStartFinderTask={handleStartFinderTask}
           />
         )}
         {activeSection === 'finder' && (
           <FinderView
             onNavigate={handleNavigate}
             onCompareTools={handleCompareTools}
+            onOpenRecipe={handleOpenRecipe}
+            initialTask={selectedFinderTask}
           />
         )}
         {activeSection === 'compare' && (
@@ -107,7 +134,12 @@ function AppShell() {
           <LibraryView initialModuleId={selectedLibraryModuleId} />
         )}
         {activeSection === 'workbench' && <PromptWorkbench />}
-        {activeSection === 'labs' && <LabView initialLabId={selectedLabId} />}
+        {activeSection === 'labs' && (
+          <LabView
+            initialLabId={selectedLabId}
+            initialRecipeId={selectedRecipeId}
+          />
+        )}
         {activeSection === 'quiz' && <QuizView onOpenLab={handleOpenLab} />}
         {activeSection === 'governance' && (
           <GovernanceView freshness={freshness} />
@@ -136,6 +168,7 @@ function AppShell() {
 export function App() {
   return (
     <LanguageProvider>
+      <ClarityAnalytics />
       <AppShell />
     </LanguageProvider>
   );

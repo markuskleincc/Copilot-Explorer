@@ -37,6 +37,12 @@ npm run build
 ```
 
 ## Deployment & optionale SharePoint-Online-Integration
-Die Anwendung wird als rein statische Website (`dist/`) ohne Backend, Datenbank, Cookies oder Telemetrie gebaut (`base: './'` in `vite.config.ts`). Sie kann auf jedem statischen Webserver (z. B. Azure Static Web Apps, GitHub Pages, interner Webserver) bereitgestellt werden.
+Die Anwendung wird als rein statische Website (`dist/`) ohne Backend, Datenbank oder Benutzerkonten gebaut (`base: './'` in `vite.config.ts`). Sie kann auf jedem statischen Webserver (z. B. Azure Static Web Apps, GitHub Pages, interner Webserver) bereitgestellt werden.
+
+### Optionale Nutzungsanalyse (Microsoft Clarity)
+Für datensparsame UX-Messung ohne personenbezogene Daten kann optional `VITE_CLARITY_PROJECT_ID` (siehe `.env.example`) beim Build gesetzt werden:
+1. Im [Microsoft Clarity Portal](https://clarity.microsoft.com/) ein Projekt anlegen.
+2. Unter **Settings → Setup** die **Project ID** kopieren und als `VITE_CLARITY_PROJECT_ID` in `.env.local` bzw. der CI/CD-Umgebung hinterlegen.
+3. Das Clarity-Skript wird ausschließlich im Production-Build geladen, wenn `VITE_CLARITY_PROJECT_ID` gesetzt ist (nie in Development oder Tests).
 
 Für eine spätere optionale Einbindung in **Microsoft SharePoint Online** (z. B. über ein Embed-Webpart oder ein SPFx-Wrapper-Webpart) sind keine SharePoint-APIs, Zugangsdaten oder Authentifizierungen fest verdrahtet. Eine tatsächliche Einbettung in SharePoint Online setzt eine separate Prüfung und Freigabe der jeweiligen Hosting-Domain bzw. CSP-/Tenant-Richtlinien durch die IT-Administration voraus.
