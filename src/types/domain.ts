@@ -282,6 +282,9 @@ export interface PracticeRecipe {
   afterExample: string[];
   copyPrompt: string;
   steps: string[];
+  m365ClickPath?: string[];
+  sampleInput?: string;
+  sampleOutput?: string;
   pitfall?: string;
   learnUrl?: string;
   learnTitle?: string;

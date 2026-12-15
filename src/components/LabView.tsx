@@ -329,6 +329,45 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
                       </ol>
                     </div>
 
+                    {recipe.m365ClickPath && recipe.m365ClickPath.length > 0 && (
+                      <div className="mt-4 rounded-xl border border-[#183B61]/20 bg-[#183B61]/[0.04] p-3.5 text-xs">
+                        <h3 className="font-bold uppercase tracking-wide text-[#10243D]">
+                          Wo genau in Microsoft 365 klicken?
+                        </h3>
+                        <ol className="mt-2 list-decimal space-y-1 pl-4 text-[#172B45]">
+                          {recipe.m365ClickPath.map((clickStep) => (
+                            <li key={clickStep}>{clickStep}</li>
+                          ))}
+                        </ol>
+                      </div>
+                    )}
+
+                    {recipe.sampleInput && recipe.sampleOutput && (
+                      <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs">
+                        <h3 className="font-bold uppercase tracking-wide text-[#10243D]">
+                          Konkretes Praxisbeispiel (Input → Copilot-Ergebnis)
+                        </h3>
+                        <div className="mt-2 grid gap-3 lg:grid-cols-2">
+                          <div className="rounded-lg border border-slate-200 bg-white p-3">
+                            <span className="block text-[11px] font-bold uppercase text-[#5E6B78]">
+                              Beispiel-Input (Rohdaten)
+                            </span>
+                            <pre className="mt-1.5 whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-[#172B45]">
+                              {recipe.sampleInput}
+                            </pre>
+                          </div>
+                          <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-3">
+                            <span className="block text-[11px] font-bold uppercase text-emerald-900">
+                              Fertiges Copilot-Ergebnis
+                            </span>
+                            <pre className="mt-1.5 whitespace-pre-wrap font-sans text-[11px] leading-relaxed text-[#10243D]">
+                              {recipe.sampleOutput}
+                            </pre>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
                     {recipe.pitfall && (
                       <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
                         <AlertTriangle

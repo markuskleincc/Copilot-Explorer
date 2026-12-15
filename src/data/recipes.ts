@@ -26,6 +26,28 @@ export const PRACTICE_RECIPES: PracticeRecipe[] = [
       'Den Prompt kopieren und absenden.',
       'Erkannte Aufgaben gegenprüfen und in eine Copilot Page übernehmen.',
     ],
+    m365ClickPath: [
+      'Microsoft Teams → Kalender → beendeten Termin öffnen',
+      'Oben auf den Reiter „Zusammenfassung“ (Recap) klicken',
+      'Oben rechts auf das Copilot-Symbol klicken',
+      'Prompt unten einfügen, absenden und Ergebnis per „Auf Seite bearbeiten“ im Team teilen',
+    ],
+    sampleInput: `[00:14:12] Sabine (IT): Wir können das Rollout erst nach dem Security-Check am 22.01. starten.
+[00:15:40] Lukas (Vertrieb): Wäre cool, wenn wir irgendwann auch ein Video-Tutorial hätten.
+[00:16:08] Markus (PM): Okay, halten wir fest: Go-Live ist der 27.01., nicht früher.
+[00:17:22] Sabine (IT): Ich schicke die Checkliste bis Freitag an alle.
+[00:18:05] Lukas (Vertrieb): Wer übernimmt eigentlich die Kommunikation an die Teamleitungen?`,
+    sampleOutput: `1) Bestätigte Entscheidungen:
+• Go-Live wird verbindlich auf den 27.01. festgelegt (ab [00:16:08]).
+
+2) Verbindlich vereinbarte Aufgaben:
+• Sabine (IT): Security-Checkliste bis Freitag an alle versenden (ab [00:17:22]).
+
+3) Unverbindliche Ideen:
+• Video-Tutorial für den Rollout erstellen (Lukas, ohne Zusage/Termin, ab [00:15:40]).
+
+4) Offene Fragen:
+• Wer übernimmt die Kommunikation an die Teamleitungen? (ab [00:18:05])`,
     pitfall:
       'Ohne aktives Teams-Transkript oder ohne M365 Copilot-Lizenz steht die automatische Besprechungs-Auswertung nicht im selben Umfang bereit; bei sensiblen Personal-/Betriebsratsthemen vorab Transkriptions-Freigabe prüfen.',
     learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
@@ -55,6 +77,24 @@ export const PRACTICE_RECIPES: PracticeRecipe[] = [
       'Prompt absenden und Entscheidungspunkt prüfen.',
       'Antwortentwurf direkt im selben Chat als 4-Zeiler formulieren lassen.',
     ],
+    m365ClickPath: [
+      'Neues Outlook (oder Outlook im Web) öffnen und die lange Mail-Kette anklicken',
+      'Oben in der Nachrichtenleiste auf „Zusammenfassen mit Copilot“ oder rechts auf das Copilot-Symbol klicken',
+      'Prompt unten in das Chat-Feld einfügen und absenden',
+    ],
+    sampleInput: `RE: Freigabe Q2-Workshop-Budget (18 Mails)
+- 10.12. Anna (Einkauf): Angebot B liegt bei 14.500 €, Zahlungsziel 30 Tage.
+- 11.12. Tom (Fachbereich): Wir brauchen zwingend Modul 3, egal welcher Anbieter.
+- 12.12. Anna (Einkauf): Anbieter A hat Modul 3 nicht im Standard (+3.200 € Aufpreis).
+- 13.12. GF: Bitte bis Montag klären, ob 14.500 € noch ins Q2-Budget passen.`,
+    sampleOutput: `1) Worum es geht:
+Es geht um die Anbieterauswahl (A vs. B) für den Q2-Workshop inkl. zwingend benötigtem Modul 3.
+
+2) Bereits geklärt:
+• Fachbereich besteht auf Modul 3; Anbieter B deckt das für 14.500 € im Standard ab.
+
+3) Benötigte Entscheidung / Freigabe:
+• Budget-Freigabe der Geschäftsführung für 14.500 € (Anbieter B) bis Montag – sonst verzögert sich der Start.`,
     pitfall:
       'Mit der kostenlosen Copilot-Chat-Basisversion hat Copilot keinen automatischen Zugriff auf dein Outlook-Postfach – dort müsstest du den bereinigten Text manuell einfügen.',
     learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
@@ -112,6 +152,24 @@ export const PRACTICE_RECIPES: PracticeRecipe[] = [
       'Prompt absenden und vorgeschlagene Formelspalten prüfen.',
       'Errechnete Kennzahlen stichprobenartig gegenrechnen.',
     ],
+    m365ClickPath: [
+      'Excel-Datei auf OneDrive/SharePoint speichern (AutoSave oben links muss AN sein)',
+      'In der Tabelle Strg+T drücken („Als Tabelle formatieren“), damit Copilot die Spalten erkennt',
+      'Menüband „Start“ → rechts auf „Copilot“ klicken (oder Datei in Copilot Chat an „Analyst Agent“ anhängen)',
+      'Prompt einfügen und vorgeschlagene Auswertung prüfen',
+    ],
+    sampleInput: `Ticket | Datum      | Team    | Stunden | Status
+#401   | 02.12.2026 | Support | 2,5     | Gelöst
+#402   | 2026-12-03 | Infra   | 18,0    | Offen
+#403   | 04.12.2026 | Support | 1,5     | Gelöst
+#404   | 05.12.2026 | Infra   |         | Offen`,
+    sampleOutput: `1) Formatierungs-Vorschlag (ohne Rohwerte zu ändern):
+• Datum einheitlich als TT.MM.JJJJ formatieren; „Stunden“ als Dezimalzahl (1 Nachkommastelle).
+
+2) Top-3-Auffälligkeiten:
+• Zeile 3 (#402, Infra): 18,0 Std. – deutlicher Ausreißer gegenüber Support-Schnitt (2,0 Std.).
+• Zeile 5 (#404, Infra): Fehlender Stundenwert bei Status „Offen“.
+• Zeile 3 (#402): Abweichendes Datumsformat (JJJJ-MM-TT).`,
     pitfall:
       'Copilot in Excel arbeitet in klassischen Arbeitsmappen am zuverlässigsten, wenn die Daten als echte Excel-Tabelle formatiert sind und AutoSave aktiv ist. Summen und Formeln immer gegenprüfen.',
     learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',

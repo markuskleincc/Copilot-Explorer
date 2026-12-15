@@ -11,6 +11,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { trackEvent } from './ClarityAnalytics';
 import { PRODUCT_MAP } from '../data/products';
+import { PRACTICE_RECIPES } from '../data/recipes';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   evaluateFinder,
@@ -59,6 +60,9 @@ export function FinderView({
   const totalSteps = getTotalSteps(answers);
   const refinementPrompt = getRefinementPrompt(answers.task);
   const recommendation = evaluateFinder(answers);
+  const linkedRecipe = recommendation?.relatedRecipeId
+    ? PRACTICE_RECIPES.find((r) => r.id === recommendation.relatedRecipeId)
+    : undefined;
   const lastTrackedRecIdRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -322,6 +326,43 @@ export function FinderView({
               ))}
             </ul>
           </div>
+
+          {linkedRecipe && (
+            <div className="mt-6 rounded-2xl border border-[#FF7900]/40 bg-[#FF7900]/[0.06] p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#B85300]">
+                    Sofort anwenden · Konkretes Praxisbeispiel
+                  </span>
+                  <h3 className="mt-0.5 text-base font-bold text-[#10243D]">
+                    {linkedRecipe.title}
+                  </h3>
+                </div>
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
+                  {linkedRecipe.timeSavedLabel}
+                </span>
+              </div>
+
+              {linkedRecipe.m365ClickPath && (
+                <ol className="mt-3 list-decimal space-y-1 pl-5 text-xs text-[#172B45]">
+                  {linkedRecipe.m365ClickPath.map((stepItem) => (
+                    <li key={stepItem}>{stepItem}</li>
+                  ))}
+                </ol>
+              )}
+
+              {linkedRecipe.sampleOutput && (
+                <div className="mt-3 rounded-xl border border-emerald-200 bg-white p-3 text-xs">
+                  <span className="block text-[11px] font-bold uppercase text-emerald-900">
+                    So sieht das fertige Copilot-Ergebnis aus:
+                  </span>
+                  <pre className="mt-1 whitespace-pre-wrap font-sans text-xs leading-relaxed text-[#10243D]">
+                    {linkedRecipe.sampleOutput}
+                  </pre>
+                </div>
+              )}
+            </div>
+          )}
 
           {recommendation.alternatives.length > 0 && (
             <div className="mt-6 rounded-xl border border-slate-200 p-4">
