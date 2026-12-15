@@ -45,7 +45,10 @@ export function ClarityAnalytics() {
       return;
     }
 
-    if (document.getElementById(CLARITY_SCRIPT_ID)) {
+    if (
+      document.getElementById(CLARITY_SCRIPT_ID) ||
+      document.querySelector('script[src*="clarity.ms/tag/"]')
+    ) {
       return;
     }
 
