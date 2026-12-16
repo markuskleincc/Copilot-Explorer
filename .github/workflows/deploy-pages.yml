@@ -30,6 +30,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Fehlende UI-Übersetzungen synchronisieren (optional)
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+          I18N_API_KEY: ${{ secrets.I18N_API_KEY }}
+          I18N_API_BASE_URL: ${{ vars.I18N_API_BASE_URL }}
+          I18N_MODEL: ${{ vars.I18N_MODEL }}
+        run: |
+          if [ -n "$DEEPL_API_KEY" ] || [ -n "$I18N_API_KEY" ]; then
+            npm run i18n:sync
+          else
+            echo "Kein Übersetzungsdienst konfiguriert – i18n:check prüft die Vollständigkeit."
+          fi
+
       - name: Build static site
         env:
           VITE_CLARITY_PROJECT_ID: ${{ vars.VITE_CLARITY_PROJECT_ID || 'zt7gnmbyx2' }}
