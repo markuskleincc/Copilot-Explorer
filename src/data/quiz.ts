@@ -417,4 +417,243 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     recommendedLabId: 'lab-1-personal-project',
     sourceId: 'ms-support-copilot',
   },
+  {
+    id: 'q21',
+    type: 'single',
+    topic: 'Controlling mit KI',
+    question:
+      'Du lässt Copilot Plan-Ist-Abweichungen aus einer Excel-Tabelle berechnen. Was ist vor der Verwendung im Monatsabschluss Pflicht?',
+    options: [
+      {
+        id: 'a',
+        text: 'Abweichungsdefinition, Summen und Stichproben gegen die Originaldaten prüfen.',
+      },
+      {
+        id: 'b',
+        text: 'Das Ergebnis unverändert übernehmen, weil Copilot bei Zahlen nie irrt.',
+      },
+      {
+        id: 'c',
+        text: 'Die Originaltabelle löschen, damit nur das Ergebnis bleibt.',
+      },
+    ],
+    correctOptionIds: ['a'],
+    explanation:
+      'KI kann Zahlen falsch zuordnen oder Abweichungen anders definieren. Definition und Ergebnisse müssen nachgerechnet und gegen die Quelle geprüft werden.',
+    recommendedLabId: 'lab-6-controlling-notebook',
+    sourceId: 'ms-learn-copilot',
+  },
+  {
+    id: 'q22',
+    type: 'multiple',
+    topic: 'Prüfbare Finanzanalyse',
+    question:
+      'Welche Angaben machen eine KI-gestützte Abweichungsanalyse prüfbar? (Mehrere Antworten möglich)',
+    options: [
+      { id: 'a', text: 'Die Definition der Abweichung.' },
+      { id: 'b', text: 'Zeitraum und Dateiversion der verwendeten Quelle.' },
+      { id: 'c', text: 'Zeilenbezug oder andere Fundstelle für jede Zahl.' },
+      { id: 'd', text: 'Eine möglichst lange Antwort.' },
+    ],
+    correctOptionIds: ['a', 'b', 'c'],
+    explanation:
+      'Prüfbarkeit entsteht durch definierte Kennzahlen, klare Quellenstände und nachvollziehbare Fundstellen – nicht durch Textlänge.',
+    recommendedLabId: 'lab-6-controlling-notebook',
+    sourceId: 'ms-learn-copilot',
+  },
+  {
+    id: 'q23',
+    type: 'scenario',
+    topic: 'Umgang mit unbelegten Ursachen',
+    scenario:
+      'Der Management-Kommentar soll eine Abweichung erklären. Die Ursache ist aber noch nicht bestätigt.',
+    question: 'Wie lässt du Copilot den Text formulieren?',
+    options: [
+      {
+        id: 'a',
+        text: 'Beobachtete Zahl mit Fundstelle und mögliche Ursache ausdrücklich als offen markieren lassen.',
+      },
+      {
+        id: 'b',
+        text: 'Eine plausible Ursache als Fakt formulieren lassen.',
+      },
+      {
+        id: 'c',
+        text: 'Die Zahl weglassen und nur die Vermutung schreiben.',
+      },
+    ],
+    correctOptionIds: ['a'],
+    explanation:
+      'Ein Kommentar muss Beobachtung und Vermutung trennen. Unbestätigte Ursachen dürfen nicht als Tatsache erscheinen.',
+    recommendedLabId: 'lab-6-controlling-notebook',
+    sourceId: 'ms-learn-copilot',
+  },
+  {
+    id: 'q24',
+    type: 'single',
+    topic: 'Berechtigungen & sensible Finanzdaten',
+    question: 'Was gilt beim Arbeiten mit Copilot und sensiblen Finanzdaten?',
+    options: [
+      {
+        id: 'a',
+        text: 'Bestehende Berechtigungen und Freigaben einhalten und die Datenklasse vor dem Prompt prüfen.',
+      },
+      {
+        id: 'b',
+        text: 'Copilot hebt Berechtigungen automatisch auf.',
+      },
+      {
+        id: 'c',
+        text: 'Gehaltsdaten dürfen ohne Prüfung in öffentliche Chats kopiert werden.',
+      },
+    ],
+    correctOptionIds: ['a'],
+    explanation:
+      'Copilot greift nur auf berechtigte Inhalte zu. Ob die Daten in einen bestimmten Chat oder Prompt dürfen, entscheidet die organisationseigene Daten- und Freigaberegel.',
+    recommendedLabId: 'lab-6-controlling-notebook',
+    sourceId: 'ms-learn-copilot',
+  },
+  {
+    id: 'q25',
+    type: 'single',
+    topic: 'Vier-Augen-Prinzip',
+    question:
+      'Welche Rolle spielt das Vier-Augen-Prinzip bei KI-gestützter Finanzberichterstattung?',
+    options: [
+      {
+        id: 'a',
+        text: 'Copilot erstellt den Entwurf; eine verantwortliche Person prüft, rechnet nach und dokumentiert die Freigabe.',
+      },
+      {
+        id: 'b',
+        text: 'Copilot ersetzt die Freigabe, wenn die Antwort lang genug ist.',
+      },
+      {
+        id: 'c',
+        text: 'Eine zweite Person ist nur bei roten Farben nötig.',
+      },
+    ],
+    correctOptionIds: ['a'],
+    explanation:
+      'Der Entwurf ist ein Arbeitsmittel. Verantwortung, Prüfung und Freigabe bleiben beim Menschen und werden dokumentiert.',
+    recommendedLabId: 'lab-6-controlling-notebook',
+    sourceId: 'ms-learn-copilot',
+  },
+  {
+    id: 'q26',
+    type: 'single',
+    topic: 'Markenkommunikation mit KI',
+    question:
+      'Welche Angaben braucht Copilot, um ein Kampagnen-Briefing markenkonform auf mehrere Kanäle zu übertragen?',
+    options: [
+      {
+        id: 'a',
+        text: 'Zielgruppe, Kernbotschaft, Brand-Voice und Kanalvorgaben.',
+      },
+      { id: 'b', text: 'Nur die gewünschte Wortzahl.' },
+      { id: 'c', text: 'Nur ein Schlagwort.' },
+    ],
+    correctOptionIds: ['a'],
+    explanation:
+      'Ohne Kernbotschaft, Zielgruppe und verbindliche Marken- und Kanalregeln bleibt jede Anpassung Geschmackssache.',
+    recommendedLabId: 'lab-7-marketing-brand-workspace',
+    sourceId: 'ms-learn-copilot',
+  },
+  {
+    id: 'q27',
+    type: 'multiple',
+    topic: 'Marken-Kontextpaket',
+    question:
+      'Was gehört in ein freigegebenes Kontextpaket für Markentexte? (Mehrere Antworten möglich)',
+    options: [
+      { id: 'a', text: 'Aktueller Brand-Voice-Leitfaden.' },
+      { id: 'b', text: 'Freigegebene Produktfakten.' },
+      { id: 'c', text: 'Kanalvorgaben und Längenlimits.' },
+      { id: 'd', text: 'Unbestätigte Kundenstimmen aus einem privaten Chat.' },
+    ],
+    correctOptionIds: ['a', 'b', 'c'],
+    explanation:
+      'Nur aktuelle, freigegebene Quellen dürfen als Grundlage dienen. Unbestätigte Aussagen gehören nicht in das Kontextpaket.',
+    recommendedLabId: 'lab-7-marketing-brand-workspace',
+    sourceId: 'ms-learn-copilot',
+  },
+  {
+    id: 'q28',
+    type: 'scenario',
+    topic: 'Unbelegte Claims',
+    scenario:
+      'Ein KI-Vorschlag klingt stark, behauptet aber eine Auszeichnung, die nicht im Briefing steht.',
+    question: 'Was ist die richtige Reaktion?',
+    options: [
+      {
+        id: 'a',
+        text: 'Claim nicht verwenden, Faktenlage klären und erst nach belegter Bestätigung und Freigabe einsetzen.',
+      },
+      {
+        id: 'b',
+        text: 'Claim übernehmen, weil er sich gut liest.',
+      },
+      {
+        id: 'c',
+        text: 'Die Auszeichnung erfinden und eine Quelle erfinden.',
+      },
+    ],
+    correctOptionIds: ['a'],
+    explanation:
+      'Marketingaussagen müssen wahr und belegbar sein. Ein plausibler Text ist kein Nachweis.',
+    recommendedLabId: 'lab-7-marketing-brand-workspace',
+    sourceId: 'ms-learn-copilot',
+  },
+  {
+    id: 'q29',
+    type: 'single',
+    topic: 'Zitate & Fakten',
+    question:
+      'Du lässt Interviewnotizen zu einer Kundenstory umformulieren. Was gilt für Zitate und Zahlen?',
+    options: [
+      {
+        id: 'a',
+        text: 'Jedes Zitat wörtlich und jede Zahl mit Fundstelle gegen die Notizen prüfen; erfunden oder geändert wird nichts.',
+      },
+      {
+        id: 'b',
+        text: 'Zitate dürfen zum besseren Klang umgeschrieben werden.',
+      },
+      {
+        id: 'c',
+        text: 'Copilot darf fehlende Zahlen schätzen.',
+      },
+    ],
+    correctOptionIds: ['a'],
+    explanation:
+      'Zitate und Zahlen sind Fakten mit Verantwortung. Sie müssen belegt, unverändert und freigegeben sein.',
+    recommendedLabId: 'lab-7-marketing-brand-workspace',
+    sourceId: 'ms-learn-copilot',
+  },
+  {
+    id: 'q30',
+    type: 'single',
+    topic: 'Freigaben in der Kommunikation',
+    question:
+      'Was bleibt auch mit Copilot bei der Veröffentlichung von Marketinginhalten Aufgabe des Menschen?',
+    options: [
+      {
+        id: 'a',
+        text: 'Fachliche Prüfung, Marken- und Compliance-Freigabe sowie die Zustimmung für Zitate und Daten.',
+      },
+      {
+        id: 'b',
+        text: 'Nichts, Copilot kann direkt veröffentlichen.',
+      },
+      {
+        id: 'c',
+        text: 'Nur die Rechtschreibprüfung.',
+      },
+    ],
+    correctOptionIds: ['a'],
+    explanation:
+      'Die Verantwortung für Veröffentlichungen bleibt beim Unternehmen. Copilot unterstützt beim Entwurf, nicht bei der Freigabe.',
+    recommendedLabId: 'lab-7-marketing-brand-workspace',
+    sourceId: 'ms-learn-copilot',
+  },
 ];

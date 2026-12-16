@@ -265,4 +265,134 @@ export const LAB_MODULES: LabModule[] = [
       'Eine begründete, praxistaugliche Entscheidung für das passende Copilot-Werkzeug.',
     sourceIds: ['ms-support-copilot', 'ms-techcommunity-copilot'],
   },
+  {
+    id: 'lab-6-controlling-notebook',
+    number: 6,
+    title: 'Ein quellengebundenes Controlling-Notizbuch aufbauen',
+    durationMinutes: 12,
+    relatedTools: ['notebooks', 'workspaces'],
+    situation:
+      'Du erstellst monatlich den Kommentar zu den Monatszahlen. Plan, Ist, Vorjahreswerte und Abweichungsdefinitionen liegen in mehreren Dateien; Copilot soll nur auf dem abgestimmten Stand arbeiten.',
+    learningGoal:
+      'Du richtest ein quellengebundenes Notizbuch ein, formulierst Prüfregeln für Zahlen und dokumentierst die Vier-Augen-Freigabe.',
+    prerequisites: [
+      'Qualifizierte Copilot-Lizenz',
+      'Abgestimmte Plan-/Ist-Tabelle inklusive Abweichungsdefinition',
+      'Freigegebene Beispieldaten ohne personenbezogene Angaben',
+    ],
+    steps: [
+      {
+        id: 'lab6-step1',
+        title: 'Quellen kuratieren und Versionen festlegen',
+        instruction:
+          'Lege nur die aktuelle Plan-/Ist-Tabelle, den Kommentar des Vormonats und die Abweichungsdefinition in das Notizbuch. Entferne veraltete Entwürfe.',
+        simulatedAction:
+          'Simulation: Drei freigegebene Dateien als Quellen ausgewählt, zwei veraltete Entwürfe entfernt.',
+        tip: 'Die Dateiversion ist Teil des Nachweises. Benenne die Quelle eindeutig mit Monat und Stand.',
+      },
+      {
+        id: 'lab6-step2',
+        title: 'Prüf- und Quellregeln hinterlegen',
+        instruction:
+          'Hinterlege eine Anweisung wie: „Nutze ausschließlich die bereitgestellten Dateien. Nenne jede Zahl mit Fundstelle. Kennzeichne unbelegte Ursachen als offen und erfinde keine Werte.“',
+        simulatedAction:
+          'Simulation: Quellengebundene Anweisung mit Zahlen- und Lückenregel gespeichert.',
+        tip: 'Regeln gehören an den Anfang oder ans Ende der Anweisung; wiederhole die wichtigste Negativregel.',
+      },
+      {
+        id: 'lab6-step3',
+        title: 'Abweichungsfrage stellen und nachrechnen',
+        instruction:
+          'Frage nach den drei größten Abweichungen mit Plan-, Ist- und Vorjahreswert samt Fundstelle. Rechne anschließend mindestens einen Wert in Excel nach.',
+        simulatedAction:
+          'Simulation: Quellenbasierte Abweichungsliste erstellt; ein Prozentwert in Excel nachgerechnet.',
+        tip: 'Beobachtung und Ursachenvermutung müssen getrennt bleiben.',
+      },
+      {
+        id: 'lab6-step4',
+        title: 'Vier-Augen-Prüfung dokumentieren',
+        instruction:
+          'Halte fest, wer den Entwurf fachlich geprüft hat, welche Quelle maßgeblich war und welche Fragen an die Fachbereiche offen sind.',
+        simulatedAction:
+          'Simulation: Prüfvermerk mit Prüfperson, Datum und drei offenen Rückfragen angelegt.',
+        tip: 'Die KI liefert den Entwurf, die Freigabe bleibt beim Controlling.',
+      },
+    ],
+    practiceExample:
+      'Monatskommentar zu den Kostenstellen 4711 und 4712 mit Vorjahresvergleich.',
+    commonMistakes: [
+      'Zahlen ohne Fundstelle übernehmen.',
+      'Veraltete Dateiversion im Notizbuch belassen.',
+      'Ursachenvermutung und belegte Ursache gleichsetzen.',
+      'Prüfvermerk und Datum der Abstimmung vergessen.',
+    ],
+    expectedResult:
+      'Ein quellengebundenes Controlling-Notizbuch, das Zahlen mit Fundstelle liefert, offene Punkte kennzeichnet und einen Prüfvermerk ermöglicht.',
+    sourceIds: ['ms-learn-copilot', 'ms-support-copilot'],
+  },
+  {
+    id: 'lab-7-marketing-brand-workspace',
+    number: 7,
+    title: 'Einen markenkonformen Kampagnen-Workspace aufbauen',
+    durationMinutes: 12,
+    relatedTools: ['workspaces'],
+    situation:
+      'Das Marketingteam plant eine Kampagne. Briefing, Brand-Voice-Leitfaden, Kanalvorgaben und Freigaben sollen für alle Beteiligten sichtbar und aktuell sein.',
+    learningGoal:
+      'Du baust einen Team-Workspace mit Brand- und Kampagnenquellen auf, steuerst Textvarianten per Anweisung und organisierst die Freigabe.',
+    prerequisites: [
+      'Qualifizierte Copilot- oder Copilot-Chat-Lizenz',
+      'Freigegebenes Kampagnen-Briefing und aktueller Brand-Voice-Leitfaden',
+      'Geklärte Berechtigungen für das Kampagnenteam',
+    ],
+    steps: [
+      {
+        id: 'lab7-step1',
+        title: 'Nur aktuelle, freigegebene Quellen aufnehmen',
+        instruction:
+          'Lege Briefing, Brand-Voice-Leitfaden und Kanalvorgaben in den Workspace. Entferne Arbeitsstände, die nicht freigegeben sind.',
+        simulatedAction:
+          'Simulation: Drei freigegebene Quellen aufgenommen, zwei Entwurfsdateien entfernt.',
+        tip: 'Ein veralteter Brand-Guide führt zu Antworten, die formal richtig und trotzdem falsch sind.',
+      },
+      {
+        id: 'lab7-step2',
+        title: 'Workspace-Anweisung mit Markenregeln formulieren',
+        instruction:
+          'Formuliere: „Nutze ausschließlich die bereitgestellten Quellen. Halte Kernbotschaft und Fakten identisch. Erfinde keine Claims und markiere fehlende Angaben als offen.“',
+        simulatedAction:
+          'Simulation: Anweisung mit Quellenbindung, Faktenregel und Lückenkennzeichnung gespeichert.',
+        tip: 'Ergänze die Zielgruppe und die gewünschte Tonalität – aber nur aus freigegebenen Vorgaben.',
+      },
+      {
+        id: 'lab7-step3',
+        title: 'Kanalvarianten erzeugen und Fakten prüfen',
+        instruction:
+          'Lass drei Kanalvarianten für Intranet, LinkedIn und Newsletter erstellen. Vergleiche Kernbotschaft, Fakten, Länge und Call to Action mit dem Briefing.',
+        simulatedAction:
+          'Simulation: Drei Varianten erzeugt; eine unbelegte Zahl als offener Claim markiert.',
+        tip: 'Gleiche Botschaft heißt nicht gleicher Text. Die Fakten müssen identisch bleiben, das Format darf variieren.',
+      },
+      {
+        id: 'lab7-step4',
+        title: 'Freigabe dokumentieren',
+        instruction:
+          'Halte fest, wer die Varianten geprüft und freigegeben hat, und versioniere die finale Fassung im Kampagnenordner.',
+        simulatedAction:
+          'Simulation: Freigabevermerk mit Prüfperson und Datum angelegt.',
+        tip: 'Copilot bereitet vor; die Veröffentlichung gibt der Mensch frei.',
+      },
+    ],
+    practiceExample:
+      'Produktankündigung für Intranet, LinkedIn und Newsletter mit einheitlicher Kernbotschaft.',
+    commonMistakes: [
+      'Unbestätigte Claims übernehmen.',
+      'Veraltete Brand-Guides verlinken.',
+      'Freigabe als KI-Aufgabe verstehen.',
+      'Kanalvorgaben wie Längenlimits ignorieren.',
+    ],
+    expectedResult:
+      'Ein Team-Workspace mit aktuellen Markenquellen, prüfbaren Textvarianten und dokumentierter Freigabe.',
+    sourceIds: ['ms-learn-copilot', 'ms-techcommunity-copilot'],
+  },
 ];

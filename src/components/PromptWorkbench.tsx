@@ -16,58 +16,32 @@ import {
   WORKBENCH_FORMATS,
   WORKBENCH_GOALS,
   WORKBENCH_GUARDS,
+  WORKBENCH_PRESETS,
 } from '../data/promptBuilder';
 import { useLanguage } from '../i18n/LanguageContext';
 
-const WORKBENCH_PRESETS = [
-  {
-    id: 'preset-meeting',
-    label: 'Meeting-Zusammenfassung',
-    topic: 'Wöchentliches Projektmeeting: Beschlüsse, Zusagen und offene Punkte aus dem Transkript',
-    goalId: 'summarize',
-    audienceId: 'team',
-    formatId: 'table',
-    guards: ['no-hallucination', 'cite-sources'],
-  },
-  {
-    id: 'preset-mail',
-    label: 'Kritische Mail beantworten',
-    topic: 'Eskalierte Kunden- oder Lieferanten-E-Mail sachlich und lösungsorientiert beantworten',
-    goalId: 'draft',
-    audienceId: 'management',
-    formatId: 'bullets',
-    guards: ['no-hallucination', 'mark-conflicts'],
-  },
-  {
-    id: 'preset-onboarding',
-    label: 'Onboarding-Checkliste',
-    topic: 'Einarbeitungsplan für ein neues Teammitglied in den ersten 14 Tagen',
-    goalId: 'draft',
-    audienceId: 'beginner',
-    formatId: 'checklist',
-    guards: ['no-hallucination'],
-  },
-  {
-    id: 'preset-excel',
-    label: 'Zahlen & Optionen vergleichen',
-    topic: 'Zwei Angebots- oder Budgetvarianten für die Entscheidungsvorlage gegenüberstellen',
-    goalId: 'compare',
-    audienceId: 'management',
-    formatId: 'table',
-    guards: ['no-hallucination', 'cite-sources', 'mark-conflicts'],
-  },
-];
+interface PromptWorkbenchProps {
+  initialPresetId?: string | null;
+}
 
-export function PromptWorkbench() {
+export function PromptWorkbench({ initialPresetId }: PromptWorkbenchProps) {
   const { t } = useLanguage();
-  const [goalId, setGoalId] = useState(WORKBENCH_GOALS[0].id);
-  const [audienceId, setAudienceId] = useState(WORKBENCH_AUDIENCES[0].id);
-  const [formatId, setFormatId] = useState(WORKBENCH_FORMATS[0].id);
-  const [selectedGuards, setSelectedGuards] = useState<string[]>([
-    'no-hallucination',
-    'cite-sources',
-  ]);
-  const [topic, setTopic] = useState('');
+  const initialPreset = WORKBENCH_PRESETS.find(
+    (preset) => preset.id === initialPresetId
+  );
+  const [goalId, setGoalId] = useState(
+    initialPreset?.goalId ?? WORKBENCH_GOALS[0].id
+  );
+  const [audienceId, setAudienceId] = useState(
+    initialPreset?.audienceId ?? WORKBENCH_AUDIENCES[0].id
+  );
+  const [formatId, setFormatId] = useState(
+    initialPreset?.formatId ?? WORKBENCH_FORMATS[0].id
+  );
+  const [selectedGuards, setSelectedGuards] = useState<string[]>(
+    initialPreset?.guards ?? ['no-hallucination', 'cite-sources']
+  );
+  const [topic, setTopic] = useState(initialPreset?.topic ?? '');
   const [copied, setCopied] = useState(false);
 
   const toggleGuard = (id: string) => {

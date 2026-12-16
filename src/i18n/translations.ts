@@ -20,6 +20,7 @@ export interface UiTranslations {
     subtitle: string;
     ctaFinder: string;
     ctaCompare: string;
+    ctaPaths: string;
     ctaQuiz: string;
     ctaLibrary: string;
     ctaWorkbench: string;
@@ -187,6 +188,7 @@ export const TRANSLATIONS: Record<AppLanguage, UiTranslations> = {
         'Entdecke die gesamte Microsoft 365 Copilot-Werkzeugwelt – von sofort nutzbaren Funktionen bis zu kommenden Rollout-Features. Vergleiche Möglichkeiten, teste dein Wissen und baue bessere Prompts.',
       ctaFinder: 'Aufgabe finden',
       ctaCompare: 'Werkzeug vergleichen',
+      ctaPaths: 'Rollenpfade',
       ctaQuiz: 'Wissen testen',
       ctaLibrary: 'Wissensbibliothek',
       ctaWorkbench: 'Prompt-Baukasten',
@@ -364,6 +366,7 @@ export const TRANSLATIONS: Record<AppLanguage, UiTranslations> = {
         'Explore the Microsoft 365 Copilot ecosystem – from immediately available features to upcoming rollout tools. Compare capabilities, test your knowledge, and craft better prompts.',
       ctaFinder: 'Find tool',
       ctaCompare: 'Compare features',
+      ctaPaths: 'Role paths',
       ctaQuiz: 'Test knowledge',
       ctaLibrary: 'Knowledge Library',
       ctaWorkbench: 'Prompt Builder',
@@ -541,6 +544,7 @@ export const TRANSLATIONS: Record<AppLanguage, UiTranslations> = {
         'Découvrez l’écosystème Microsoft 365 Copilot – des fonctions déjà disponibles aux nouveautés en cours de déploiement. Comparez, testez vos connaissances et créez de meilleurs prompts.',
       ctaFinder: 'Trouver un outil',
       ctaCompare: 'Comparer les fonctions',
+      ctaPaths: 'Parcours de rôle',
       ctaQuiz: 'Tester mes connaissances',
       ctaLibrary: 'Bibliothèque',
       ctaWorkbench: 'Atelier Prompt',

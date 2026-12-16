@@ -77,4 +77,28 @@ describe('App Integration', () => {
       screen.getByRole('heading', { name: /Analyst Agent \(oder Copilot in Excel\)/i })
     ).toBeInTheDocument();
   });
+
+  it('startet aus dem Rollenpfad ein Rollen-Quiz', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(
+      screen.getByRole('button', { name: /Rollen-Quiz starten/ })
+    );
+
+    expect(screen.getByText('Rollen-Quiz · 5 Fragen')).toBeInTheDocument();
+  });
+
+  it('öffnet aus dem Rollenpfad eine Prompt-Vorlage im Baukasten', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(
+      screen.getByRole('button', { name: 'Meeting-Zusammenfassung' })
+    );
+
+    expect(document.querySelector('pre')?.textContent).toContain(
+      'Wöchentliches Projektmeeting'
+    );
+  });
 });

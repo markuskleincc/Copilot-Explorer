@@ -4,20 +4,35 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
+  ClipboardCheck,
   Clock,
   Copy,
   ExternalLink,
   GraduationCap,
   Info,
   RotateCcw,
+  ShieldCheck,
   Sparkles,
+  Timer,
+  Trash2,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { trackEvent } from './ClarityAnalytics';
 import { LAB_MODULES } from '../data/labs';
 import { PRACTICE_RECIPES } from '../data/recipes';
 import { useLanguage } from '../i18n/LanguageContext';
-import type { LabModule, RecipeRole } from '../types/domain';
+import {
+  deriveExperimentStatus,
+  parseMinutes,
+  practiceExperimentStore,
+} from '../logic/practiceTestStore';
+import type {
+  DataClassChoice,
+  ExperimentDataClass,
+  ExperimentStatus,
+  PracticeExperiment,
+} from '../logic/practiceTestStore';
+import type { LabModule, PracticeRecipe, RecipeRole } from '../types/domain';
 
 const RECIPE_ROLES: (RecipeRole | 'Alle Rollen')[] = [
   'Alle Rollen',
@@ -27,7 +42,95 @@ const RECIPE_ROLES: (RecipeRole | 'Alle Rollen')[] = [
   'HR & People',
   'IT-Admin & Support',
   'Software Engineering',
+  'Finance & Controlling',
+  'Marketing & Kommunikation',
 ];
+
+const DATA_CLASS_OPTIONS: {
+  value: DataClassChoice;
+  label: string;
+  description: string;
+}[] = [
+  {
+    value: 'test',
+    label: 'Test- / Beispieldaten',
+    description:
+      'Fiktive oder öffentlich freigegebene Daten. Für den ersten Lauf empfohlen.',
+  },
+  {
+    value: 'internal',
+    label: 'Freigegebene interne Daten',
+    description:
+      'Nur mit Freigabe der Organisation und ohne personenbezogene, vertrauliche oder geheime Anteile.',
+  },
+  {
+    value: 'restricted',
+    label: 'Vertraulich, personenbezogen oder geheim',
+    description: 'Diese Datenklasse sperrt den Prompt. Nicht kopieren.',
+  },
+];
+
+interface ExperimentDraft {
+  beforeMinutes: string;
+  afterMinutes: string;
+  criterionMet: boolean;
+  verificationDone: boolean;
+  followUpDone: boolean;
+}
+
+const EMPTY_EXPERIMENT_DRAFT: ExperimentDraft = {
+  beforeMinutes: '',
+  afterMinutes: '',
+  criterionMet: false,
+  verificationDone: false,
+  followUpDone: false,
+};
+
+const STATUS_LABELS: Record<ExperimentStatus, string> = {
+  proven: 'Belegt',
+  'needs-work': 'Nachbessern',
+};
+
+function isAllowedDataClass(
+  value: DataClassChoice | undefined
+): value is ExperimentDataClass {
+  return value === 'test' || value === 'internal';
+}
+
+function formatMinutes(value: number): string {
+  return value.toLocaleString('de-DE', { maximumFractionDigits: 1 });
+}
+
+function formatTimeDelta(
+  before: number | null,
+  after: number | null
+): string | null {
+  if (before === null || after === null) {
+    return null;
+  }
+  const difference = before - after;
+  if (difference > 0) {
+    return `${formatMinutes(difference)} Min. schneller als vorher`;
+  }
+  if (difference < 0) {
+    return `${formatMinutes(Math.abs(difference))} Min. langsamer als vorher`;
+  }
+  return 'Gleich schnell wie vorher';
+}
+
+function formatRecordedAt(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) {
+    return iso;
+  }
+  return date.toLocaleString('de-DE', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
 
 interface LabViewProps {
   initialLabId?: string | null;
@@ -53,7 +156,15 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
     Record<string, string[]>
   >({});
   const [copiedRecipeId, setCopiedRecipeId] = useState<string | null>(null);
-  const [doneRecipes, setDoneRecipes] = useState<Record<string, boolean>>({});
+  const [dataClassByRecipe, setDataClassByRecipe] = useState<
+    Record<string, DataClassChoice | undefined>
+  >({});
+  const [draftsByRecipe, setDraftsByRecipe] = useState<
+    Record<string, ExperimentDraft>
+  >({});
+  const [experiments, setExperiments] = useState<
+    Record<string, PracticeExperiment>
+  >(() => practiceExperimentStore.readAll());
   const [roleFilter, setRoleFilter] = useState<RecipeRole | 'Alle Rollen'>(
     'Alle Rollen'
   );
@@ -146,11 +257,88 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
     }
   };
 
-  const toggleRecipeDone = (recipeId: string) => {
-    setDoneRecipes((prev) => ({ ...prev, [recipeId]: !prev[recipeId] }));
+  const getDraft = (recipeId: string): ExperimentDraft => {
+    const draft = draftsByRecipe[recipeId];
+    if (draft) {
+      return draft;
+    }
+    const saved = experiments[recipeId];
+    if (saved) {
+      return {
+        beforeMinutes:
+          saved.beforeMinutes === null ? '' : String(saved.beforeMinutes),
+        afterMinutes:
+          saved.afterMinutes === null ? '' : String(saved.afterMinutes),
+        criterionMet: saved.criterionMet,
+        verificationDone: saved.verificationDone,
+        followUpDone: saved.followUpDone,
+      };
+    }
+    return EMPTY_EXPERIMENT_DRAFT;
   };
 
-  const doneCount = Object.values(doneRecipes).filter(Boolean).length;
+  const updateDraft = (recipeId: string, patch: Partial<ExperimentDraft>) => {
+    setDraftsByRecipe((prev) => ({
+      ...prev,
+      [recipeId]: { ...getDraft(recipeId), ...patch },
+    }));
+  };
+
+  const handleDataClassChange = (
+    recipeId: string,
+    value: DataClassChoice
+  ) => {
+    setDataClassByRecipe((prev) => ({ ...prev, [recipeId]: value }));
+    if (value === 'restricted') {
+      trackEvent('practice_data_gate_blocked', { recipeId });
+    } else {
+      trackEvent('practice_data_gate_passed', { recipeId, dataClass: value });
+    }
+  };
+
+  const saveExperiment = (recipe: PracticeRecipe) => {
+    const dataClass = dataClassByRecipe[recipe.id];
+    if (!isAllowedDataClass(dataClass)) {
+      return;
+    }
+    const draft = getDraft(recipe.id);
+    const record: PracticeExperiment = {
+      recipeId: recipe.id,
+      recordedAt: new Date().toISOString(),
+      dataClass,
+      beforeMinutes: parseMinutes(draft.beforeMinutes),
+      afterMinutes: parseMinutes(draft.afterMinutes),
+      criterionMet: draft.criterionMet,
+      verificationDone: draft.verificationDone,
+      followUpDone: draft.followUpDone,
+      status: deriveExperimentStatus(draft),
+    };
+    setExperiments(practiceExperimentStore.save(record));
+    trackEvent('practice_experiment_saved', {
+      recipeId: recipe.id,
+      status: record.status,
+      dataClass,
+    });
+  };
+
+  const removeExperiment = (recipeId: string) => {
+    setExperiments(practiceExperimentStore.remove(recipeId));
+    setDraftsByRecipe((prev) => {
+      if (!(recipeId in prev)) {
+        return prev;
+      }
+      const next = { ...prev };
+      delete next[recipeId];
+      return next;
+    });
+    trackEvent('practice_experiment_removed', { recipeId });
+  };
+
+  const experimentList = Object.values(experiments);
+  const provenCount = experimentList.filter(
+    (entry) => entry.status === 'proven'
+  ).length;
+  const needsWorkCount = experimentList.length - provenCount;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -206,11 +394,12 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white p-4 text-sm">
             <span className="font-semibold text-[#10243D]">
-              Dein Mitmach-Fortschritt in dieser Sitzung: {doneCount} von{' '}
-              {PRACTICE_RECIPES.length} Rezepten ausprobiert
+              Belegte Praxistests in diesem Browser: {provenCount} von{' '}
+              {PRACTICE_RECIPES.length}
+              {needsWorkCount > 0 ? ` · ${needsWorkCount} mit Nachbesserungsbedarf` : ''}
             </span>
             <span className="text-xs text-[#5E6B78]">
-              Tipp: Rolle wählen, Prompt kopieren, direkt in Copilot einfügen und danach abhaken.
+              Ablauf: Datencheck wählen, Prompt kopieren, Ergebnis prüfen und mit Erfolgskriterium, Prüfschritt und Folgeaktion protokollieren. Protokolle bleiben lokal (ohne Prompt-Inhalt).
             </span>
           </div>
 
@@ -255,18 +444,28 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
 
           <div className="grid gap-6 lg:grid-cols-2">
             {visibleRecipes.map((recipe) => {
-              const isDone = Boolean(doneRecipes[recipe.id]);
+              const experiment = experiments[recipe.id];
+              const isProven = experiment?.status === 'proven';
+              const dataClass = dataClassByRecipe[recipe.id];
+              const promptUnlocked = isAllowedDataClass(dataClass);
               const isCopied = copiedRecipeId === recipe.id;
               const isFocused = focusedRecipeId === recipe.id;
+              const draft = getDraft(recipe.id);
+              const timeDelta = formatTimeDelta(
+                parseMinutes(draft.beforeMinutes),
+                parseMinutes(draft.afterMinutes)
+              );
               return (
                 <article
                   key={recipe.id}
                   className={`flex flex-col justify-between rounded-2xl border bg-white p-6 shadow-xs transition ${
                     isFocused
                       ? 'border-[#FF7900] ring-2 ring-[#FF7900]/40'
-                      : isDone
+                      : isProven
                         ? 'border-emerald-400'
-                        : 'border-slate-200'
+                        : experiment
+                          ? 'border-amber-300'
+                          : 'border-slate-200'
                   }`}
                 >
                   <div>
@@ -277,8 +476,11 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
                             {recipe.role}
                           </span>
                         )}
-                        <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-emerald-800">
-                          {recipe.timeSavedLabel}
+                        <span
+                          title="Unverbindlicher Erfahrungswert, kein Messergebnis."
+                          className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-emerald-800"
+                        >
+                          Erfahrungswert (nicht gemessen): {recipe.timeSavedEstimate}
                         </span>
                       </div>
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -290,6 +492,17 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
                         <span className="rounded-full bg-[#F4F6F8] px-2.5 py-0.5 text-[#183B61]">
                           {recipe.toolName}
                         </span>
+                        {experiment && (
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 ${
+                              isProven
+                                ? 'bg-emerald-700 text-white'
+                                : 'bg-amber-400 text-[#10243D]'
+                            }`}
+                          >
+                            Praxistest: {STATUS_LABELS[experiment.status]}
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -380,35 +593,278 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
                       </div>
                     )}
 
-                    <div className="mt-4 rounded-xl border border-slate-200 bg-[#10243D] p-4 text-white">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF7900]">
-                          1-Klick-Prompt
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            handleCopyRecipePrompt(recipe.id, recipe.copyPrompt)
-                          }
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF7900] px-3 py-1 text-xs font-bold text-[#10243D] hover:bg-[#e56d00]"
+                    <div className="mt-4 rounded-xl border border-[#183B61]/25 bg-[#183B61]/[0.04] p-3.5 text-xs">
+                      <h3 className="flex items-center gap-1.5 font-bold uppercase tracking-wide text-[#10243D]">
+                        <ShieldCheck
+                          className="h-4 w-4 text-[#183B61]"
+                          aria-hidden="true"
+                        />
+                        Datencheck vor dem Prompt
+                      </h3>
+                      <fieldset className="mt-2">
+                        <legend className="sr-only">
+                          Datenklasse für {recipe.title}
+                        </legend>
+                        <div className="space-y-1.5">
+                          {DATA_CLASS_OPTIONS.map((option) => (
+                            <label
+                              key={option.value}
+                              className={`flex cursor-pointer items-start gap-2 rounded-lg border px-3 py-2 transition ${
+                                dataClass === option.value
+                                  ? 'border-[#10243D] bg-white'
+                                  : 'border-slate-200 bg-white/60 hover:border-[#183B61]/40'
+                              }`}
+                            >
+                              <input
+                                type="radio"
+                                name={`data-class-${recipe.id}`}
+                                value={option.value}
+                                checked={dataClass === option.value}
+                                onChange={() =>
+                                  handleDataClassChange(recipe.id, option.value)
+                                }
+                                className="mt-0.5 accent-[#10243D]"
+                              />
+                              <span>
+                                <span className="block font-semibold text-[#10243D]">
+                                  {option.label}
+                                </span>
+                                <span className="block text-[11px] leading-relaxed text-[#5E6B78]">
+                                  {option.description}
+                                </span>
+                              </span>
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+                      {dataClass === 'restricted' && (
+                        <p
+                          role="alert"
+                          className="mt-2 rounded-lg border border-red-200 bg-red-50 p-2.5 leading-relaxed text-red-900"
                         >
-                          {isCopied ? (
-                            <>
-                              <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>Kopiert!</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>Prompt kopieren</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-                      <p className="mt-2 text-xs leading-relaxed text-slate-100">
-                        {recipe.copyPrompt}
-                      </p>
+                          Prompt gesperrt. Anonymisiere die Daten, nutze Testdaten
+                          oder einen Test-Tenant oder kläre die Freigabe mit
+                          Datenschutz und Compliance – erst dann wieder eine
+                          erlaubte Datenklasse wählen.
+                        </p>
+                      )}
                     </div>
+
+                    {promptUnlocked ? (
+                      <>
+                        <div className="mt-4 rounded-xl border border-slate-200 bg-[#10243D] p-4 text-white">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF7900]">
+                              1-Klick-Prompt
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleCopyRecipePrompt(recipe.id, recipe.copyPrompt)
+                              }
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF7900] px-3 py-1 text-xs font-bold text-[#10243D] hover:bg-[#e56d00]"
+                            >
+                              {isCopied ? (
+                                <>
+                                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                                  <span>Kopiert!</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                                  <span>Prompt kopieren</span>
+                                </>
+                              )}
+                            </button>
+                          </div>
+                          <p className="mt-2 text-xs leading-relaxed text-slate-100">
+                            {recipe.copyPrompt}
+                          </p>
+                        </div>
+
+                        <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/40 p-3.5 text-xs">
+                          <h3 className="flex items-center gap-1.5 font-bold uppercase tracking-wide text-[#10243D]">
+                            <ClipboardCheck
+                              className="h-4 w-4 text-emerald-800"
+                              aria-hidden="true"
+                            />
+                            Praxistest belegen
+                          </h3>
+                          <dl className="mt-2 space-y-2">
+                            <div>
+                              <dt className="font-bold text-[#10243D]">
+                                Erfolgskriterium
+                              </dt>
+                              <dd className="mt-0.5 leading-relaxed text-[#172B45]">
+                                {recipe.successCriterion}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt className="font-bold text-[#10243D]">Prüfschritt</dt>
+                              <dd className="mt-0.5 leading-relaxed text-[#172B45]">
+                                {recipe.verificationStep}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt className="font-bold text-[#10243D]">Folgeaktion</dt>
+                              <dd className="mt-0.5 leading-relaxed text-[#172B45]">
+                                {recipe.followUpAction}
+                              </dd>
+                            </div>
+                          </dl>
+
+                          <div className="mt-3 grid grid-cols-2 gap-2">
+                            <label className="font-semibold text-[#10243D]">
+                              Zeit vorher (Min.)
+                              <input
+                                type="number"
+                                min="0"
+                                step="1"
+                                value={draft.beforeMinutes}
+                                onChange={(event) =>
+                                  updateDraft(recipe.id, {
+                                    beforeMinutes: event.target.value,
+                                  })
+                                }
+                                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-[#172B45]"
+                              />
+                            </label>
+                            <label className="font-semibold text-[#10243D]">
+                              Zeit danach (Min.)
+                              <input
+                                type="number"
+                                min="0"
+                                step="1"
+                                value={draft.afterMinutes}
+                                onChange={(event) =>
+                                  updateDraft(recipe.id, {
+                                    afterMinutes: event.target.value,
+                                  })
+                                }
+                                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-[#172B45]"
+                              />
+                            </label>
+                          </div>
+
+                          <div className="mt-3 space-y-1.5">
+                            <label className="flex items-start gap-2">
+                              <input
+                                type="checkbox"
+                                checked={draft.criterionMet}
+                                onChange={(event) =>
+                                  updateDraft(recipe.id, {
+                                    criterionMet: event.target.checked,
+                                  })
+                                }
+                                className="mt-0.5 accent-emerald-700"
+                              />
+                              <span>Erfolgskriterium erfüllt</span>
+                            </label>
+                            <label className="flex items-start gap-2">
+                              <input
+                                type="checkbox"
+                                checked={draft.verificationDone}
+                                onChange={(event) =>
+                                  updateDraft(recipe.id, {
+                                    verificationDone: event.target.checked,
+                                  })
+                                }
+                                className="mt-0.5 accent-emerald-700"
+                              />
+                              <span>Prüfschritt durchgeführt</span>
+                            </label>
+                            <label className="flex items-start gap-2">
+                              <input
+                                type="checkbox"
+                                checked={draft.followUpDone}
+                                onChange={(event) =>
+                                  updateDraft(recipe.id, {
+                                    followUpDone: event.target.checked,
+                                  })
+                                }
+                                className="mt-0.5 accent-emerald-700"
+                              />
+                              <span>Folgeaktion ausgeführt</span>
+                            </label>
+                          </div>
+
+                          {timeDelta && (
+                            <p className="mt-2 font-semibold text-[#10243D]">
+                              Gemessen: {timeDelta}
+                            </p>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() => saveExperiment(recipe)}
+                            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#10243D] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#183B61]"
+                          >
+                            <Timer className="h-4 w-4" aria-hidden="true" />
+                            <span>Praxistest protokollieren</span>
+                          </button>
+
+                          {experiment && (
+                            <div
+                              className={`mt-3 rounded-lg border p-3 ${
+                                isProven
+                                  ? 'border-emerald-300 bg-white'
+                                  : 'border-amber-300 bg-amber-50'
+                              }`}
+                            >
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="font-bold text-[#10243D]">
+                                  Protokoll: {STATUS_LABELS[experiment.status]}
+                                </span>
+                                <span className="text-[11px] text-[#5E6B78]">
+                                  {formatRecordedAt(experiment.recordedAt)}
+                                </span>
+                              </div>
+                              <p className="mt-1 leading-relaxed text-[#172B45]">
+                                Datenklasse:{' '}
+                                {experiment.dataClass === 'test'
+                                  ? 'Test- / Beispieldaten'
+                                  : 'Freigegebene interne Daten'}{' '}
+                                · Erfolgskriterium{' '}
+                                {experiment.criterionMet ? 'erfüllt' : 'nicht erfüllt'}{' '}
+                                · Prüfschritt{' '}
+                                {experiment.verificationDone ? 'erledigt' : 'offen'} ·
+                                Folgeaktion{' '}
+                                {experiment.followUpDone ? 'erledigt' : 'offen'}
+                              </p>
+                              {formatTimeDelta(
+                                experiment.beforeMinutes,
+                                experiment.afterMinutes
+                              ) && (
+                                <p className="mt-1 font-semibold text-[#10243D]">
+                                  Gemessen:{' '}
+                                  {formatTimeDelta(
+                                    experiment.beforeMinutes,
+                                    experiment.afterMinutes
+                                  )}
+                                </p>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => removeExperiment(recipe.id)}
+                                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#10243D] hover:bg-slate-50"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                                <span>Protokoll entfernen</span>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      </>
+                    ) : (
+                      <div className="mt-4 rounded-xl border border-dashed border-[#183B61]/30 bg-[#F4F6F8] p-4 text-xs text-[#5E6B78]">
+                        <p className="font-bold text-[#10243D]">Prompt gesperrt</p>
+                        <p className="mt-1">
+                          {dataClass === 'restricted'
+                            ? 'Diese Datenklasse darf nicht in Copilot eingegeben werden. Der Prompt bleibt ausgeblendet.'
+                            : 'Wähle zuerst oben eine erlaubte Datenklasse. Erst danach wird der Prompt angezeigt und der Kopierbutton aktiv.'}
+                        </p>
+                      </div>
+                    )}
 
                     {recipe.learnUrl && (
                       <a
@@ -424,21 +880,6 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
                     )}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => toggleRecipeDone(recipe.id)}
-                    aria-pressed={isDone}
-                    className={`mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
-                      isDone
-                        ? 'bg-emerald-700 text-white'
-                        : 'border border-slate-300 bg-[#F4F6F8] text-[#10243D] hover:bg-slate-200'
-                    }`}
-                  >
-                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                    <span>
-                      {isDone ? 'Ausprobiert & abgehakt' : 'Als ausprobiert abhaken'}
-                    </span>
-                  </button>
                 </article>
               );
             })}

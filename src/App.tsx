@@ -27,6 +27,10 @@ function AppShell() {
   const [selectedLibraryModuleId, setSelectedLibraryModuleId] = useState<string | null>(
     null
   );
+  const [selectedQuizQuestionIds, setSelectedQuizQuestionIds] = useState<
+    string[] | null
+  >(null);
+  const [selectedPresetId, setSelectedPresetId] = useState<string | null>(null);
   const [selectedComparisonTools, setSelectedComparisonTools] = useState<
     CatalogToolId[] | null
   >(null);
@@ -59,6 +63,12 @@ function AppShell() {
     if (section === 'finder') {
       setSelectedFinderTask(null);
     }
+    if (section === 'workbench') {
+      setSelectedPresetId(null);
+    }
+    if (section === 'quiz') {
+      setSelectedQuizQuestionIds(null);
+    }
     setActiveSection(section);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -79,6 +89,18 @@ function AppShell() {
     setSelectedLabId(null);
     setSelectedRecipeId(recipeId);
     setActiveSection('labs');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleStartRoleQuiz = (questionIds: string[]) => {
+    setSelectedQuizQuestionIds(questionIds);
+    setActiveSection('quiz');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenPreset = (presetId: string) => {
+    setSelectedPresetId(presetId);
+    setActiveSection('workbench');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -115,6 +137,9 @@ function AppShell() {
             onOpenLibraryModule={handleOpenLibraryModule}
             onStartFinderTask={handleStartFinderTask}
             onOpenRecipe={handleOpenRecipe}
+            onOpenLab={handleOpenLab}
+            onStartRoleQuiz={handleStartRoleQuiz}
+            onOpenPreset={handleOpenPreset}
           />
         )}
         {activeSection === 'finder' && (
@@ -135,7 +160,12 @@ function AppShell() {
         {activeSection === 'library' && (
           <LibraryView initialModuleId={selectedLibraryModuleId} />
         )}
-        {activeSection === 'workbench' && <PromptWorkbench />}
+        {activeSection === 'workbench' && (
+          <PromptWorkbench
+            key={selectedPresetId ?? 'default'}
+            initialPresetId={selectedPresetId}
+          />
+        )}
         {activeSection === 'labs' && (
           <LabView
             initialLabId={selectedLabId}
@@ -144,8 +174,10 @@ function AppShell() {
         )}
         {activeSection === 'quiz' && (
           <QuizView
+            key={selectedQuizQuestionIds?.join(',') ?? 'all'}
             onOpenLab={handleOpenLab}
             onOpenLibraryModule={handleOpenLibraryModule}
+            initialQuestionIds={selectedQuizQuestionIds}
           />
         )}
         {activeSection === 'governance' && (

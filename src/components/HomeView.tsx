@@ -17,6 +17,7 @@ import {
   Mail,
   MessageSquareMore,
   RefreshCw,
+  Route,
   Search,
   SearchCheck,
   Sparkles,
@@ -29,6 +30,7 @@ import { KNOWLEDGE_MODULES } from '../data/knowledgeLibrary';
 import { PRODUCTS } from '../data/products';
 import { DAILY_IMPULSES } from '../data/promptBuilder';
 import { PRACTICE_RECIPES } from '../data/recipes';
+import { QUIZ_QUESTIONS } from '../data/quiz';
 import { useLanguage } from '../i18n/LanguageContext';
 import type {
   AppSection,
@@ -39,6 +41,7 @@ import type {
 } from '../types/domain';
 import { trackEvent } from './ClarityAnalytics';
 import { ProductDetailModal } from './ProductDetailModal';
+import { RolePathExplorer } from './RolePathExplorer';
 
 interface HomeViewProps {
   onNavigate: (section: AppSection) => void;
@@ -46,6 +49,9 @@ interface HomeViewProps {
   onOpenLibraryModule: (moduleId: string) => void;
   onStartFinderTask?: (task: FinderTask) => void;
   onOpenRecipe?: (recipeId: string) => void;
+  onOpenLab?: (labId: string) => void;
+  onStartRoleQuiz?: (questionIds: string[]) => void;
+  onOpenPreset?: (presetId: string) => void;
 }
 
 const PROBLEM_ENTRY_CARDS: {
@@ -122,7 +128,7 @@ const LEARNING_PATH = [
   {
     step: '3. Verstehen',
     title: 'Wissen testen',
-    desc: 'Zufällige 10er-Runden aus 80 Fragen mit gemischten Antworten und direktem Feedback.',
+    desc: `Zufällige 10er-Runden aus ${QUIZ_QUESTIONS.length} Fragen mit gemischten Antworten und direktem Feedback.`,
     target: 'quiz' as AppSection,
   },
   {
@@ -139,6 +145,9 @@ export function HomeView({
   onOpenLibraryModule,
   onStartFinderTask,
   onOpenRecipe,
+  onOpenLab,
+  onStartRoleQuiz,
+  onOpenPreset,
 }: HomeViewProps) {
   const { t } = useLanguage();
   const [selectedProduct, setSelectedProduct] = useState<ProductInfo | null>(null);
@@ -211,6 +220,18 @@ export function HomeView({
               >
                 <GitCompare className="h-4 w-4" aria-hidden="true" />
                 <span>{t.hero.ctaCompare}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  document
+                    .getElementById('role-paths')
+                    ?.scrollIntoView({ behavior: 'smooth' })
+                }
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+              >
+                <Route className="h-4 w-4" aria-hidden="true" />
+                <span>{t.hero.ctaPaths}</span>
               </button>
             </div>
 
@@ -360,6 +381,16 @@ export function HomeView({
         </div>
       </section>
 
+      {/* Rollenpfade */}
+      {onOpenRecipe && onOpenLab && onStartRoleQuiz && onOpenPreset && (
+        <RolePathExplorer
+          onOpenRecipe={onOpenRecipe}
+          onOpenLab={onOpenLab}
+          onStartQuiz={onStartRoleQuiz}
+          onOpenPreset={onOpenPreset}
+        />
+      )}
+
       {/* Erweiterte Werkzeuglandschaft */}
       <section aria-labelledby="products-heading" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -485,8 +516,11 @@ export function HomeView({
             >
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs font-semibold">
-                  <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-emerald-800 border border-emerald-200">
-                    {recipe.timeSavedLabel}
+                  <span
+                    title="Unverbindlicher Erfahrungswert, kein Messergebnis."
+                    className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-emerald-800 border border-emerald-200"
+                  >
+                    Erfahrungswert (nicht gemessen): {recipe.timeSavedEstimate}
                   </span>
                   <span className="text-[#183B61]">{recipe.difficulty}</span>
                 </div>

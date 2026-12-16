@@ -21,6 +21,7 @@ import type { QuizQuestion } from '../types/domain';
 interface QuizViewProps {
   onOpenLab: (labId: string) => void;
   onOpenLibraryModule?: (moduleId: string) => void;
+  initialQuestionIds?: string[] | null;
 }
 
 const SESSION_SIZE = 10;
@@ -47,10 +48,23 @@ const ALL_QUIZ_QUESTIONS: QuizQuestion[] = [
   ...LIBRARY_QUIZ_QUESTIONS,
 ];
 
-export function QuizView({ onOpenLab, onOpenLibraryModule }: QuizViewProps) {
+export function QuizView({
+  onOpenLab,
+  onOpenLibraryModule,
+  initialQuestionIds,
+}: QuizViewProps) {
   const { t } = useLanguage();
+  const rolePathPool = initialQuestionIds
+    ? initialQuestionIds.flatMap((id) => {
+        const match = ALL_QUIZ_QUESTIONS.find((question) => question.id === id);
+        return match ? [match] : [];
+      })
+    : [];
+  const hasRolePathQuiz = rolePathPool.length > 0;
+  const activePool = hasRolePathQuiz ? rolePathPool : ALL_QUIZ_QUESTIONS;
+  const activeSessionSize = hasRolePathQuiz ? rolePathPool.length : SESSION_SIZE;
   const [sessionQuestions, setSessionQuestions] = useState<QuizQuestion[]>(() =>
-    createQuizSession(ALL_QUIZ_QUESTIONS, SESSION_SIZE)
+    createQuizSession(activePool, activeSessionSize)
   );
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswersMap>({});
@@ -91,7 +105,7 @@ export function QuizView({ onOpenLab, onOpenLibraryModule }: QuizViewProps) {
   };
 
   const handleRestart = () => {
-    setSessionQuestions(createQuizSession(ALL_QUIZ_QUESTIONS, SESSION_SIZE));
+    setSessionQuestions(createQuizSession(activePool, activeSessionSize));
     setCurrentIdx(0);
     setAnswers({});
     setSubmittedIds({});
@@ -208,7 +222,9 @@ export function QuizView({ onOpenLab, onOpenLibraryModule }: QuizViewProps) {
               className="inline-flex items-center gap-2 rounded-xl bg-[#FF7900] px-5 py-2.5 text-sm font-bold text-[#10243D] hover:bg-[#e56d00]"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              <span>Neue Zufallsrunde starten</span>
+              <span>
+                {hasRolePathQuiz ? 'Rollen-Quiz neu starten' : 'Neue Zufallsrunde starten'}
+              </span>
             </button>
           </div>
         </div>
@@ -220,7 +236,9 @@ export function QuizView({ onOpenLab, onOpenLibraryModule }: QuizViewProps) {
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-6">
         <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
-          {t.quiz.eyebrow} · {t.quiz.randomRound} ({sessionQuestions.length} {t.quiz.ofWord} {ALL_QUIZ_QUESTIONS.length} {t.quiz.questionsWord})
+          {hasRolePathQuiz
+            ? `Rollen-Quiz · ${sessionQuestions.length} Fragen`
+            : `${t.quiz.eyebrow} · ${t.quiz.randomRound} (${sessionQuestions.length} ${t.quiz.ofWord} ${ALL_QUIZ_QUESTIONS.length} ${t.quiz.questionsWord})`}
         </p>
         <h1 className="mt-1 text-3xl font-extrabold text-[#10243D]">
           {t.quiz.heading}

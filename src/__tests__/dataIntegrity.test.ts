@@ -6,6 +6,13 @@ import { PRODUCTS } from '../data/products';
 import { QUIZ_QUESTIONS } from '../data/quiz';
 import { PRACTICE_RECIPES } from '../data/recipes';
 import { SOURCE_MAP, SOURCES } from '../data/sources';
+import {
+  WORKBENCH_AUDIENCES,
+  WORKBENCH_FORMATS,
+  WORKBENCH_GOALS,
+  WORKBENCH_GUARDS,
+  WORKBENCH_PRESETS,
+} from '../data/promptBuilder';
 
 describe('dataIntegrity', () => {
   it('hat mindestens 10 Quizfragen, 5 Lernmodule und 14 Vergleichskriterien', () => {
@@ -74,6 +81,66 @@ describe('dataIntegrity', () => {
     }
     for (const recipe of PRACTICE_RECIPES) {
       expect(recipe.learnUrl?.startsWith('https://learn.microsoft.com/')).toBe(true);
+    }
+  });
+
+  it('gibt jedem Praxis-Rezept Erfolgskriterium, Prüfschritt und Folgeaktion', () => {
+    expect(PRACTICE_RECIPES.length).toBeGreaterThan(0);
+    for (const recipe of PRACTICE_RECIPES) {
+      expect(recipe.timeSavedEstimate.trim().length).toBeGreaterThan(0);
+      expect(recipe.successCriterion.trim().length).toBeGreaterThan(20);
+      expect(recipe.verificationStep.trim().length).toBeGreaterThan(20);
+      expect(recipe.followUpAction.trim().length).toBeGreaterThan(20);
+    }
+  });
+
+  it('gibt jeder der neuen Rollen eigene Praxis-Rezepte', () => {
+    expect(
+      PRACTICE_RECIPES.filter((recipe) => recipe.role === 'Finance & Controlling').length
+    ).toBeGreaterThanOrEqual(3);
+    expect(
+      PRACTICE_RECIPES.filter(
+        (recipe) => recipe.role === 'Marketing & Kommunikation'
+      ).length
+    ).toBeGreaterThanOrEqual(3);
+  });
+
+  it('hat eindeutige IDs und gültige Verweise für Quiz, Lernmodule und Prompt-Vorlagen', () => {
+    const quizIds = QUIZ_QUESTIONS.map((question) => question.id);
+    expect(new Set(quizIds).size).toBe(quizIds.length);
+
+    const labIds = new Set(LAB_MODULES.map((lab) => lab.id));
+    for (const question of QUIZ_QUESTIONS) {
+      expect(labIds.has(question.recommendedLabId)).toBe(true);
+      expect(question.correctOptionIds.length).toBeGreaterThan(0);
+      for (const optionId of question.correctOptionIds) {
+        expect(question.options.some((option) => option.id === optionId)).toBe(true);
+      }
+    }
+
+    for (const collection of [
+      WORKBENCH_GOALS,
+      WORKBENCH_AUDIENCES,
+      WORKBENCH_FORMATS,
+      WORKBENCH_GUARDS,
+      WORKBENCH_PRESETS,
+    ]) {
+      const ids = collection.map((entry) => entry.id);
+      expect(new Set(ids).size).toBe(ids.length);
+    }
+
+    const goalIds = new Set(WORKBENCH_GOALS.map((entry) => entry.id));
+    const audienceIds = new Set(WORKBENCH_AUDIENCES.map((entry) => entry.id));
+    const formatIds = new Set(WORKBENCH_FORMATS.map((entry) => entry.id));
+    const guardIds = new Set(WORKBENCH_GUARDS.map((entry) => entry.id));
+
+    for (const preset of WORKBENCH_PRESETS) {
+      expect(goalIds.has(preset.goalId)).toBe(true);
+      expect(audienceIds.has(preset.audienceId)).toBe(true);
+      expect(formatIds.has(preset.formatId)).toBe(true);
+      for (const guardId of preset.guards) {
+        expect(guardIds.has(guardId)).toBe(true);
+      }
     }
   });
 });

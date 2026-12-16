@@ -8,8 +8,14 @@ export const PRACTICE_RECIPES: PracticeRecipe[] = [
     toolName: 'Teams Transkript + Copilot Chat',
     role: 'Büro & Assistenz',
     licenseTier: 'M365 Copilot Lizenz',
-    timeSavedLabel: 'Spart ~25 Min. pro Meeting',
+    timeSavedEstimate: '~25 Min. pro Meeting',
     difficulty: 'Sofort-Start',
+    successCriterion:
+      'Alle bestätigten Entscheidungen und Aufgaben stehen mit Zeitstempel im Ergebnis; Ideen sind davon getrennt; keine erfundenen Fristen oder Zuständigkeiten.',
+    verificationStep:
+      'Mindestens fünf Aussagen (zwei Entscheidungen, zwei Aufgaben, ein offener Punkt) im Originaltranskript prüfen: Zeitstempel und Namen müssen stimmen.',
+    followUpAction:
+      'Bestätigte Aufgaben mit Verantwortlichen in Planner oder To Do anlegen und im Team verlinken.',
     situation:
       'Du kommst aus einem langen Regeltermin und brauchst sofort eine saubere Übersicht: Was wurde wirklich beschlossen und was war nur Brainstorming?',
     beforeExample:
@@ -59,8 +65,14 @@ export const PRACTICE_RECIPES: PracticeRecipe[] = [
     toolName: 'Copilot in Outlook / Copilot Chat',
     role: 'Büro & Assistenz',
     licenseTier: 'M365 Copilot Lizenz',
-    timeSavedLabel: 'Spart ~15 Min. pro Vorgang',
+    timeSavedEstimate: '~15 Min. pro Vorgang',
     difficulty: 'Sofort-Start',
+    successCriterion:
+      'Kernaussage in höchstens zwei Sätzen, klare Trennung in entschieden und offen, ein konkreter Entscheidungsbedarf; jede Aussage stammt aus dem Mailverlauf.',
+    verificationStep:
+      'Entscheidung, Betrag und Termin im Original-Thread nachlesen; mindestens zwei Aussagen wörtlich abgleichen.',
+    followUpAction:
+      'Vierzeilige Entscheidungsvorlage als Antwortentwurf an die zuständige Person senden.',
     situation:
       'Eine Mail-Kette mit 18 Antworten landet bei dir – du musst in 2 Minuten verstehen, wo das Problem liegt und welche Entscheidung jetzt nötig ist.',
     beforeExample:
@@ -106,8 +118,14 @@ Es geht um die Anbieterauswahl (A vs. B) für den Q2-Workshop inkl. zwingend ben
     toolName: 'Copilot Chat (Work IQ) / Outlook',
     role: 'Büro & Assistenz',
     licenseTier: 'M365 Copilot Lizenz',
-    timeSavedLabel: 'Spart ~20 Min. Wochenplanung',
+    timeSavedEstimate: '~20 Min. Wochenplanung',
     difficulty: 'Sofort-Start',
+    successCriterion:
+      'Jede gelistete Zusage hat Empfänger, Thema und Fundstelle; fehlende Fristen sind als offen markiert und nicht erfunden.',
+    verificationStep:
+      'Drei genannte Links öffnen und die Zusage im Original wörtlich abgleichen.',
+    followUpAction:
+      'Offene Zusagen mit Termin in To Do oder Planner anlegen; unklare Fristen beim Empfänger nachfragen.',
     situation:
       'Freitagnachmittag oder Montagmorgen: Du willst sicherstellen, dass keine Zusage aus E-Mails oder Teams-Chats der letzten Woche untergeht.',
     beforeExample:
@@ -147,8 +165,14 @@ Es geht um die Anbieterauswahl (A vs. B) für den Q2-Workshop inkl. zwingend ben
     toolName: 'Copilot in Excel / Analyst Agent',
     role: 'Büro & Assistenz',
     licenseTier: 'M365 Copilot Lizenz',
-    timeSavedLabel: 'Spart ~20 Min. Tabellenarbeit',
+    timeSavedEstimate: '~20 Min. Tabellenarbeit',
     difficulty: 'Routine',
+    successCriterion:
+      'Die drei Auffälligkeiten enthalten konkrete Zeilenbezüge; genannte Summen und Formeln sind rechnerisch korrekt; die Rohwerte bleiben unverändert.',
+    verificationStep:
+      'Auffälligkeiten manuell nachrechnen und mindestens zwei vorgeschlagene Formeln stichprobenartig prüfen.',
+    followUpAction:
+      'Geprüfte Auswertung als Kopie speichern und die Datenverantwortlichen über Auffälligkeiten informieren.',
     situation:
       'Du bekommst eine rohe CSV-/Export-Tabelle (z. B. Reisekosten, Zeiterfassung, Lizenzliste) und brauchst schnell Struktur und Ausreißer ohne komplexe Formeln.',
     beforeExample: 'Rohe Zahlenwüste ohne Übersicht oder Hervorhebungen.',
@@ -195,8 +219,14 @@ Es geht um die Anbieterauswahl (A vs. B) für den Q2-Workshop inkl. zwingend ben
     toolName: 'Microsoft Planner + Project Manager Agent',
     role: 'Projektmanagement',
     licenseTier: 'M365 Copilot Lizenz',
-    timeSavedLabel: 'Spart ~45 Min. Setup-Zeit',
+    timeSavedEstimate: '~45 Min. Setup-Zeit',
     difficulty: 'Routine',
+    successCriterion:
+      'Vier Phasen mit je vier bis fünf Aufgaben, Rollen und Abhängigkeiten; alle Aufgaben sind einem Bucket zugeordnet.',
+    verificationStep:
+      'Plan mit Projektleitung oder einer zweiten Person fachlich abgleichen und Aufwandsschätzungen gegen die Teamkapazität prüfen.',
+    followUpAction:
+      'Aufgaben im Planner anlegen und Verantwortliche zuweisen.',
     situation:
       'Ein neues Kunden- oder IT-Projekt startet. Statt ein leeres Planner-Board mühsam manuell mit Buckets und Aufgaben zu füllen, soll ein strukturierter Startplan entstehen.',
     beforeExample:
@@ -225,8 +255,14 @@ Es geht um die Anbieterauswahl (A vs. B) für den Q2-Workshop inkl. zwingend ben
     toolName: 'Copilot-Notizbuch / Copilot Pages',
     role: 'Projektmanagement',
     licenseTier: 'Copilot Chat (Basis / Kostenlos)',
-    timeSavedLabel: 'Spart ~30 Min. Lesezeit',
+    timeSavedEstimate: '~30 Min. Lesezeit',
     difficulty: 'Routine',
+    successCriterion:
+      'Jede Abweichung nennt Fundstellen in beiden Dokumenten; Übereinstimmung, Abweichung und Widerspruch sind korrekt klassifiziert; keine Aussagen außerhalb der beiden Dokumente.',
+    verificationStep:
+      'Alle Widersprüche und drei zufällige Übereinstimmungen im Original gegenlesen.',
+    followUpAction:
+      'Widersprüche an die Dokumentverantwortlichen melden und Korrektur oder Entscheidung terminieren.',
     situation:
       'Du hast zwei PDFs oder Konzeptversionen (z. B. Pflichtenheft v1 vs. v2) und willst sofort wissen, wo sie sich widersprechen – ohne alles Zeile für Zeile zu vergleichen.',
     beforeExample:
@@ -265,8 +301,14 @@ Dokument B (v2): „Support-Reaktionszeit max. 8 Stunden; Schulung optional gege
     toolName: 'Copilot Chat (Work IQ) + Word',
     role: 'Projektmanagement',
     licenseTier: 'M365 Copilot Lizenz',
-    timeSavedLabel: 'Spart ~35 Min. pro Woche',
+    timeSavedEstimate: '~35 Min. pro Woche',
     difficulty: 'Routine',
+    successCriterion:
+      'Höchstens eine Seite; Status, Meilensteine und Blocker sind belegt; Risiken haben Gegenmaßnahmen; Entscheidungsbedarfe sind konkret benannt.',
+    verificationStep:
+      'Ampel, Zahlen und Blocker gegen mindestens zwei Quellen prüfen (Chat, Mail, Recap).',
+    followUpAction:
+      'Status in die Standardvorlage übernehmen und vor dem Termin an den Lenkungsausschuss versenden.',
     situation:
       'Vor dem wöchentlichen Steering-Meeting musst du Fortschritt, Risiken und Entscheidungen aus Teams-Kanälen, E-Mails und Meeting-Recaps zusammenziehen.',
     beforeExample:
@@ -296,8 +338,14 @@ Dokument B (v2): „Support-Reaktionszeit max. 8 Stunden; Schulung optional gege
     toolName: 'Copilot Researcher / Copilot Chat',
     role: 'Vertrieb & Beratung',
     licenseTier: 'M365 Copilot Lizenz',
-    timeSavedLabel: 'Spart ~40 Min. Vorbereitung',
+    timeSavedEstimate: '~40 Min. Vorbereitung',
     difficulty: 'Routine',
+    successCriterion:
+      'Höchstens eine Seite mit aktuellen öffentlichen Quellenlinks, internen Vereinbarungen und drei Gesprächsfragen; alle Links sind erreichbar und aktuell.',
+    verificationStep:
+      'Alle Webquellen öffnen und auf Datum und Aktualität prüfen; interne Fakten mit der Kundenhistorie abgleichen.',
+    followUpAction:
+      'Briefing mit dem Account-Team teilen und die Gesprächsfragen für den Termin festlegen.',
     situation:
       'Du gehst als Consultant oder Account Manager in ein Kundengespräch und willst aktuelle Unternehmensnews mit eurer internen Mail-/Meeting-Historie verknüpfen.',
     beforeExample:
@@ -325,8 +373,14 @@ Dokument B (v2): „Support-Reaktionszeit max. 8 Stunden; Schulung optional gege
     toolName: 'Copilot in Word (mit /Datei-Referenz)',
     role: 'Vertrieb & Beratung',
     licenseTier: 'M365 Copilot Lizenz',
-    timeSavedLabel: 'Spart ~60 Min. Erstanalyse',
+    timeSavedEstimate: '~60 Min. Erstanalyse',
     difficulty: 'Profi-Tipp',
+    successCriterion:
+      'Jede Muss-Anforderung ist einer Abdeckungsstufe zugeordnet; Lücken und Klärungen sind benannt; keine erfundene Abdeckung.',
+    verificationStep:
+      'Alle Lücken und drei zufällige Voll-Abdeckungen gegen RFP und Leistungsbeschreibung prüfen.',
+    followUpAction:
+      'Lücken und Klärungsbedarfe in die Rückfragenliste und die Angebotskalkulation übernehmen.',
     situation:
       'Ein 40-seitiges Kunden-RFP trifft ein. Du musst schnell erkennen, welche Anforderungen euer Standard-Portfolio abdeckt und wo echte Lücken oder Risiken liegen.',
     beforeExample:
@@ -354,8 +408,14 @@ Dokument B (v2): „Support-Reaktionszeit max. 8 Stunden; Schulung optional gege
     toolName: 'Copilot in PowerPoint',
     role: 'Vertrieb & Beratung',
     licenseTier: 'M365 Copilot Lizenz',
-    timeSavedLabel: 'Spart ~45 Min. Folienbau',
+    timeSavedEstimate: '~45 Min. Folienbau',
     difficulty: 'Sofort-Start',
+    successCriterion:
+      'Höchstens acht Folien; Kernaussagen und Zahlen stimmen mit dem Word-Konzept überein; das Firmen-Template ist erhalten.',
+    verificationStep:
+      'Jede Kernaussage und Zahl gegen das Word-Konzept prüfen und das Layout am Firmen-Master kontrollieren.',
+    followUpAction:
+      'Freigegebene Fassung versioniert ablegen und den fachlichen Review anstoßen.',
     situation:
       'Das Fachkonzept steht in Word, aber für die Geschäftsführung oder den Kunden brauchst du bis heute Nachmittag 8 klare Entscheidungsfolien.',
     beforeExample:
@@ -395,8 +455,14 @@ Folie 4: Nächste Schritte & Entscheidungsvorlage`,
     toolName: 'Copilot Chat / Copilot in Word',
     role: 'HR & People',
     licenseTier: 'Copilot Chat (Basis / Kostenlos)',
-    timeSavedLabel: 'Spart ~30 Min. Vorbereitung',
+    timeSavedEstimate: '~30 Min. Vorbereitung',
     difficulty: 'Sofort-Start',
+    successCriterion:
+      'Fünf STAR-Fragen, zwei Szenariofragen und ein Bewertungsbogen; keine unzulässigen persönlichen Fragen; fachlich passend zur Stelle.',
+    verificationStep:
+      'Leitfaden von HR und Fachbereich prüfen lassen und auf diskriminierungsfreie Formulierungen achten.',
+    followUpAction:
+      'Bewertungsbogen im Interview-Team freigeben und im nächsten Auswahlverfahren einsetzen.',
     situation:
       'Für eine neue IT- oder Beratungsstelle sollen Fachbereich und HR vergleichbare, strukturierte Interviews führen – mit klaren Bewertungskriterien.',
     beforeExample:
@@ -425,8 +491,14 @@ Folie 4: Nächste Schritte & Entscheidungsvorlage`,
     toolName: 'Agent Builder / Copilot Studio',
     role: 'HR & People',
     licenseTier: 'M365 Copilot Lizenz',
-    timeSavedLabel: 'Spart ~5 Std./Monat bei Rückfragen',
+    timeSavedEstimate: '~5 Std./Monat bei Rückfragen',
     difficulty: 'Profi-Tipp',
+    successCriterion:
+      'Fünf Fangfragen werden korrekt beantwortet; jede Antwort nennt die Quelle; bei Wissenslücken erfolgt der Verweis an HR.',
+    verificationStep:
+      'Fünf Testfragen an den Agenten stellen, darunter eine Frage ohne Antwort in den Quellen, und die Antworten gegen die PDFs prüfen.',
+    followUpAction:
+      'Agent nur für den berechtigten Personenkreis freigeben und einen Review- und Aktualisierungsprozess festlegen.',
     situation:
       'Mitarbeitende fragen ständig dieselben Dinge zu Reisekosten, Homeoffice oder Weiterbildungsbudget, obwohl alles in 4 SharePoint-PDFs steht.',
     beforeExample:
@@ -465,8 +537,14 @@ Zur Mitnahme von Haustieren liegt mir in den hinterlegten Dokumenten keine verbi
     toolName: 'Copilot in Word / Loop',
     role: 'IT-Admin & Support',
     licenseTier: 'Copilot Chat (Basis / Kostenlos)',
-    timeSavedLabel: 'Spart ~25 Min. pro KB-Artikel',
+    timeSavedEstimate: '~25 Min. pro KB-Artikel',
     difficulty: 'Routine',
+    successCriterion:
+      'Symptom, Ursache und Lösung sind vollständig; Befehle und Pfade sind technisch korrekt; keine personenbezogenen Daten; der Eskalationshinweis ist enthalten.',
+    verificationStep:
+      'Alle Befehle auf einem Testsystem oder mit einer Admin-Kollegin verifizieren und den Artikel gegen das Ticket abgleichen.',
+    followUpAction:
+      'Artikel im Wiki veröffentlichen und aus dem Ticket verlinken.',
     situation:
       'Ein kniffliges VPN- oder Entra-ID-Problem wurde im Ticket gelöst – die rohen Admin-Notizen sollen als sauberer Self-Service-Artikel für User und 1st-Level-Support ins Wiki.',
     beforeExample:
@@ -495,8 +573,14 @@ Zur Mitnahme von Haustieren liegt mir in den hinterlegten Dokumenten keine verbi
     toolName: 'Copilot Chat (Enterprise Data Protection)',
     role: 'IT-Admin & Support',
     licenseTier: 'Copilot Chat (Basis / Kostenlos)',
-    timeSavedLabel: 'Spart ~50 % Rückfragen beim Rollout',
+    timeSavedEstimate: '~50 % Rückfragen beim Rollout',
     difficulty: 'Sofort-Start',
+    successCriterion:
+      'Meldung mit höchstens 200 Wörtern; Unterschied zwischen Copilot Chat und Add-on korrekt; keine falschen Funktionsversprechen; drei Einstiegstipps enthalten.',
+    verificationStep:
+      'Aussagen mit den Tenant-Lizenzregeln und der Microsoft-Dokumentation abgleichen und von der IT-Leitung prüfen lassen.',
+    followUpAction:
+      'Meldung im Intranet oder Teams-Kanal veröffentlichen und als FAQ verlinken.',
     situation:
       'Nicht jeder im Unternehmen hat sofort eine kostenpflichtige M365 Copilot-Lizenz. Du musst verständlich kommunizieren, was alle kostenlos nutzen dürfen – und warum nicht die private ChatGPT-App genutzt werden darf.',
     beforeExample:
@@ -527,8 +611,14 @@ Zur Mitnahme von Haustieren liegt mir in den hinterlegten Dokumenten keine verbi
     toolName: 'GitHub Copilot Code Review',
     role: 'Software Engineering',
     licenseTier: 'GitHub Copilot',
-    timeSavedLabel: 'Spart ~20 Min. pro PR-Review',
+    timeSavedEstimate: '~20 Min. pro PR-Review',
     difficulty: 'Profi-Tipp',
+    successCriterion:
+      'Funde sind nach High, Medium und Low sortiert; jeder Fund nennt Datei, Zeile und Begründung; keine reinen Stilhinweise.',
+    verificationStep:
+      'Vorgeschlagene Änderungen lokal testen und die CI laufen lassen; Befunde am Code gegenprüfen.',
+    followUpAction:
+      'Geprüfte Funde im Pull Request kommentieren und menschliches Approval einholen.',
     situation:
       'Als Senior Consultant reviewst du täglich Pull Requests. Du willst Security-, Performance- und Architektur-Lücken systematisch abfangen, bevor Menschen ihre Zeit mit Stilfragen verlieren.',
     beforeExample:
@@ -557,8 +647,14 @@ Zur Mitnahme von Haustieren liegt mir in den hinterlegten Dokumenten keine verbi
     toolName: 'GitHub Copilot Chat (IDE)',
     role: 'Software Engineering',
     licenseTier: 'GitHub Copilot',
-    timeSavedLabel: 'Spart ~45 Min. pro Modul-Umbau',
+    timeSavedEstimate: '~45 Min. pro Modul-Umbau',
     difficulty: 'Profi-Tipp',
+    successCriterion:
+      'Charakterisierungstests sind vorhanden und grün; das Ist-Verhalten inklusive Randfällen ist abgesichert; der Umbau beginnt erst danach.',
+    verificationStep:
+      'Testlauf vor und nach jedem Refactoring-Schritt vergleichen und die Abdeckung der Randfälle prüfen.',
+    followUpAction:
+      'Tests in den Branch übernehmen und in die CI einbinden.',
     situation:
       'Du musst eine historisch gewachsene Service-Klasse ohne Tests modernisieren, ohne stillschweigend das bestehende Verhalten zu brechen.',
     beforeExample:
@@ -587,8 +683,14 @@ Zur Mitnahme von Haustieren liegt mir in den hinterlegten Dokumenten keine verbi
     toolName: 'Agent Builder',
     role: 'Projektmanagement',
     licenseTier: 'M365 Copilot Lizenz',
-    timeSavedLabel: 'Spart ~10 Min. bei jeder Wiederholung',
+    timeSavedEstimate: '~10 Min. bei jeder Wiederholung',
     difficulty: 'Profi-Tipp',
+    successCriterion:
+      'Die Agenten-Anweisung enthält Ziel, Eingaben, Regeln inklusive Negativregeln und Ausgabeformat; zwei Testfälle sind bestanden.',
+    verificationStep:
+      'Zwei Testfälle im Agent Builder laufen lassen, darunter einer mit fehlenden Angaben, und die Antworten prüfen.',
+    followUpAction:
+      'Agent im vorgesehenen Personenkreis freigeben und Änderungen versioniert notieren.',
     situation:
       'Du hast eine wiederkehrende Aufgabe (z. B. Statusbericht, Angebots-Check), aber keine Lust, selbst eine lange Agenten-Anweisung zu schreiben.',
     beforeExample: 'Leeres Eingabefeld im Agent Builder und unklare Prompt-Idee.',
@@ -618,5 +720,370 @@ Zur Mitnahme von Haustieren liegt mir in den hinterlegten Dokumenten keine verbi
     learnUrl:
       'https://learn.microsoft.com/de-de/training/paths/create-custom-copilots-ai-studio/',
     learnTitle: 'Microsoft Learn: Eigene Agenten & Copilots bauen',
+  },
+
+  // 7. Finance & Controlling
+  {
+    id: 'recipe-fin-variance-analysis',
+    title: 'Plan-Ist-Abweichungen in Excel prüfen und erklären',
+    toolName: 'Copilot in Excel / Analyst Agent',
+    role: 'Finance & Controlling',
+    licenseTier: 'M365 Copilot Lizenz',
+    timeSavedEstimate: '~30 Min. Abweichungsanalyse',
+    difficulty: 'Routine',
+    successCriterion:
+      'Die größten Abweichungen sind mit Zeilenbezug benannt, die Abweichungsdefinition ist dokumentiert und mindestens fünf Werte sind gegen die Originaltabelle nachgerechnet; keine erfundenen Ursachen.',
+    verificationStep:
+      'Summen und Top-5-Abweichungen in Excel nachrechnen; Beobachtung und Vermutung im Text getrennt prüfen; Dateiversion notieren.',
+    followUpAction:
+      'Auffälligkeiten mit Fragen an die Kostenstellenverantwortlichen senden und die Rückmeldungen im Monatsabschluss dokumentieren.',
+    situation:
+      'Der Monatsabschluss steht an. In der Excel-Datei liegen Plan- und Ist-Werte mehrerer Kostenstellen; du willst die größten Abweichungen finden und die richtigen Rückfragen stellen.',
+    beforeExample:
+      'Große Tabelle mit Plan- und Ist-Werten; manuelles Sortieren und Suchen nach Ausreißern.',
+    afterExample: [
+      'Top-Abweichungen mit Zeilenbezug und Prozentwert',
+      'Klare Trennung von Beobachtung und möglicher Ursache',
+      'Fragenliste für die Kostenstellenverantwortlichen',
+    ],
+    copyPrompt:
+      'Analysiere die bereitgestellte Tabelle mit Plan- und Ist-Werten. 1) Beschreibe die verwendeten Spalten und die Abweichungsdefinition. 2) Liste die fünf größten Abweichungen mit Zeilenbezug, Planwert, Istwert und Abweichung in Prozent. 3) Trenne beobachtete Zahlen von möglichen Ursachen und markiere fehlende Angaben als offen. Erfinde keine Werte oder Ursachen.',
+    steps: [
+      'Tabelle auf OneDrive/SharePoint speichern und in Excel als formatierte Tabelle öffnen.',
+      'Prompt absenden und die Abweichungsdefinition prüfen.',
+      'Top-Abweichungen in Excel nachrechnen und Rückfragen ableiten.',
+    ],
+    m365ClickPath: [
+      'Excel-Datei auf OneDrive/SharePoint mit aktivem AutoSave öffnen',
+      'Strg+T drücken („Als Tabelle formatieren“), damit Copilot die Spalten erkennt',
+      'Menüband „Start“ → „Copilot“ öffnen oder die Datei an den Analyst Agent anhängen',
+      'Prompt einfügen, Ergebnis prüfen und die Top-Werte in Excel nachrechnen',
+    ],
+    sampleInput: `Kostenstelle | Plan | Ist
+4711 | 120.000 | 132.000
+4712 | 95.000 | 93.500
+4713 | 60.000 |
+4714 | 80.000 | 86.000`,
+    sampleOutput: `Abweichungsdefinition: Ist minus Plan; Prozent = Abweichung / Plan.
+
+Beobachtete Abweichungen:
+• Kostenstelle 4711: +12.000 (+10,0 %) – größte Abweichung.
+• Kostenstelle 4714: +6.000 (+7,5 %).
+• Kostenstelle 4712: −1.500 (−1,6 %).
+• Kostenstelle 4713: Ist-Wert fehlt – nicht berechenbar.
+
+Mögliche Ursachen (nicht belegt): …`,
+    pitfall:
+      'KI rechnet nicht automatisch jede Zeile korrekt und kennt eure Abweichungsdefinition nicht. Werte und Formeln immer nachrechnen; personenbezogene Gehaltsdaten gehören nicht in den Prompt.',
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    learnTitle: 'Microsoft Learn: Copilot in Excel anwenden (MS-4004)',
+  },
+  {
+    id: 'recipe-fin-month-commentary',
+    title: 'Monatskommentar für die Geschäftsführung entwerfen',
+    toolName: 'Copilot in Word / Copilot Chat',
+    role: 'Finance & Controlling',
+    licenseTier: 'M365 Copilot Lizenz',
+    timeSavedEstimate: '~25 Min. pro Kommentar',
+    difficulty: 'Routine',
+    successCriterion:
+      'Jede Zahl im Kommentar hat eine Fundstelle in der Vorlage; Plan-, Ist- und Vorjahreswerte sind konsistent; unbelegte Ursachen sind als offen markiert; der Text ist maximal eine Seite lang.',
+    verificationStep:
+      'Zahlen, Zeiträume und Vorjahreswerte gegen die abgestimmte Tabelle prüfen; Ursachen mit dem Fachbereich bestätigen; Datum und Version im Dokument prüfen.',
+    followUpAction:
+      'Mit Vier-Augen-Vermerk an die Geschäftsführung senden und die abgestimmte Fassung versioniert ablegen.',
+    situation:
+      'Die Monatsauswertung liegt vor, aber der Management-Kommentar muss noch geschrieben werden. Du willst keine Ursache erfinden und trotzdem in 20 Minuten einen belastbaren Entwurf haben.',
+    beforeExample:
+      'Rohe Tabellen und Stichpunkte; der Kommentar entsteht unter Zeitdruck und ohne Quellenangabe.',
+    afterExample: [
+      'Kommentar mit maximal einer Seite und klarer Struktur',
+      'Jede Zahl mit Fundstelle in der Vorlage',
+      'Offene Ursachen und benötigte Rückmeldungen ausgewiesen',
+    ],
+    copyPrompt:
+      'Erstelle aus der bereitgestellten Monatsauswertung und meinen Stichpunkten einen Kommentar von maximal einer Seite für die Geschäftsführung. Struktur: 1) Kurzfazit, 2) wichtigste Abweichungen mit Plan-, Ist- und Vorjahreswert inklusive Fundstelle, 3) belegte Ursachen, 4) offene Ursachen und benötigte Rückmeldungen. Zitiere jede Zahl aus der Vorlage. Erfinde keine Zahlen oder Ursachen; markiere Lücken als offen.',
+    steps: [
+      'Monatsauswertung und Stichpunkte als Datei oder Text bereitstellen.',
+      'Prompt absenden und die Aussagen zu Ursachen prüfen.',
+      'Zahlen abgleichen, offene Ursachen klären und Vier-Augen-Freigabe einholen.',
+    ],
+    m365ClickPath: [
+      'Word-Dokument mit dem Kommentar öffnen',
+      'Monatsauswertung über „/“ referenzieren oder als Datei anhängen',
+      'Copilot öffnen und den Prompt einfügen',
+      'Ergebnis in das Freigabedokument übernehmen und prüfen',
+    ],
+    sampleInput: `Monat 11/2026, Kostenstelle 4711:
+Plan 120.000 €, Ist 132.000 €, Vorjahr 118.000 €.
+Stichpunkt: Mehrverbrauch durch Sonderaktion? noch nicht bestätigt.`,
+    sampleOutput: `Kurzfazit: Die Kostenstelle 4711 liegt mit 132.000 € um 12.000 € über Plan (Quelle: Auswertung 11/2026, Kostenstelle 4711) und um 14.000 € über dem Vorjahr.
+Mögliche, noch nicht bestätigte Ursache: Sonderaktion. Offene Rückfrage: …`,
+    pitfall:
+      'Copilot formuliert Zusammenhänge schnell zu glatt. Unbestätigte Kausalität ist das größte Risiko; die fachliche Freigabe bleibt beim Controlling.',
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    learnTitle: 'Microsoft Learn: Copilot in Word & Chat (MS-4004)',
+  },
+  {
+    id: 'recipe-fin-forecast-scenarios',
+    title: 'Budget-Forecast mit drei Szenarien vorbereiten',
+    toolName: 'Copilot in Excel / Copilot Chat',
+    role: 'Finance & Controlling',
+    licenseTier: 'M365 Copilot Lizenz',
+    timeSavedEstimate: '~35 Min. Szenariovorbereitung',
+    difficulty: 'Profi-Tipp',
+    successCriterion:
+      'Drei benannte Szenarien (Basis, Chance, Risiko) basieren auf dokumentierten Treibern; die Rechenlogik ist nachvollziehbar und die Summen stimmen; Annahmen sind ausdrücklich als Annahmen markiert.',
+    verificationStep:
+      'Jedes Szenario mit einer eigenen Excel-Formel nachrechnen; Treiberwerte gegen die freigegebene Annahmenliste prüfen; leere, negative und Null-Werte testen.',
+    followUpAction:
+      'Szenarien samt Annahmenliste an die Budgetrunde senden und die Entscheidung versioniert festhalten.',
+    situation:
+      'Für die Budgetrunde brauchst du ein Basisszenario sowie eine Chance- und eine Risikovariante. Die Treiber stehen in einer Tabelle, die Rechenlogik muss verteidigungsfähig sein.',
+    beforeExample:
+      'Basistabelle und manuelle Szenariokopien; jede Anpassung wird fehleranfällig nachgezogen.',
+    afterExample: [
+      'Drei Szenarien mit dokumentierten Treiberwerten',
+      'Nachvollziehbare Formeln und Jahressummen',
+      'Explizite Liste aller Annahmen und Lücken',
+    ],
+    copyPrompt:
+      'Erstelle auf Basis der bereitgestellten Treibertabelle drei Szenarien: Basis, Chance und Risiko. Ändere ausschließlich die genannten Treiberwerte und nicht die Rohwerte. Liste je Szenario die Annahmen, die resultierenden Monatswerte und die Jahressumme. Kennzeichne Schätzungen und fehlende Annahmen. Beschreibe die Schritte so, dass ich sie in Excel nachrechnen kann.',
+    steps: [
+      'Treibertabelle und freigegebene Annahmen bereitlegen.',
+      'Prompt absenden und die drei Szenarien vergleichen.',
+      'Szenarien in Excel mit eigenen Formeln nachrechnen und abweichende Definitionen klären.',
+    ],
+    sampleInput: `Treiber: Neukunden pro Monat, Preis pro Kunde, Fixkosten.
+Basis: 10 Kunden, 1.000 €, 30.000 € Fixkosten.
+Chance: +2 Kunden ab Monat 6. Risiko: −2 Kunden ab Monat 4.`,
+    sampleOutput: `Szenario Basis: 10 Kunden × 1.000 € = 10.000 € Umsatz pro Monat; Fixkosten 30.000 € pro Monat; Jahressumme mit eigener Formel nachzurechnen.
+Annahmen: Chance und Risiko wirken erst ab dem genannten Monat; Preis und Fixkosten bleiben konstant. Fehlende Monatsangaben sind offen.`,
+    pitfall:
+      'Ein KI-generiertes Finanzmodell ist ein Entwurf, kein geprüftes Modell. Szenarien nie ohne Nachrechnen und Controlling-Freigabe als Entscheidungsgrundlage verwenden.',
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    learnTitle: 'Microsoft Learn: Szenarien & Analysen mit Copilot (MS-4004)',
+  },
+  {
+    id: 'recipe-fin-audit-evidence',
+    title: 'Audit-Anfragen in eine belegte Nachweisliste überführen',
+    toolName: 'Copilot Chat (Work IQ) / Copilot in Word',
+    role: 'Finance & Controlling',
+    licenseTier: 'M365 Copilot Lizenz',
+    timeSavedEstimate: '~40 Min. Nachweissuche',
+    difficulty: 'Routine',
+    successCriterion:
+      'Jede gelistete Anfrage ist einem Dokument mit Abschnitt, Link und Stand zugeordnet; fehlende Nachweise sind als Lücke markiert; keine Belege oder Freigaben sind erfunden.',
+    verificationStep:
+      'Stichprobe von fünf Quellen öffnen und Fundstelle prüfen; Vollständigkeit gegen die ursprüngliche Audit-Liste abgleichen; Status „belegt“ nur bei sichtbarem Dokument setzen.',
+    followUpAction:
+      'Nachweisliste mit Lücken an die verantwortlichen Bereiche senden und Fristen im Audit-Tracker festhalten.',
+    situation:
+      'Die Revision hat Anfragen zu Prozessen und Kontrollen geschickt. Die Nachweise liegen in Richtlinien, Freigaben und Projektunterlagen – verteilt auf SharePoint und Ordner.',
+    beforeExample:
+      'Anfrageliste in Excel, Dokumente verstreut, manuelle Suche und Copy-and-paste von Fundstellen.',
+    afterExample: [
+      'Anfrage-Nachweis-Matrix mit Quelle und Abschnitt',
+      'Liste fehlender oder unklarer Nachweise',
+      'Konkrete Rückfragen mit Zuständigkeit',
+    ],
+    copyPrompt:
+      'Erstelle eine Nachweis-Matrix zu den bereitgestellten Audit-Anfragen. Spalten: Anfrage-ID, Thema, benötigter Nachweis, gefundenes Dokument mit Abschnitt und Link, Status (belegt / teilweise / fehlt), offene Rückfrage. Nutze ausschließlich die bereitgestellten Quellen. Wenn ein Nachweis nicht enthalten ist, schreibe ausdrücklich, dass er in den vorliegenden Quellen fehlt. Erfinde keine Freigaben oder Belege.',
+    steps: [
+      'Anfrageliste und die aktuell freigegebenen Quellen zusammenstellen.',
+      'Prompt absenden und die Zuordnung prüfen.',
+      'Fundstellen stichprobenartig öffnen und unklare Status mit den Verantwortlichen klären.',
+    ],
+    m365ClickPath: [
+      'Microsoft 365 Copilot Chat öffnen und den Schalter auf „Arbeit“ stellen',
+      'Anfrageliste und freigegebene Quellen über „/“ referenzieren oder anhängen',
+      'Prompt einfügen und die Ergebnis-Matrix prüfen',
+      'Links öffnen und den Status der Nachweise verifizieren',
+    ],
+    sampleInput: `Anfrage A-01: Ist die Freigabe für Genehmigungen dokumentiert?
+Anfrage A-02: Gibt es einen Nachweis zur Schulung von Schlüsselpersonal?
+Quelle: Richtlinie Freigabeprozess.docx; weitere Unterlagen bereitgestellt.`,
+    sampleOutput: `| ID | Thema | Nachweis | Quelle | Status | Rückfrage |
+| A-01 | Freigabe | Abschnitt 4.2 | Richtlinie Freigabeprozess.docx | belegt | – |
+| A-02 | Schulung | In den bereitgestellten Quellen fehlt ein Schulungsnachweis. | – | fehlt | Teilnehmerliste anfragen |`,
+    pitfall:
+      'Copilot durchsucht nur Quellen, für die du berechtigt bist, und kann Dokumentstände verwechseln. Freigaben und Personalakten nicht ohne Rechtsgrundlage in einen Chat geben.',
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    learnTitle: 'Microsoft Learn: Quellenbasierte Arbeit mit Copilot (MS-4004)',
+  },
+
+  // 8. Marketing & Kommunikation
+  {
+    id: 'recipe-mkt-campaign-channels',
+    title: 'Kampagnen-Briefing in drei Kanaltexte übersetzen',
+    toolName: 'Copilot in Word / Copilot Chat',
+    role: 'Marketing & Kommunikation',
+    licenseTier: 'M365 Copilot Lizenz',
+    timeSavedEstimate: '~45 Min. pro Kampagne',
+    difficulty: 'Routine',
+    successCriterion:
+      'Drei Kanalvarianten mit identischer Kernbotschaft; Länge und Format passen je Kanal; alle Produktfakten stammen aus dem Briefing; die Brand-Voice-Regeln sind eingehalten.',
+    verificationStep:
+      'Jede Variante gegen Brand-Voice-Leitfaden und Kanalvorgaben prüfen; eine zweite Person aus Brand oder Kommunikation prüft Kernbotschaft und Fakten.',
+    followUpAction:
+      'Freigegebene Varianten im Kampagnenordner ablegen und über den vereinbarten Freigabeprozess versenden.',
+    situation:
+      'Ein freigegebenes Kampagnen-Briefing liegt vor. Du brauchst Texte für Intranet, LinkedIn und Newsletter – gleiche Botschaft, unterschiedliches Format.',
+    beforeExample:
+      'Briefing als PDF, Brand-Leitfaden als Word-Datei; jede Kanalversion wird einzeln getextet und driftet auseinander.',
+    afterExample: [
+      'Drei Kanalvarianten mit gleicher Kernbotschaft',
+      'Länge, Call to Action und Faktenbezug je Variante',
+      'Liste offener Faktenfragen für die Freigabe',
+    ],
+    copyPrompt:
+      'Erstelle aus dem bereitgestellten Kampagnen-Briefing drei Textvarianten für Intranet, LinkedIn und Newsletter. Halte Kernbotschaft und Produktfakten identisch. Gib je Variante Länge, Call to Action und die verwendeten Fakten an. Befolge die bereitgestellten Brand-Voice-Regeln. Erfinde keine Zahlen, Kundenstimmen oder Auszeichnungen; markiere fehlende Angaben als offen.',
+    steps: [
+      'Kampagnen-Briefing, Brand-Voice-Leitfaden und Kanalvorgaben bereitstellen.',
+      'Prompt absenden und die drei Varianten nebeneinanderlegen.',
+      'Fakten gegen das Briefing prüfen und über den Brand-Freigabeprozess geben.',
+    ],
+    m365ClickPath: [
+      'Word-Dokument mit dem Kampagnen-Briefing öffnen',
+      'Brand-Voice-Leitfaden und Briefing als Quellen referenzieren',
+      'Copilot öffnen und den Prompt einfügen',
+      'Varianten in das Freigabedokument übernehmen',
+    ],
+    sampleInput: `Briefing: Einführung eines digitalen Lernangebots für Führungskräfte.
+Kernbotschaft: Lernen im Arbeitsalltag, ohne Präsenztage.
+Kanalvorgaben: LinkedIn max. 600 Zeichen; Intranet 150 Wörter; Newsletter 200 Wörter.
+Brand-Voice: sachlich, ermutigend, keine Superlative.`,
+    sampleOutput: `Intranet (150 Wörter): …
+LinkedIn (max. 600 Zeichen): …
+Newsletter (200 Wörter): …
+Offene Angaben: Starttermin und Anmeldelink fehlen im Briefing.`,
+    pitfall:
+      'Copilot darf keine Markenfreigabe ersetzen. Kundenstimmen, Zahlen und Claims nur verwenden, wenn sie im Briefing belegt sind; keine vertraulichen Kampagnenpläne in öffentliche Chats kopieren.',
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    learnTitle: 'Microsoft Learn: Copilot in Word & Chat (MS-4004)',
+  },
+  {
+    id: 'recipe-mkt-brand-check',
+    title: 'Text gegen Brand-Voice und Compliance prüfen',
+    toolName: 'Copilot in Word / Copilot Chat',
+    role: 'Marketing & Kommunikation',
+    licenseTier: 'M365 Copilot Lizenz',
+    timeSavedEstimate: '~20 Min. pro Textprüfung',
+    difficulty: 'Routine',
+    successCriterion:
+      'Jede Abweichung nennt Textstelle und verletzte Brand- oder Compliance-Regel; Änderungen sind als Vorschlag markiert; keine Zahl und kein Zitat wurde ohne Hinweis verändert; Empfehlung ist begründet.',
+    verificationStep:
+      'Vorschläge gegen den Brand-Voice-Leitfaden prüfen und mit der Originalfassung vergleichen; zweite Person bestätigt die Freigabefähigkeit.',
+    followUpAction:
+      'Änderungen nachvollziehbar ins Freigabedokument übernehmen und den Brand-Owner über Ausnahmen informieren.',
+    situation:
+      'Ein Beitrag soll veröffentlicht werden, aber Markenstimme, Claims und Ansprache müssen vorher geprüft werden. Du willst eine prüfbare Änderungsliste statt Bauchgefühl.',
+    beforeExample:
+      'Entwurf in Word, Brand-Regeln als PDF; Review per Kommentarfunktion ohne Regelbezug.',
+    afterExample: [
+      'Änderungsliste mit Textstelle und Regelbezug',
+      'Markierte offene Claims und Compliance-Fragen',
+      'Kurze Freigabeempfehlung mit Risiken',
+    ],
+    copyPrompt:
+      'Prüfe den bereitgestellten Text gegen die bereitgestellten Brand-Voice- und Compliance-Regeln. Liste jede Abweichung mit Textstelle, betroffener Regel und konkretem Änderungsvorschlag. Kennzeichne inhaltlich unklare Claims als offen. Verändere keine Zahlen oder Zitate und erfinde keine Regeln. Liefere am Ende eine kurze Freigabeempfehlung mit Risiken.',
+    steps: [
+      'Text und gültigen Brand-Voice-/Compliance-Leitfaden bereitstellen.',
+      'Prompt absenden und die Änderungsliste prüfen.',
+      'Offene Claims klären und die Freigabe durch Brand-Owner oder Compliance einholen.',
+    ],
+    sampleInput: `Text: „Unsere neue Lösung revolutioniert die Zusammenarbeit und sorgt für 30 % mehr Produktivität.“
+Brand-Regel: Keine Superlative; Zahlen nur mit belegter Quelle.`,
+    sampleOutput: `Abweichung 1: „revolutioniert“ – Regel: keine Superlative. Vorschlag: „unterstützt“.
+Abweichung 2: „30 % mehr Produktivität“ – Regel: Zahl ohne Quelle. Status: offen, Quelle fehlt.`,
+    pitfall:
+      'Die KI ist kein Brand-Owner. Freigabe bleibt beim Menschen; vertrauliche Launch-Pläne gehören nicht in einen öffentlichen Chat.',
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    learnTitle: 'Microsoft Learn: Copilot in Word & Chat (MS-4004)',
+  },
+  {
+    id: 'recipe-mkt-webinar-emails',
+    title: 'Webinar-Kommunikation: Einladung, Erinnerung, Follow-up',
+    toolName: 'Copilot in Outlook / Copilot in Word',
+    role: 'Marketing & Kommunikation',
+    licenseTier: 'M365 Copilot Lizenz',
+    timeSavedEstimate: '~40 Min. pro Event',
+    difficulty: 'Sofort-Start',
+    successCriterion:
+      'Alle drei Nachrichten sind inhaltlich konsistent; Datum, Uhrzeit und Links stimmen mit dem Event-Briefing; jede Nachricht hat eine klare Aktion und keine erfundenen Teilnehmerzahlen oder Zitate.',
+    verificationStep:
+      'Termine, Links und Ansprechpartner gegen das Briefing prüfen; Testmail an sich selbst senden und darstellen; Follow-up gegen die Agenda abgleichen.',
+    followUpAction:
+      'Mails im Planungstool terminieren und die Anmeldeliste mit der Einladung abgleichen.',
+    situation:
+      'Ein Kunden-Webinar steht an. Einladung, Erinnerung und Follow-up sollen aufeinander abgestimmt sein und dieselben Fakten verwenden.',
+    beforeExample:
+      'Event-Briefing und Foliennotizen; jede Mail wird einzeln formuliert, Termine und Links weichen ab.',
+    afterExample: [
+      'Drei abgestimmte Nachrichten mit konsistenten Fakten',
+      'Termin- und Link-Checkliste',
+      'Follow-up mit konkretem nächstem Schritt',
+    ],
+    copyPrompt:
+      'Erstelle aus dem bereitgestellten Event-Briefing drei E-Mails: 1) Einladung mit Zielgruppe, Nutzen und klarer Anmeldung, 2) Erinnerung einen Tag vorher, 3) Follow-up nach dem Event mit Zusammenfassung und nächstem Schritt. Verwende nur Angaben aus dem Briefing; markiere fehlende Termine, Links oder Ansprechpartner als offen. Erfinde keine Teilnehmerzahlen oder Zitate.',
+    steps: [
+      'Event-Briefing mit Agenda, Termin und Anmeldelink bereitstellen.',
+      'Prompt absenden und die drei Mails auf Konsistenz prüfen.',
+      'Fehlende Angaben ergänzen, Testmail senden und im Planungstool terminieren.',
+    ],
+    m365ClickPath: [
+      'In Outlook eine neue E-Mail erstellen und Copilot öffnen',
+      'Event-Briefing über „/“ referenzieren oder als Text einfügen',
+      'Prompt einfügen, Entwurf prüfen und in das Planungstool übernehmen',
+    ],
+    sampleInput: `Event: „Copilot im Alltag“, Online, 20.01.2027, 10:00–11:00 Uhr.
+Anmeldung: [Link fehlt noch]. Agenda: 3 Use Cases, Q&A. Zielgruppe: Fachbereiche.`,
+    sampleOutput: `Einladung: Datum, Uhrzeit, Agenda, Anmeldung [offen].
+Erinnerung: 1 Tag vorher, Zugangslink [offen].
+Follow-up: Kurzsummary, Aufzeichnung [offen], nächster Schritt: …`,
+    pitfall:
+      'Outlook-Copilot nutzt nur freigegebene Daten. Termine und Anmeldelinks nie ungeprüft versenden; Einwilligung und E-Mail-Freigaben beachten.',
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    learnTitle: 'Microsoft Learn: Copilot in Outlook & Kommunikation (MS-4004)',
+  },
+  {
+    id: 'recipe-mkt-customer-story',
+    title: 'Kundenstory aus freigegebenen Interviewnotizen entwerfen',
+    toolName: 'Copilot Chat / Copilot in Word',
+    role: 'Marketing & Kommunikation',
+    licenseTier: 'Copilot Chat (Basis / Kostenlos)',
+    timeSavedEstimate: '~35 Min. pro Case Study',
+    difficulty: 'Routine',
+    successCriterion:
+      'Alle Zitate sind wörtlich aus den freigegebenen Notizen; Namen, Rollen und Zahlen sind belegt; keine Angabe ohne Einwilligung; erkennbare Freigabevermerke bleiben erhalten.',
+    verificationStep:
+      'Jedes Zitat und jede Zahl mit den Notizen abgleichen; Freigabeempfehlung von Kund:innen bestätigen lassen; Namen und Rollen prüfen.',
+    followUpAction:
+      'Freigabeversion an die Kund:innen senden und die schriftliche Zustimmung zur Veröffentlichung dokumentieren.',
+    situation:
+      'Ein Kundengespräch für eine Case Study ist geführt. Die Notizen liegen vor, aber nicht alles ist zitierfähig oder freigegeben.',
+    beforeExample:
+      'Langes Interviewprotokoll mit Randnotizen; Zitate, Zahlen und Freigaben sind unklar.',
+    afterExample: [
+      'Strukturierte Case Study mit maximal 400 Wörtern',
+      'Zitat- und Faktenliste mit Fundstelle',
+      'Liste ungeklärter Freigaben',
+    ],
+    copyPrompt:
+      'Erstelle aus den bereitgestellten, freigegebenen Interviewnotizen eine Case Study in maximal 400 Wörtern. Struktur: Ausgangslage, Vorgehen, Ergebnis, Zitat. Verwende Zitate nur wörtlich und nenne die Fundstelle; kennzeichne alle nicht bestätigten Angaben. Ändere keine Zahlen, Namen oder Rollen. Erfinde keine Kundenaussagen und beachte die Freigabevermerke.',
+    steps: [
+      'Nur freigegebene, anonymisierte Notizen bereitstellen.',
+      'Prompt absenden und Zitate mit den Notizen abgleichen.',
+      'Offene Freigaben klären und die Zustimmung zur Veröffentlichung dokumentieren.',
+    ],
+    sampleInput: `Notiz: „Die Einarbeitung war deutlich schneller“ (Freigabe: ja, namentlich: nein).
+Notiz: „Wir haben 30 % Zeit gespart“ (Zahl nicht belegt, Freigabe offen).`,
+    sampleOutput: `Case Study: …
+Zitat: „Die Einarbeitung war deutlich schneller“ (Quelle: Notiz 2, Freigabe ja).
+Offen: „30 % Zeit gespart“ ist nicht belegt und darf nicht verwendet werden.`,
+    pitfall:
+      'Personenbezogene Daten, Kundengeheimnisse oder nicht freigegebene Zitate niemals in den Prompt geben. Freigabe und Rechtsprüfung bleiben bei Menschen.',
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    learnTitle: 'Microsoft Learn: Copilot in Word & Chat (MS-4004)',
   },
 ];

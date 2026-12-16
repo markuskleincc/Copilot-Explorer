@@ -266,7 +266,9 @@ export type RecipeRole =
   | 'Vertrieb & Beratung'
   | 'HR & People'
   | 'IT-Admin & Support'
-  | 'Software Engineering';
+  | 'Software Engineering'
+  | 'Finance & Controlling'
+  | 'Marketing & Kommunikation';
 
 export type RecipeLicenseTier =
   | 'Copilot Chat (Basis / Kostenlos)'
@@ -280,8 +282,15 @@ export interface PracticeRecipe {
   toolName: string;
   role?: RecipeRole;
   licenseTier?: RecipeLicenseTier;
-  timeSavedLabel: string;
+  /** Unverbindlicher Erfahrungswert – kein Messergebnis. */
+  timeSavedEstimate: string;
   difficulty: 'Sofort-Start' | 'Routine' | 'Profi-Tipp';
+  /** Woran der Nutzer erkennt, dass das Ergebnis brauchbar ist. */
+  successCriterion: string;
+  /** Konkreter, unabhängig durchführbarer Prüfschritt. */
+  verificationStep: string;
+  /** Konkrete Anschlussaktion, damit das Rezept nicht in der Demo endet. */
+  followUpAction: string;
   situation: string;
   beforeExample: string;
   afterExample: string[];
@@ -293,6 +302,44 @@ export interface PracticeRecipe {
   pitfall?: string;
   learnUrl?: string;
   learnTitle?: string;
+}
+
+export interface RolePath {
+  id: string;
+  role: RecipeRole;
+  title: string;
+  goal: string;
+  recipeIds: string[];
+  labId: string;
+  quizQuestionIds: string[];
+  promptPresetIds: string[];
+}
+
+export type ContentKind =
+  | 'recipe'
+  | 'lab'
+  | 'quiz'
+  | 'knowledge'
+  | 'preset'
+  | 'path';
+
+export type ContentReviewStatus = 'ausstehend' | 'geprueft' | 'veraltet';
+
+export interface ContentSourceRef {
+  title: string;
+  url?: string;
+}
+
+export interface ContentGovernanceEntry {
+  key: string;
+  kind: ContentKind;
+  title: string;
+  context?: string;
+  owner: string;
+  version: string;
+  lastReviewed: string | null;
+  reviewStatus: ContentReviewStatus;
+  sources: ContentSourceRef[];
 }
 
 export type AppSection =
