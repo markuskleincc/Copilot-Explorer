@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { COMPARISON_CRITERIA } from '../data/comparison';
 import { CONTENT_GOVERNANCE } from '../data/contentGovernance';
 import { KNOWLEDGE_MODULES } from '../data/knowledgeLibrary';
 import { LAB_MODULES } from '../data/labs';
 import { WORKBENCH_PRESETS } from '../data/promptBuilder';
+import { PRODUCTS } from '../data/products';
 import { QUIZ_QUESTIONS } from '../data/quiz';
 import { PRACTICE_RECIPES } from '../data/recipes';
 import { ROLE_PATHS } from '../data/rolePaths';
@@ -19,6 +21,8 @@ describe('Content-Betrieb', () => {
       ...KNOWLEDGE_MODULES.map((module) => `knowledge:${module.id}`),
       ...WORKBENCH_PRESETS.map((preset) => `preset:${preset.id}`),
       ...ROLE_PATHS.map((path) => `path:${path.id}`),
+      ...PRODUCTS.map((product) => `product:${product.id}`),
+      ...COMPARISON_CRITERIA.map((criterion) => `criterion:${criterion.id}`),
     ].sort();
 
     expect([...keys].sort()).toEqual(expectedKeys);

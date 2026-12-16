@@ -1,5 +1,18 @@
 export type ToolId = 'projects' | 'notebooks' | 'workspaces';
 
+export type CopilotAppToolId =
+  | 'copilot-chat'
+  | 'copilot-word'
+  | 'copilot-excel'
+  | 'copilot-powerpoint'
+  | 'copilot-outlook'
+  | 'copilot-teams'
+  | 'copilot-loop'
+  | 'copilot-sharepoint'
+  | 'copilot-onenote'
+  | 'copilot-planner'
+  | 'github-copilot';
+
 export type CatalogToolId =
   | ToolId
   | 'cowork'
@@ -9,7 +22,8 @@ export type CatalogToolId =
   | 'skills-plugins'
   | 'researcher'
   | 'analyst'
-  | 'copilot-pages';
+  | 'copilot-pages'
+  | CopilotAppToolId;
 
 export type AvailabilityCategory = 'sofort' | 'rollout' | 'erweitert';
 
@@ -68,7 +82,14 @@ export type FinderTask =
   | 'organize_workstream'
   | 'build_automation'
   | 'delegate_tasks'
-  | 'meeting_workflow';
+  | 'meeting_workflow'
+  | 'write_document'
+  | 'create_presentation'
+  | 'manage_email'
+  | 'team_collaboration'
+  | 'plan_work'
+  | 'develop_code'
+  | 'ask_copilot';
 
 export type FinderRefinement =
   | 'solo_private'
@@ -321,7 +342,9 @@ export type ContentKind =
   | 'quiz'
   | 'knowledge'
   | 'preset'
-  | 'path';
+  | 'path'
+  | 'product'
+  | 'criterion';
 
 export type ContentReviewStatus = 'ausstehend' | 'geprueft' | 'veraltet';
 

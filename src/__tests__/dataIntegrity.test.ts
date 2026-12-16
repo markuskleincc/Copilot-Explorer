@@ -19,7 +19,7 @@ describe('dataIntegrity', () => {
     expect(QUIZ_QUESTIONS.length).toBeGreaterThanOrEqual(10);
     expect(LAB_MODULES.length).toBeGreaterThanOrEqual(5);
     expect(COMPARISON_CRITERIA.length).toBeGreaterThanOrEqual(14);
-    expect(PRODUCTS.length).toBe(11);
+    expect(PRODUCTS.length).toBe(22);
   });
 
   it('verweist nur auf gültige Quellen und HTTPS-Links', () => {
@@ -62,7 +62,7 @@ describe('dataIntegrity', () => {
     }
   });
 
-  it('deckt im Funktionsvergleich alle 11 Werkzeuge in jedem Kriterium mit gültiger Quelle ab', () => {
+  it('deckt im Funktionsvergleich alle Werkzeuge in jedem Kriterium mit gültiger Quelle ab', () => {
     for (const criterion of COMPARISON_CRITERIA) {
       for (const product of PRODUCTS) {
         const cell = criterion.values[product.id];

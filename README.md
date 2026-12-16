@@ -5,14 +5,15 @@ Interaktive Lern- und Entscheidungshilfe für Mitarbeitende rund um **Microsoft 
 ## Funktionen
 - **Startseite**: Moderner Einstieg mit Hero, Problem-Einstieg („Wobei brauchst du heute Hilfe?“), Produktkarten inkl. Detail-Modal und visuellem Lernpfad.
 - **Rollenpfade**: 8 Rollen mit je 2–3 Rezepten, einem Lernmodul, 5 passenden Quizfragen und Prompt-Vorlagen. Der lokale Fortschritt zeigt, wie viele Rezepte je Rolle bereits belegt sind.
+- **Werkzeug-Lexikon & Werkzeugfinder**: 22 Werkzeuge und Oberflächen – von Copilot Chat über Copilot in Word, Excel, PowerPoint, Outlook, Teams, Loop, SharePoint, OneNote und Planner bis GitHub Copilot sowie den Arbeitsflächen und Agenten. Der Finder führt über 14 Aufgaben und Verfeinerungen zu einer Empfehlung.
 - **Interaktiver Werkzeugfinder**: Deterministische Entscheidungslogik (maximal 3 Fragen, dynamisches Überspringen nicht benötigter Fragen, Zurück/Neustart, konkrete Empfehlung mit Praxisbeispiel, Vorteilen, Einschränkungen und nächstem Schritt).
-- **Dynamischer Funktionsvergleich**: 14 Kriterien, Werkzeug- und Kategoriefilter, Suchfeld, Hervorhebung von Unterschieden, Gemeinsamkeiten-Zusammenfassung, Verifizierungsstatus („Bestätigt“, „In Prüfung“, „Nicht verifiziert“) sowie mobiler Kartenvergleich.
+- **Dynamischer Funktionsvergleich**: 14 Kriterien für alle 22 Werkzeuge, Werkzeug- und Kategoriefilter, Suchfeld, Hervorhebung von Unterschieden, Gemeinsamkeiten-Zusammenfassung, Verifizierungsstatus („Bestätigt“, „In Prüfung“, „Nicht verifiziert“) sowie mobiler Kartenvergleich.
 - **Praxis-Rezepte als prüfbare Experimente**: 25 rollenbasierte Rezepte in acht Rollen – inklusive Finance & Controlling und Marketing & Kommunikation. Vor jedem Prompt steht ein Datencheck (Testdaten / freigegebene interne Daten / gesperrt). Jedes Rezept enthält ein Pflicht-Erfolgskriterium, einen Prüfschritt und eine Folgeaktion; gemessene Zeit vor/nach und der Prüferfolg werden als Protokoll lokal im Browser gespeichert. Erfahrungswerte zur Zeitersparnis sind sichtbar als „nicht gemessen“ gekennzeichnet.
 - **Interaktives Praxislabor**: 7 geführte Lernmodule mit Schritt-für-Schritt-Simulation (ohne echte M365-Aktionen oder Datenspeicherung), darunter ein quellengebundenes Controlling-Notizbuch und ein markenkonformer Kampagnen-Workspace.
 - **Prompt-Baukasten**: 14 Schnellstart-Vorlagen, 6 Ziele, 4 Zielgruppen, 7 Ausgabeformate und 6 Qualitäts- und Sicherheitsregeln (u. a. Datencheck, Markenregeln, Vier-Augen-Kennzeichnung).
 - **Wissensbibliothek & Wissenscheck**: 20 KiKA-basierte Lernmodule mit Redaktionsmodus (lokal) sowie 30 Quizfragen (Single Choice, Multiple Choice, Szenarien) mit sofortigem Feedback und Verlinkung zu passenden Lernmodulen.
 - **Aktualitäts- & Quellenverwaltung**: Sichtbarer Ausgangsstand (`10.12.2026`), Statusberechnung ohne vorgetäuschte Prüfung und verlinkte Microsoft-Quellen.
-- **Content-Betrieb**: Register mit 104 Inhalten (Rezepte, Lernmodule, Quizfragen, Wissensmodule, Prompt-Vorlagen, Rollenpfade) inklusive Owner als Fachredaktion-Rolle, Version, letzter Prüfung, Quellen und Prüfstatus. Die fachliche Freigabe steht derzeit für alle Inhalte aus.
+- **Content-Betrieb**: Register mit 140 Inhalten (Rezepte, Lernmodule, Quizfragen, Wissensmodule, Prompt-Vorlagen, Rollenpfade, Werkzeuge, Vergleichskriterien) inklusive Owner als Fachredaktion-Rolle, Version, letzter Prüfung, Quellen und Prüfstatus. Die fachliche Freigabe steht derzeit für alle Inhalte aus.
 
 ## Projektstruktur
 ```text

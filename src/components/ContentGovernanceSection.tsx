@@ -11,6 +11,8 @@ const KIND_LABELS: Record<ContentKind, string> = {
   knowledge: 'Wissensmodule',
   preset: 'Prompt-Vorlagen',
   path: 'Rollenpfade',
+  product: 'Werkzeuge',
+  criterion: 'Vergleichskriterien',
 };
 
 const KIND_ORDER: ContentKind[] = [
@@ -20,6 +22,8 @@ const KIND_ORDER: ContentKind[] = [
   'knowledge',
   'preset',
   'path',
+  'product',
+  'criterion',
 ];
 
 const STATUS_LABELS: Record<ContentReviewStatus, string> = {

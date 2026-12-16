@@ -426,6 +426,441 @@ export const PRODUCTS: ProductInfo[] = [
     whenNotToUse:
       'Nicht als Ersatz für streng versionierte Verträge oder finale Kundenangebote nutzen – dafür nach der Abstimmung in Word exportieren.',
   },
+  {
+    id: 'copilot-chat',
+    name: 'Copilot Chat',
+    subtitle: 'Zentraler Chat für Arbeit und Web',
+    shortDescription:
+      'Chat-Oberfläche in der Microsoft 365 Copilot App für Fragen, Entwürfe und Recherche mit Arbeitskontext (Work) oder Web.',
+    primaryPurpose:
+      'Schnelle Antworten, Entwürfe und Zusammenfassungen im Chat – je nach Modus auf Arbeitsdaten oder Web gestützt.',
+    whatItDoesBetter:
+      'Bündelt Fragen, Dateien, Agenten und Pages in einer Oberfläche, ohne dass du zwischen Apps wechseln musst.',
+    typicalUseCase:
+      'Kurzrecherche, Umformulierungen, Zusammenfassungen und Vorbereitung von Mails, Terminen oder Entscheidungen.',
+    targetAudience:
+      'Alle Mitarbeitenden; als Chat-Basis ohne Copilot-Add-on nutzbar, mit Lizenz für Work-Grounding.',
+    availabilityCategory: 'sofort',
+    keyStrengths: [
+      'Work- und Web-Grounding je nach gewähltem Modus',
+      'Zugriff auf berechtigte Microsoft-365-Inhalte',
+      'Einstieg in Agenten, Pages, Projekte und Workspaces',
+    ],
+    knownLimitations: [
+      'Copilot Chat Basis und M365 Copilot unterscheiden sich in Funktion und Datenzugriff',
+      'Antworten und Quellen müssen geprüft werden',
+      'Kein dauerhafter Arbeitsbereich ohne Projekt oder Workspace',
+    ],
+    prerequisites: [
+      'Microsoft 365 Copilot App',
+      'Für Work-Grounding: berechtigte Microsoft 365 Copilot-Lizenz; Chat-Basis mit EDP für Web und Einzeldateien',
+    ],
+    statusBadge: 'Sofort nutzbar · Chat',
+    officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
+    freeTrainingUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    freeTrainingTitle: 'Microsoft Learn: Copilot im Arbeitsalltag (MS-4004)',
+    sourceIds: ['ms-learn-copilot', 'ms-learn-training-catalog'],
+    relatedLibraryId: 'KIKA-006',
+    licenseSummary:
+      'Copilot Chat ist in der Basisversion ohne Copilot-Add-on verfügbar. Work-Grounding und erweiterte Funktionen erfordern je nach Tenant die Microsoft 365 Copilot-Lizenz.',
+    whenNotToUse:
+      'Wenn du einen dauerhaften, geteilten Arbeitsbereich mit Quellenbindung brauchst, sind Projekt, Notizbuch oder Workspace die passendere Wahl.',
+  },
+  {
+    id: 'copilot-word',
+    name: 'Copilot in Word',
+    subtitle: 'Entwerfen, prüfen und überarbeiten im Dokument',
+    shortDescription:
+      'Assistent in Word für Entwürfe, Umformulierungen, Zusammenfassungen und quellengestützte Textarbeit.',
+    primaryPurpose:
+      'Dokumente entwerfen, strukturieren und auf Basis eigener Dateien überarbeiten.',
+    whatItDoesBetter:
+      'Arbeitet direkt im geöffneten Dokument mit Absätzen, Kommentaren und referenzierten Dateien – ohne Copy-and-paste.',
+    typicalUseCase:
+      'Berichte, Konzepte, Kommentare, Interviewleitfäden oder längere Textentwürfe.',
+    targetAudience:
+      'Mitarbeitende, die regelmäßig Dokumente verfassen oder überarbeiten.',
+    availabilityCategory: 'sofort',
+    keyStrengths: [
+      'Direkter Bezug auf das geöffnete Dokument und referenzierte Dateien',
+      'Umformulieren, Kürzen und Zusammenfassen im Textkontext',
+      'Entwürfe mit definierter Struktur, Länge und Tonalität',
+    ],
+    knownLimitations: [
+      'Änderungen müssen fachlich geprüft werden',
+      'Kann bei fehlenden Fakten plausible Ergänzungen erfinden',
+      'Setzt eine Microsoft 365 Copilot-Lizenz voraus',
+    ],
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz',
+      'Word im Web oder Desktop; Datei in OneDrive/SharePoint für Referenzen',
+    ],
+    statusBadge: 'In Word · Lizenz nötig',
+    officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
+    freeTrainingUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    freeTrainingTitle: 'Microsoft Learn: Copilot in Word & Chat (MS-4004)',
+    sourceIds: ['ms-learn-copilot', 'ms-learn-training-catalog'],
+    relatedLibraryId: 'KIKA-006',
+    licenseSummary:
+      'Erfordert die Microsoft 365 Copilot-Lizenz. Dokumentinhalte müssen nach den Organisationsregeln zur Verarbeitung freigegeben sein.',
+    whenNotToUse:
+      'Für quellenstrikte Recherche über viele Dokumente sind Notizbuch, Workspace oder Copilot Chat die bessere Wahl.',
+  },
+  {
+    id: 'copilot-excel',
+    name: 'Copilot in Excel',
+    subtitle: 'Daten verstehen, formen und analysieren',
+    shortDescription:
+      'Assistent direkt in Excel für Formeln, Formatierung, Analysehinweise und Erklärungen in der geöffneten Arbeitsmappe.',
+    primaryPurpose:
+      'Tabellen strukturieren, Formeln vorschlagen und Auffälligkeiten in der geöffneten Arbeitsmappe analysieren.',
+    whatItDoesBetter:
+      'Arbeitet direkt auf der formatierten Excel-Tabelle statt auf losen Textkopien.',
+    typicalUseCase:
+      'Plan-Ist-Werte, Reisekosten, Exporte und Lizenzlisten strukturieren und auswerten.',
+    targetAudience:
+      'Mitarbeitende mit Zahlen, Tabellen und Berichten, z. B. Controlling und Fachabteilungen.',
+    availabilityCategory: 'sofort',
+    keyStrengths: [
+      'Arbeitet direkt auf der geöffneten, formatierten Tabelle',
+      'Schlägt Formeln, Formatierungen und Erklärungen vor',
+      'Ergänzt den Analyst Agent bei dateiübergreifenden Analysen',
+    ],
+    knownLimitations: [
+      'Summen, Formeln und Prozentwerte müssen nachgerechnet werden',
+      'Aussagekraft hängt von sauberer Tabellenstruktur ab',
+      'Setzt eine Microsoft 365 Copilot-Lizenz voraus',
+    ],
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz',
+      'Excel im Web oder Desktop; Tabelle in OneDrive/SharePoint mit aktivem AutoSave',
+    ],
+    statusBadge: 'In Excel · Lizenz nötig',
+    officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
+    freeTrainingUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    freeTrainingTitle: 'Microsoft Learn: Copilot in Excel anwenden (MS-4004)',
+    sourceIds: ['ms-learn-copilot', 'ms-learn-training-catalog'],
+    licenseSummary:
+      'Erfordert die Microsoft 365 Copilot-Lizenz. Für dateiübergreifende Analysen kann zusätzlich der Analyst Agent passend sein.',
+    whenNotToUse:
+      'Für mehrere Dateien, große CSV-Strecken oder aufwendige Visualisierungen ist der Analyst Agent oft die bessere Wahl.',
+  },
+  {
+    id: 'copilot-powerpoint',
+    name: 'Copilot in PowerPoint',
+    subtitle: 'Folien entwerfen und verdichten',
+    shortDescription:
+      'Assistent in PowerPoint, der Präsentationen aus Dokumenten erzeugt, umstrukturiert und Sprechnotizen ergänzt.',
+    primaryPurpose:
+      'Präsentationen und Folienstrukturen aus vorhandenen Inhalten entwerfen und überarbeiten.',
+    whatItDoesBetter:
+      'Macht aus einem Konzept oder Bericht schnell eine Folienstruktur und kürzt Textwände zu Kernaussagen.',
+    typicalUseCase:
+      'Management-Präsentation aus einem Word-Konzept, Foliensatz überarbeiten oder Sprechnotizen ergänzen.',
+    targetAudience:
+      'Mitarbeitende, die Präsentationen erstellen oder vortragen.',
+    availabilityCategory: 'sofort',
+    keyStrengths: [
+      'Erstellt Folienstrukturen aus vorhandenen Dateien',
+      'Kürzt Texte und ergänzt Sprechernotizen',
+      'Arbeitet im eigenen Firmen-Template weiter',
+    ],
+    knownLimitations: [
+      'Design, Layout und Zahlen müssen fachlich nachgearbeitet werden',
+      'Große Dokumente können die Detailtiefe begrenzen',
+      'Setzt eine Microsoft 365 Copilot-Lizenz voraus',
+    ],
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz',
+      'PowerPoint im Web oder Desktop; Quelldokument in OneDrive/SharePoint',
+    ],
+    statusBadge: 'In PowerPoint · Lizenz nötig',
+    officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
+    freeTrainingUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    freeTrainingTitle: 'Microsoft Learn: Präsentationen mit Copilot (MS-4004)',
+    sourceIds: ['ms-learn-copilot', 'ms-learn-training-catalog'],
+    relatedLibraryId: 'KIKA-011',
+    licenseSummary:
+      'Erfordert die Microsoft 365 Copilot-Lizenz. Für Corporate Design sollte die Präsentation im Firmen-Master gestartet werden.',
+    whenNotToUse:
+      'Für reine Textentwürfe sind Word oder Copilot Chat schneller; für Detailgrafiken bleiben Fachwerkzeuge nötig.',
+  },
+  {
+    id: 'copilot-outlook',
+    name: 'Copilot in Outlook',
+    subtitle: 'Postfach und Termine im Griff',
+    shortDescription:
+      'Assistent in Outlook für Mail-Zusammenfassungen, Antwortentwürfe, Terminvorbereitung und das Finden offener Zusagen.',
+    primaryPurpose:
+      'E-Mails und Termine schneller verstehen, vorbereiten und beantworten.',
+    whatItDoesBetter:
+      'Verdichtet lange Mail-Verläufe direkt im Postfach und entwirft Antworten im Kontext der Konversation.',
+    typicalUseCase:
+      'Lange Threads zusammenfassen, Antworten entwerfen, Zusagen und Fristen der Woche herausziehen.',
+    targetAudience:
+      'Mitarbeitende mit Postfach und Kalender in Microsoft 365.',
+    availabilityCategory: 'sofort',
+    keyStrengths: [
+      'Fasst lange E-Mail-Threads strukturiert zusammen',
+      'Entwirft Antworten im Ton der Konversation',
+      'Bereitet Termine und Besprechungsnotizen vor',
+    ],
+    knownLimitations: [
+      'Sieht nur Postfächer und Kalender, für die du berechtigt bist',
+      'Entwürfe dürfen nicht ungeprüft versendet werden',
+      'Setzt eine Microsoft 365 Copilot-Lizenz voraus',
+    ],
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz',
+      'Outlook im Web oder Desktop mit berechtigtem Postfach und Kalender',
+    ],
+    statusBadge: 'In Outlook · Lizenz nötig',
+    officialDocUrl: 'https://support.microsoft.com/de-de/copilot',
+    freeTrainingUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    freeTrainingTitle: 'Microsoft Learn: Copilot in Outlook (MS-4004)',
+    sourceIds: ['ms-learn-copilot', 'ms-support-copilot'],
+    licenseSummary:
+      'Erfordert die Microsoft 365 Copilot-Lizenz. Der Zugriff folgt den bestehenden Postfach- und Kalenderberechtigungen.',
+    whenNotToUse:
+      'Für app-übergreifende Planung mit mehreren Ausführungsschritten ist Copilot Cowork die bessere Wahl.',
+  },
+  {
+    id: 'copilot-teams',
+    name: 'Copilot in Teams',
+    subtitle: 'Meetings und Teamkommunikation',
+    shortDescription:
+      'Assistent in Teams für Meeting-Zusammenfassungen, Fragen zum Gespräch, Chat-Zusammenfassungen und Aufgabenlisten.',
+    primaryPurpose:
+      'Meetings und Team-Chats schneller erfassen, nachbereiten und durchsuchen.',
+    whatItDoesBetter:
+      'Nutzt Transkripte und Chatverläufe direkt im Team-Kontext, ohne manuelles Protokollieren.',
+    typicalUseCase:
+      'Meeting nachbereiten, offene Entscheidungen finden, Chat-Threads zusammenfassen.',
+    targetAudience:
+      'Teams-Nutzende, Meetingteilnehmende und Teamleitungen.',
+    availabilityCategory: 'sofort',
+    keyStrengths: [
+      'Meeting-Zusammenfassungen und Aufgaben aus Transkripten',
+      'Fragen an das laufende oder vergangene Meeting',
+      'Zusammenfassungen von Chat- und Kanal-Threads',
+    ],
+    knownLimitations: [
+      'Transkription und Aufzeichnung müssen aktiviert und freigegeben sein',
+      'Live-Funktionen hängen von Lizenz, Tenant und Rollout ab',
+      'KI-Zusammenfassungen müssen fachlich geprüft werden',
+    ],
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz',
+      'Teams mit aktivierter Transkription und passenden Besprechungsrichtlinien',
+    ],
+    statusBadge: 'In Teams · Lizenz nötig',
+    officialDocUrl: 'https://support.microsoft.com/de-de/copilot',
+    freeTrainingUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    freeTrainingTitle: 'Microsoft Learn: Copilot in Teams (MS-4004)',
+    sourceIds: ['ms-learn-copilot', 'ms-support-copilot'],
+    relatedLibraryId: 'KIKA-012',
+    licenseSummary:
+      'Erfordert die Microsoft 365 Copilot-Lizenz. Meeting-Transkripte und Aufzeichnungen unterliegen den Organisationsrichtlinien.',
+    whenNotToUse:
+      'Für eigene Notizen eignen sich OneNote oder Loop; für die Aufgabensteuerung danach Planner.',
+  },
+  {
+    id: 'copilot-loop',
+    name: 'Copilot in Loop',
+    subtitle: 'Gemeinsame Notizen und Arbeitsseiten',
+    shortDescription:
+      'Assistent in Loop für das Strukturieren, Zusammenfassen und Weiterbearbeiten gemeinsamer Seiten und Komponenten.',
+    primaryPurpose:
+      'Loop-Seiten und gemeinsame Notizen mit KI-Struktur und Zusammenfassungen effizienter bearbeiten.',
+    whatItDoesBetter:
+      'Arbeitet direkt am gemeinsamen Live-Inhalt, statt Ergebnisse in separate Dokumente zu kopieren.',
+    typicalUseCase:
+      'Meeting-Agenden, Projektnotizen, Checklisten und gemeinsam gepflegte Arbeitsseiten.',
+    targetAudience:
+      'Teams, die agil an gemeinsamen Notizen, Agenden und Arbeitsseiten arbeiten.',
+    availabilityCategory: 'rollout',
+    keyStrengths: [
+      'Arbeitet direkt in kollaborativen Loop-Seiten und Komponenten',
+      'Fasst Inhalte zusammen und schlägt Struktur vor',
+      'Gemeinsame Nutzung über Teams und SharePoint',
+    ],
+    knownLimitations: [
+      'Verfügbarkeit hängt vom Tenant-Rollout ab',
+      'Kein Ersatz für Projektplanung oder dauerhafte Wissensgovernance',
+      'Berechtigungen und Quellen müssen geprüft werden',
+    ],
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz bzw. freigegebene Loop-Funktion',
+      'Microsoft Loop im Tenant mit passenden Berechtigungen',
+    ],
+    statusBadge: 'Rollout · Team-Notizen',
+    officialDocUrl: 'https://support.microsoft.com/de-de/copilot',
+    freeTrainingUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    freeTrainingTitle: 'Microsoft Learn: Copilot im Arbeitsalltag (MS-4004)',
+    sourceIds: ['ms-learn-copilot', 'ms-support-copilot'],
+    relatedLibraryId: 'KIKA-014',
+    licenseSummary:
+      'Erfordert je nach Tenant eine berechtigte Copilot-Lizenz und die Freigabe von Loop-Funktionen. Loop selbst läuft über den Microsoft-365-Dienstplan.',
+    whenNotToUse:
+      'Für persönliche Notizen ist OneNote oft passender; für dauerhafte Team-Wissensseiten SharePoint.',
+  },
+  {
+    id: 'copilot-sharepoint',
+    name: 'Copilot in SharePoint',
+    subtitle: 'Sites, Seiten und Wissensquellen',
+    shortDescription:
+      'Assistent in SharePoint für Zusammenfassungen, Seitenerstellung und Arbeit auf berechtigten Site-Inhalten.',
+    primaryPurpose:
+      'Berechtigte SharePoint-Inhalte zusammenfassen, Seiten erstellen und Wissensarbeit unterstützen.',
+    whatItDoesBetter:
+      'Nutzt die Site als fachlichen Kontext und erzeugt Inhalte direkt im Ablage- und Berechtigungsrahmen des Teams.',
+    typicalUseCase:
+      'Intranet-Seiten, Team-Wissensbasis, Richtlinienzusammenfassungen und Site-Inhalte pflegen.',
+    targetAudience:
+      'Intranet-, Wissens- und Teamverantwortliche sowie Seitenbetreiber.',
+    availabilityCategory: 'sofort',
+    keyStrengths: [
+      'Arbeitet auf berechtigten SharePoint-Inhalten',
+      'Unterstützt beim Erstellen und Zusammenfassen von Seiten',
+      'Gute Grundlage für Wissens- und Intranet-Arbeit',
+    ],
+    knownLimitations: [
+      'Sieht nur Inhalte, für die du berechtigt bist',
+      'Qualität hängt von Informationsarchitektur und Pflege ab',
+      'Veröffentlichung und Freigabe bleiben menschliche Aufgaben',
+    ],
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz',
+      'SharePoint-Site mit passenden Berechtigungen und SharePoint-Dienstplan',
+    ],
+    statusBadge: 'In SharePoint · Site-Kontext',
+    officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
+    freeTrainingUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    freeTrainingTitle: 'Microsoft Learn: Copilot im Arbeitsalltag (MS-4004)',
+    sourceIds: ['ms-learn-copilot', 'ms-learn-training-catalog'],
+    relatedLibraryId: 'KIKA-016',
+    licenseSummary:
+      'Erfordert die Microsoft 365 Copilot-Lizenz sowie einen SharePoint-Dienstplan. Die Site-Berechtigungen gelten unverändert weiter.',
+    whenNotToUse:
+      'Für schnell wechselnde Textarbeit in Word oder Chat ist der direkte Weg oft schneller; SharePoint braucht Informationspflege.',
+  },
+  {
+    id: 'copilot-onenote',
+    name: 'Copilot in OneNote',
+    subtitle: 'Notizen strukturieren und ergänzen',
+    shortDescription:
+      'Assistent in OneNote, der Notizen zusammenfasst, gliedert und daraus Entwürfe oder Aufgaben ableitet.',
+    primaryPurpose:
+      'Notizen schneller ordnen, verdichten und für die nächste Aktion aufbereiten.',
+    whatItDoesBetter:
+      'Hält persönliche und geteilte Notizen an einem Ort und bereitet daraus strukturierte Texte vor.',
+    typicalUseCase:
+      'Meeting-Notizen, Recherche-Sammlungen, persönliche Wissensspeicher und Vorbereitungsnotizen.',
+    targetAudience:
+      'Einzelpersonen und kleinere Teams mit OneNote-Notizbüchern.',
+    availabilityCategory: 'sofort',
+    keyStrengths: [
+      'Fasst Notizseiten zusammen und schlägt Gliederungen vor',
+      'Leitet Entwürfe und Aufgaben aus Notizen ab',
+      'Direkte Arbeit im persönlichen Notizbuch',
+    ],
+    knownLimitations: [
+      'Weniger kollaborativ als Loop',
+      'Keine Projektsteuerung oder dauerhafte Freigabe-Governance',
+      'Funktionsumfang hängt vom Tenant-Rollout ab',
+    ],
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz',
+      'OneNote im Web oder Desktop mit berechtigtem Notizbuch',
+    ],
+    statusBadge: 'In OneNote · Notizen',
+    officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
+    freeTrainingUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    freeTrainingTitle: 'Microsoft Learn: Copilot im Arbeitsalltag (MS-4004)',
+    sourceIds: ['ms-learn-copilot', 'ms-support-copilot'],
+    licenseSummary:
+      'Erfordert die Microsoft 365 Copilot-Lizenz; OneNote ist über den Microsoft-365-Dienstplan verfügbar.',
+    whenNotToUse:
+      'Für Echtzeit-Zusammenarbeit an gemeinsamen Seiten ist Loop oder SharePoint die bessere Wahl.',
+  },
+  {
+    id: 'copilot-planner',
+    name: 'Copilot in Planner',
+    subtitle: 'Projekte planen und Aufgaben steuern',
+    shortDescription:
+      'Assistent in Planner für Aufgabenstrukturen, Projektpläne, Status und Zusammenfassungen von Planner-Daten.',
+    primaryPurpose:
+      'Projektpläne entwerfen, Aufgaben strukturieren und den Planstatus nachvollziehbar zusammenfassen.',
+    whatItDoesBetter:
+      'Macht aus Kickoff-Notizen oder Statusinformationen direkt eine Aufgabenstruktur mit Verantwortlichkeiten.',
+    typicalUseCase:
+      'Neues Projekt aufsetzen, Statusbericht aus Planner, Aufgaben aus Meetings nachverfolgen.',
+    targetAudience:
+      'Projektleitungen, Teamleitungen und Teams mit wiederkehrenden Planungsaufgaben.',
+    availabilityCategory: 'rollout',
+    keyStrengths: [
+      'Erzeugt Aufgabenstrukturen und Buckets aus Projektnotizen',
+      'Fasst Planstatus und offene Punkte zusammen',
+      'Verbindet Planung mit Meetings und Teams',
+    ],
+    knownLimitations: [
+      'Project Manager Agent und erweiterte Funktionen sind lizenz- und rolloutabhängig',
+      'Aufwandsschätzungen und Abhängigkeiten müssen geprüft werden',
+      'Kein Ersatz für Projektgovernance und Budgetkontrolle',
+    ],
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz',
+      'Planner-Plan mit passenden Berechtigungen; für Agent-Funktionen ggf. zusätzliche Lizenz',
+    ],
+    statusBadge: 'Rollout · Projektplanung',
+    officialDocUrl: 'https://support.microsoft.com/de-de/copilot',
+    freeTrainingUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    freeTrainingTitle: 'Microsoft Learn: Copilot im Arbeitsalltag (MS-4004)',
+    sourceIds: ['ms-learn-copilot', 'ms-support-copilot'],
+    licenseSummary:
+      'Erfordert die Microsoft 365 Copilot-Lizenz. Erweiterte Funktionen wie der Project Manager Agent können zusätzlich lizenz- und rolloutabhängig sein.',
+    whenNotToUse:
+      'Für persönliche Notizen oder einfache Checklisten ohne Projektstruktur sind OneNote, Loop oder Microsoft To Do oft schneller.',
+  },
+  {
+    id: 'github-copilot',
+    name: 'GitHub Copilot',
+    subtitle: 'KI-Unterstützung für Entwicklungsteams',
+    shortDescription:
+      'KI-Assistent für Code-Vorschläge, Erklärungen, Tests, Refactoring und Pull-Request-Reviews in GitHub und der IDE.',
+    primaryPurpose:
+      'Entwicklungsarbeit beschleunigen und Reviews systematischer vorbereiten.',
+    whatItDoesBetter:
+      'Arbeitet direkt im Repository und im Pull Request – mit Code-Kontext statt allgemeiner Textbeschreibung.',
+    typicalUseCase:
+      'Code-Review vorbereiten, Legacy-Code mit Charakterisierungstests refaktorisieren, Fehlerfälle erklären.',
+    targetAudience:
+      'Entwicklerinnen und Entwickler, Tech Leads und DevOps-Teams.',
+    availabilityCategory: 'erweitert',
+    keyStrengths: [
+      'Inline-Vorschläge und Chat in der IDE',
+      'Pull-Request-Reviews mit Priorisierung nach Schweregrad',
+      'Unterstützt Tests, Erklärungen und schrittweises Refactoring',
+    ],
+    knownLimitations: [
+      'Ersetzt kein menschliches Approval und keine CI/CD-Prüfungen',
+      'Branch Protection, Tests und SAST bleiben Pflicht',
+      'Eigenes Lizenzmodell und eigene Governance erforderlich',
+    ],
+    prerequisites: [
+      'GitHub-Copilot-Abonnement (z. B. Business oder Enterprise)',
+      'GitHub-Repository und passende Entwicklungsrechte',
+    ],
+    statusBadge: 'Entwickler-Tool · Eigenes Abo',
+    officialDocUrl: 'https://docs.github.com/de/copilot',
+    freeTrainingUrl: 'https://learn.microsoft.com/de-de/training/browse/?products=github-copilot',
+    freeTrainingTitle: 'Microsoft Learn: GitHub Copilot Schulungen',
+    sourceIds: ['github-copilot-docs', 'ms-learn-training-catalog'],
+    licenseSummary:
+      'GitHub Copilot ist ein eigenes Abonnement und nicht in der Microsoft 365 Copilot-Lizenz enthalten. Abrechnung und Governance laufen über GitHub bzw. die Organisation.',
+    whenNotToUse:
+      'Für allgemeine Text-, Office- oder Rechercheaufgaben sind die Microsoft-365-Copilot-Werkzeuge passender.',
+  },
 ];
 
 export const PRODUCT_MAP: Record<CatalogToolId, ProductInfo> = Object.fromEntries(

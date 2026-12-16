@@ -4,8 +4,10 @@ import type {
   ContentSourceRef,
   PracticeRecipe,
 } from '../types/domain';
+import { COMPARISON_CRITERIA } from './comparison';
 import { KNOWLEDGE_MODULES } from './knowledgeLibrary';
 import { LAB_MODULES } from './labs';
+import { PRODUCTS } from './products';
 import { WORKBENCH_PRESETS } from './promptBuilder';
 import { QUIZ_QUESTIONS } from './quiz';
 import { PRACTICE_RECIPES } from './recipes';
@@ -166,6 +168,39 @@ const pathEntries: ContentGovernanceEntry[] = ROLE_PATHS.map((path) => {
   });
 });
 
+const productEntries: ContentGovernanceEntry[] = PRODUCTS.map((product) =>
+  withOverride({
+    key: `product:${product.id}`,
+    kind: 'product',
+    title: product.name,
+    context: product.subtitle,
+    owner: 'Fachredaktion Werkzeuge',
+    version: CONTENT_VERSION,
+    lastReviewed: null,
+    reviewStatus: 'ausstehend',
+    sources: sourcesFromIds(product.sourceIds),
+  })
+);
+
+const criterionEntries: ContentGovernanceEntry[] = COMPARISON_CRITERIA.map(
+  (criterion) => {
+    const sourceIds = Array.from(
+      new Set(Object.values(criterion.values).map((cell) => cell.sourceId))
+    );
+    return withOverride({
+      key: `criterion:${criterion.id}`,
+      kind: 'criterion',
+      title: criterion.label,
+      context: criterion.category,
+      owner: 'Fachredaktion Vergleich',
+      version: CONTENT_VERSION,
+      lastReviewed: null,
+      reviewStatus: 'ausstehend',
+      sources: sourcesFromIds(sourceIds),
+    });
+  }
+);
+
 export const CONTENT_GOVERNANCE: ContentGovernanceEntry[] = [
   ...recipeEntries,
   ...labEntries,
@@ -173,6 +208,8 @@ export const CONTENT_GOVERNANCE: ContentGovernanceEntry[] = [
   ...knowledgeEntries,
   ...presetEntries,
   ...pathEntries,
+  ...productEntries,
+  ...criterionEntries,
 ];
 
 export function getGovernanceEntry(

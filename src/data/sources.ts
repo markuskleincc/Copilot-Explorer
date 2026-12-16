@@ -85,6 +85,18 @@ export const SOURCES: SourceEntry[] = [
     summary:
       'Offizieller, kostenloser Trainingskatalog von Microsoft mit Lernpfaden, Kursen und Modulen für Einsteiger bis Fortgeschrittene.',
   },
+  {
+    id: 'github-copilot-docs',
+    title: 'GitHub Copilot – Dokumentation',
+    publisher: 'GitHub',
+    url: 'https://docs.github.com/de/copilot',
+    sourceDate: '2026-12-16',
+    reviewedDate: null,
+    status: 'BESTÄTIGT',
+    category: 'offiziell',
+    summary:
+      'Offizielle Dokumentation zu GitHub Copilot, Code-Vervollständigung, Chat, Pull-Request-Reviews und Governance.',
+  },
 ];
 
 export const SOURCE_MAP: Record<string, SourceEntry> = Object.fromEntries(

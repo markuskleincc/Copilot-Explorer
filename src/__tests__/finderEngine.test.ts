@@ -6,6 +6,7 @@ import {
   needsRefinementQuestion,
   TASK_OPTIONS,
 } from '../logic/finderEngine';
+import { PRODUCTS } from '../data/products';
 
 describe('finderEngine (Task-First)', () => {
   it('liefert null bei fehlenden Antworten', () => {
@@ -87,5 +88,54 @@ describe('finderEngine (Task-First)', () => {
     expect(
       evaluateFinder({ task: 'capture_share' })?.relatedRecipeId
     ).toBeUndefined();
+  });
+
+  it('führt jedes Werkzeug aus dem Lexikon in mindestens einer Finder-Empfehlung', () => {
+    const discovered = new Set<string>();
+
+    for (const task of TASK_OPTIONS) {
+      const refinement = getRefinementPrompt(task.value);
+      const refinements = refinement
+        ? refinement.options.map((option) => option.value)
+        : [undefined];
+
+      for (const selectedRefinement of refinements) {
+        const recommendation = evaluateFinder({
+          task: task.value,
+          refinement: selectedRefinement,
+        });
+        expect(recommendation).not.toBeNull();
+        recommendation?.toolIds.forEach((toolId) => discovered.add(toolId));
+        recommendation?.alternatives.forEach((alternative) => {
+          if (alternative.toolId !== 'combination') {
+            discovered.add(alternative.toolId);
+          }
+        });
+      }
+    }
+
+    for (const product of PRODUCTS) {
+      expect(discovered.has(product.id)).toBe(true);
+    }
+  });
+
+  it('empfiehlt die neuen App-Oberflächen für die neuen Aufgaben', () => {
+    const expectations = [
+      ['ask_copilot', 'Copilot Chat'],
+      ['write_document', 'Copilot in Word'],
+      ['create_presentation', 'Copilot in PowerPoint'],
+      ['manage_email', 'Copilot in Outlook'],
+      ['team_collaboration', 'Copilot in Teams'],
+      ['plan_work', 'Copilot in Planner'],
+      ['develop_code', 'GitHub Copilot'],
+    ] as const;
+
+    for (const [task, expectedTool] of expectations) {
+      expect(evaluateFinder({ task })?.recommendedTool).toBe(expectedTool);
+    }
+
+    expect(evaluateFinder({ task: 'analyze_data' })?.toolIds).toContain(
+      'copilot-excel'
+    );
   });
 });

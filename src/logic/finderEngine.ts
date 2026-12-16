@@ -49,6 +49,48 @@ export const TASK_OPTIONS: FinderOption<FinderTask>[] = [
     description:
       'Agenda, Live-Notizen, Entscheidungen und Aufgaben sauber im Team festhalten.',
   },
+  {
+    value: 'ask_copilot',
+    label: 'Kurze Frage, Entwurf oder Idee im Chat klären',
+    description:
+      'Schnelle Antwort, Formulierung oder Zusammenfassung ohne Spezialwerkzeug.',
+  },
+  {
+    value: 'write_document',
+    label: 'Dokumente, Berichte & Texte in Word entwerfen und überarbeiten',
+    description:
+      'Aus Stichpunkten oder Dateien einen strukturierten Text machen, kürzen, umformulieren und prüfen.',
+  },
+  {
+    value: 'create_presentation',
+    label: 'Präsentationen aus Inhalten erstellen und Folien verdichten',
+    description:
+      'Aus einem Konzept, Bericht oder Stichpunkten einen Foliensatz mit klarer Storyline bauen.',
+  },
+  {
+    value: 'manage_email',
+    label: 'E-Mails und Termine im Outlook-Arbeitsalltag steuern',
+    description:
+      'Lange Mail-Threads zusammenfassen, Antworten entwerfen und Termine vorbereiten.',
+  },
+  {
+    value: 'team_collaboration',
+    label: 'Teamarbeit, Meetings und Wissen in Teams & Co. organisieren',
+    description:
+      'Meeting-Erkenntnisse, Team-Chats, Notizen und Wissensseiten gemeinsam nutzbar machen.',
+  },
+  {
+    value: 'plan_work',
+    label: 'Projekte und Aufgaben in Planner planen und nachverfolgen',
+    description:
+      'Aufgabenstruktur, Verantwortlichkeiten und Status aus Projektdaten ableiten.',
+  },
+  {
+    value: 'develop_code',
+    label: 'Code schreiben, prüfen und refaktorisieren (GitHub Copilot)',
+    description:
+      'Unterstützung für Entwicklung, Tests und Pull-Request-Reviews.',
+  },
 ];
 
 export function getRefinementPrompt(task: FinderTask | undefined): {
@@ -183,6 +225,16 @@ const RECOMMENDATIONS: Record<string, FinderRecommendation> = {
         name: 'Copilot Workspace',
         reason: 'Besser, wenn viele Dateien, Besprechungsnotizen und ein längerer Projektstrom gebündelt werden.',
       },
+      {
+        toolId: 'copilot-loop',
+        name: 'Copilot in Loop',
+        reason: 'Wenn das Ergebnis als gemeinsam gepflegte Live-Seite im Team weiterleben soll.',
+      },
+      {
+        toolId: 'copilot-onenote',
+        name: 'Copilot in OneNote',
+        reason: 'Wenn persönliche Notizen und Protokolle im Notizbuch bleiben sollen.',
+      },
     ],
   },
   researcher: {
@@ -276,7 +328,7 @@ const RECOMMENDATIONS: Record<string, FinderRecommendation> = {
   analyst: {
     id: 'rec-analyst',
     recommendedTool: 'Analyst Agent (oder Copilot in Excel)',
-    toolIds: ['analyst'],
+    toolIds: ['analyst', 'copilot-excel'],
     isCombination: false,
     reasoning:
       'Der Analyst Agent denkt wie ein Datenanalyst über rohe Tabellen hinweg, führt Berechnungen sauber aus und erstellt Visualisierungen.',
@@ -594,6 +646,11 @@ const RECOMMENDATIONS: Record<string, FinderRecommendation> = {
         name: 'Copilot-Projekt',
         reason: 'Bereits heute nutzbar, um zugehörige Aufgaben und Outputs strukturiert zu sammeln.',
       },
+      {
+        toolId: 'copilot-outlook',
+        name: 'Copilot in Outlook',
+        reason: 'Wenn Postfach und Kalender im Mittelpunkt stehen und die Aufgabe dort bleiben soll.',
+      },
     ],
   },
   facilitatorLoop: {
@@ -649,7 +706,287 @@ const RECOMMENDATIONS: Record<string, FinderRecommendation> = {
         name: 'Copilot Pages',
         reason: 'Ideal, um die fertige Meeting-Auswertung danach mit dem Team weiterzubearbeiten.',
       },
+      {
+        toolId: 'copilot-teams',
+        name: 'Copilot in Teams',
+        reason: 'Für Zusammenfassungen und Fragen direkt im Meeting- und Teamkontext.',
+      },
+      {
+        toolId: 'copilot-planner',
+        name: 'Copilot in Planner',
+        reason: 'Wenn Aufgaben nach dem Meeting strukturiert weiterlaufen sollen.',
+      },
     ],
+  },
+  chat: {
+    id: 'rec-chat',
+    recommendedTool: 'Copilot Chat',
+    toolIds: ['copilot-chat'],
+    isCombination: false,
+    reasoning:
+      'Copilot Chat ist der schnellste Einstieg für einzelne Fragen, Entwürfe und Zusammenfassungen – je nach Modus mit Web- oder Arbeitskontext.',
+    practiceExample:
+      'Eine Notiz in Klartext umformulieren, eine kurze Entscheidungsvorlage entwerfen oder eine Frage anhand berechtigter Arbeitsinhalte klären.',
+    advantages: [
+      'Schneller Einstieg ohne Spezialwerkzeug',
+      'Work- und Web-Grounding je nach Modus',
+      'Übergabe an Pages, Agenten und weitere Copilot-Werkzeuge möglich',
+    ],
+    limitations: [
+      'Kein dauerhafter Projektkontext ohne Projekt oder Workspace',
+      'Antworten und Quellen müssen geprüft werden',
+      'Funktionsumfang unterscheidet sich zwischen Chat-Basis und M365 Copilot',
+    ],
+    prerequisites: [
+      'Microsoft 365 Copilot App',
+      'Für Work-Grounding: berechtigte Microsoft 365 Copilot-Lizenz',
+    ],
+    nextStep:
+      'Öffne Copilot Chat, wähle „Arbeit“ oder „Web“ und beschreibe Ziel, Kontext und Ausgabeformat.',
+    officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
+    sourceIds: ['ms-learn-copilot', 'ms-learn-training-catalog'],
+    alternatives: [
+      {
+        toolId: 'copilot-word',
+        name: 'Copilot in Word',
+        reason: 'Wenn der Text direkt in einem Dokument entstehen und weiterbearbeitet werden soll.',
+      },
+      {
+        toolId: 'copilot-teams',
+        name: 'Copilot in Teams',
+        reason: 'Wenn der Chat im Meeting- oder Teamkontext stattfinden soll.',
+      },
+    ],
+  },
+  word: {
+    id: 'rec-word',
+    recommendedTool: 'Copilot in Word',
+    toolIds: ['copilot-word'],
+    isCombination: false,
+    reasoning:
+      'Copilot in Word arbeitet direkt im geöffneten Dokument und kann Entwürfe, Kürzungen und Umformulierungen anhand deiner Dateien vornehmen.',
+    practiceExample:
+      'Monatskommentar, Konzept oder Interviewleitfaden aus Stichpunkten strukturiert entwerfen.',
+    advantages: [
+      'Arbeitet direkt im Dokument mit bestehendem Text',
+      'Bezieht Dateien per Referenz ein',
+      'Steuert Struktur, Länge und Tonalität über den Prompt',
+    ],
+    limitations: [
+      'Text und Fakten müssen fachlich geprüft werden',
+      'Kann bei fehlendem Kontext plausible Ergänzungen erfinden',
+      'Setzt eine Microsoft 365 Copilot-Lizenz voraus',
+    ],
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz',
+      'Word im Web oder Desktop; Quelldateien in OneDrive/SharePoint',
+    ],
+    nextStep:
+      'Öffne dein Dokument, starte Copilot im Menüband und nenne Ziel, Zielgruppe, Quellen und Format.',
+    officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
+    sourceIds: ['ms-learn-copilot', 'ms-learn-training-catalog'],
+    relatedRecipeId: 'recipe-fin-month-commentary',
+    alternatives: [
+      {
+        toolId: 'copilot-chat',
+        name: 'Copilot Chat',
+        reason: 'Wenn du schnell einen Entwurf brauchst und noch kein Dokument geöffnet ist.',
+      },
+    ],
+  },
+  powerpoint: {
+    id: 'rec-powerpoint',
+    recommendedTool: 'Copilot in PowerPoint',
+    toolIds: ['copilot-powerpoint'],
+    isCombination: false,
+    reasoning:
+      'Copilot in PowerPoint erzeugt aus einem Dokument oder einer Gliederung einen Foliensatz und hilft beim Verdichten der Inhalte.',
+    practiceExample:
+      'Aus einem Word-Konzept in 15 Minuten eine Management-Präsentation mit acht Folien vorbereiten.',
+    advantages: [
+      'Erstellt Folienstrukturen aus vorhandenen Inhalten',
+      'Kürzt Textwände und ergänzt Sprechernotizen',
+      'Arbeitet im eigenen Firmen-Template weiter',
+    ],
+    limitations: [
+      'Layout und Zahlen müssen nachgearbeitet werden',
+      'Große Dokumente können die Detailtiefe begrenzen',
+      'Setzt eine Microsoft 365 Copilot-Lizenz voraus',
+    ],
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz',
+      'PowerPoint im Web oder Desktop; Quelldokument in OneDrive/SharePoint',
+    ],
+    nextStep:
+      'Öffne PowerPoint im Firmen-Master, starte Copilot und wähle „Präsentation aus Datei erstellen“.',
+    officialDocUrl: 'https://learn.microsoft.com/de-de/copilot/microsoft-365/',
+    sourceIds: ['ms-learn-copilot', 'ms-learn-training-catalog'],
+    relatedRecipeId: 'recipe-ppt-from-doc',
+    alternatives: [
+      {
+        toolId: 'copilot-chat',
+        name: 'Copilot Chat',
+        reason: 'Wenn du zuerst nur die Storyline und Folienstruktur entwerfen willst.',
+      },
+    ],
+  },
+  outlook: {
+    id: 'rec-outlook',
+    recommendedTool: 'Copilot in Outlook',
+    toolIds: ['copilot-outlook'],
+    isCombination: false,
+    reasoning:
+      'Copilot in Outlook verdichtet Mail-Verläufe, entwirft Antworten und hilft beim Finden offener Zusagen und Termine.',
+    practiceExample:
+      'Einen 18-teiligen Mail-Thread in drei Zeilen zusammenfassen und eine Antwort mit klarer Entscheidungsfrage entwerfen.',
+    advantages: [
+      'Arbeitet direkt im Postfach und Kalender',
+      'Entwirft Antworten im Kontext der Konversation',
+      'Zieht Zusagen und Fristen aus E-Mails und Chats',
+    ],
+    limitations: [
+      'Nur berechtigte Postfächer und Kalender sichtbar',
+      'Entwürfe nie ungeprüft senden',
+      'Setzt eine Microsoft 365 Copilot-Lizenz voraus',
+    ],
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz',
+      'Outlook im Web oder Desktop mit berechtigtem Postfach',
+    ],
+    nextStep:
+      'Öffne die Mail oder den Termin, starte Copilot und frage gezielt nach Entscheidung, Zusagen oder Antwortentwurf.',
+    officialDocUrl: 'https://support.microsoft.com/de-de/copilot',
+    sourceIds: ['ms-learn-copilot', 'ms-support-copilot'],
+    relatedRecipeId: 'recipe-outlook-commitments',
+    alternatives: [
+      {
+        toolId: 'cowork',
+        name: 'Copilot Cowork',
+        reason: 'Wenn Mails, Termine und weitere Arbeitsschritte app-übergreifend geplant werden sollen.',
+      },
+      {
+        toolId: 'copilot-chat',
+        name: 'Copilot Chat',
+        reason: 'Wenn du zunächst nur einen schnellen Textentwurf brauchst.',
+      },
+    ],
+  },
+  teams: {
+    id: 'rec-teams',
+    recommendedTool: 'Copilot in Teams',
+    toolIds: ['copilot-teams'],
+    isCombination: false,
+    reasoning:
+      'Copilot in Teams arbeitet im Meeting- und Teamkontext: Transkripte, Chatverläufe und Meeting-Fragen werden direkt nutzbar.',
+    practiceExample:
+      'Ein Projektmeeting nachbereiten und offene Entscheidungen samt Aufgaben aus dem Transkript ziehen.',
+    advantages: [
+      'Meeting-Zusammenfassungen und Aufgaben direkt in Teams',
+      'Fragen zum laufenden oder vergangenen Meeting',
+      'Zusammenfassungen von Chat- und Kanal-Threads',
+    ],
+    limitations: [
+      'Transkription und Aufzeichnung müssen freigegeben sein',
+      'Live-Funktionen hängen von Lizenz und Rollout ab',
+      'Aufgaben müssen fachlich bestätigt werden',
+    ],
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz',
+      'Teams mit passender Lizenz und aktivierter Transkription',
+    ],
+    nextStep:
+      'Öffne in Teams den Termin oder Chat, starte Copilot und frage nach Entscheidungen, Aufgaben und offenen Punkten.',
+    officialDocUrl: 'https://support.microsoft.com/de-de/copilot',
+    sourceIds: ['ms-learn-copilot', 'ms-support-copilot'],
+    relatedRecipeId: 'recipe-meeting-90s',
+    alternatives: [
+      {
+        toolId: 'copilot-loop',
+        name: 'Copilot in Loop',
+        reason: 'Wenn Agenda und Notizen als gemeinsam gepflegte Seite weiterleben sollen.',
+      },
+      {
+        toolId: 'copilot-sharepoint',
+        name: 'Copilot in SharePoint',
+        reason: 'Wenn Teamwissen dauerhaft auf einer Site gepflegt werden soll.',
+      },
+      {
+        toolId: 'copilot-onenote',
+        name: 'Copilot in OneNote',
+        reason: 'Wenn persönliche Meeting-Notizen im Notizbuch bleiben sollen.',
+      },
+    ],
+  },
+  planner: {
+    id: 'rec-planner',
+    recommendedTool: 'Copilot in Planner',
+    toolIds: ['copilot-planner'],
+    isCombination: false,
+    reasoning:
+      'Copilot in Planner strukturiert Projektpläne, Aufgaben und Status und hält die Planung im Team nachvollziehbar.',
+    practiceExample:
+      'Aus Kickoff-Stichpunkten einen Plan mit vier Phasen, Buckets, Aufgaben und Rollen erstellen.',
+    advantages: [
+      'Erzeugt Aufgabenstrukturen und Buckets aus Projektnotizen',
+      'Fasst Planstatus und offene Punkte zusammen',
+      'Verbindet Planung mit Meetings und Teams',
+    ],
+    limitations: [
+      'Aufwandsschätzungen und Abhängigkeiten müssen geprüft werden',
+      'Project Manager Agent ist lizenz- und rollouthängig',
+      'Kein Ersatz für Projektgovernance und Budgetkontrolle',
+    ],
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz',
+      'Planner-Plan mit passenden Berechtigungen',
+    ],
+    nextStep:
+      'Öffne den Planner-Plan, starte Copilot und beschreibe Phasen, Aufgaben, Rollen und Zieltermin.',
+    officialDocUrl: 'https://support.microsoft.com/de-de/copilot',
+    sourceIds: ['ms-learn-copilot', 'ms-support-copilot'],
+    relatedRecipeId: 'recipe-planner-bootstrap',
+    alternatives: [
+      {
+        toolId: 'copilot-teams',
+        name: 'Copilot in Teams',
+        reason: 'Wenn Aufgaben direkt aus Meeting-Transkripten entstehen.',
+      },
+      {
+        toolId: 'copilot-excel',
+        name: 'Copilot in Excel',
+        reason: 'Wenn Plan und Status zahlenbasiert aus einer Tabelle kommen.',
+      },
+    ],
+  },
+  github: {
+    id: 'rec-github',
+    recommendedTool: 'GitHub Copilot',
+    toolIds: ['github-copilot'],
+    isCombination: false,
+    reasoning:
+      'GitHub Copilot unterstützt im Repository und in der IDE bei Code, Tests, Refactoring und Pull-Request-Reviews.',
+    practiceExample:
+      'Charakterisierungstests für eine Legacy-Klasse erzeugen und anschließend schrittweise refaktorisieren.',
+    advantages: [
+      'Arbeitet direkt im Repository und Pull Request',
+      'Unterstützt Code, Tests und Erklärungen',
+      'Findings können nach Schweregrad priorisiert werden',
+    ],
+    limitations: [
+      'Ersetzt kein menschliches Approval',
+      'Branch Protection, CI und SAST bleiben Pflicht',
+      'Eigenes Lizenz- und Governance-Modell',
+    ],
+    prerequisites: [
+      'GitHub-Copilot-Abonnement',
+      'GitHub-Repository mit passenden Rechten',
+    ],
+    nextStep:
+      'Öffne den Pull Request oder die Datei in der IDE, starte GitHub Copilot und formuliere Prüfauftrag samt Regeln.',
+    officialDocUrl: 'https://docs.github.com/de/copilot',
+    sourceIds: ['github-copilot-docs', 'ms-learn-training-catalog'],
+    relatedRecipeId: 'recipe-dev-pr-review',
+    alternatives: [],
   },
 };
 
@@ -672,6 +1009,20 @@ export function evaluateFinder(answers: FinderAnswers): FinderRecommendation | n
       return RECOMMENDATIONS.cowork;
     case 'meeting_workflow':
       return RECOMMENDATIONS.facilitatorLoop;
+    case 'ask_copilot':
+      return RECOMMENDATIONS.chat;
+    case 'write_document':
+      return RECOMMENDATIONS.word;
+    case 'create_presentation':
+      return RECOMMENDATIONS.powerpoint;
+    case 'manage_email':
+      return RECOMMENDATIONS.outlook;
+    case 'team_collaboration':
+      return RECOMMENDATIONS.teams;
+    case 'plan_work':
+      return RECOMMENDATIONS.planner;
+    case 'develop_code':
+      return RECOMMENDATIONS.github;
     case 'research_sources':
       return refinement === 'strict_sources'
         ? RECOMMENDATIONS.notebooks_strict

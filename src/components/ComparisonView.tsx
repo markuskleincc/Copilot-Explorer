@@ -41,6 +41,18 @@ const COMPARISON_PRESETS: { label: string; tools: CatalogToolId[] }[] = [
     label: 'Recherche & Daten (4)',
     tools: ['researcher', 'analyst', 'notebooks', 'copilot-pages'],
   },
+  {
+    label: 'M365: Dokumente & Daten (3)',
+    tools: ['copilot-word', 'copilot-excel', 'copilot-powerpoint'],
+  },
+  {
+    label: 'M365: Kommunikation (3)',
+    tools: ['copilot-chat', 'copilot-outlook', 'copilot-teams'],
+  },
+  {
+    label: 'M365: Team & Planung (4)',
+    tools: ['copilot-loop', 'copilot-sharepoint', 'copilot-onenote', 'copilot-planner'],
+  },
 ];
 
 function VerificationBadge({ status }: { status: VerificationStatus }) {

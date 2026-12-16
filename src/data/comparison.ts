@@ -1,6 +1,20 @@
-import type { ComparisonCriterion } from '../types/domain';
+import type {
+  CatalogToolId,
+  ComparisonCell,
+  ComparisonCriterion,
+  CopilotAppToolId,
+} from '../types/domain';
+import {
+  APP_COMPARISON_VALUES,
+  type AppComparisonCriterionId,
+} from './appToolComparison';
 
-export const COMPARISON_CRITERIA: ComparisonCriterion[] = [
+type BaseComparisonCriterion = Omit<ComparisonCriterion, 'id' | 'values'> & {
+  id: AppComparisonCriterionId;
+  values: Record<Exclude<CatalogToolId, CopilotAppToolId>, ComparisonCell>;
+};
+
+const BASE_COMPARISON_CRITERIA: BaseComparisonCriterion[] = [
   {
     id: 'hauptzweck',
     label: 'Hauptzweck',
@@ -1038,3 +1052,12 @@ export const COMPARISON_CRITERIA: ComparisonCriterion[] = [
     },
   },
 ];
+
+export const COMPARISON_CRITERIA: ComparisonCriterion[] =
+  BASE_COMPARISON_CRITERIA.map((criterion) => ({
+    ...criterion,
+    values: {
+      ...criterion.values,
+      ...APP_COMPARISON_VALUES[criterion.id],
+    } as Record<CatalogToolId, ComparisonCell>,
+  }));
