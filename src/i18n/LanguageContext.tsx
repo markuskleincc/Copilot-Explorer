@@ -10,6 +10,7 @@ import {
   type AppLanguage,
   type UiTranslations,
 } from './translations';
+import { setRuntimeLanguage } from './runtime';
 
 interface LanguageContextValue {
   language: AppLanguage;
@@ -26,13 +27,18 @@ const LanguageContext = createContext<LanguageContextValue>({
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<AppLanguage>('de');
 
+  const changeLanguage = (nextLanguage: AppLanguage) => {
+    setRuntimeLanguage(nextLanguage);
+    setLanguage(nextLanguage);
+  };
+
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
 
   return (
     <LanguageContext.Provider
-      value={{ language, setLanguage, t: TRANSLATIONS[language] }}
+      value={{ language, setLanguage: changeLanguage, t: TRANSLATIONS[language] }}
     >
       {children}
     </LanguageContext.Provider>

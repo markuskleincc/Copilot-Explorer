@@ -45,6 +45,19 @@ export function hashText(text) {
   return createHash('sha256').update(text, 'utf8').digest('hex').slice(0, 24);
 }
 
+export function normalizeUiText(text) {
+  return text.replace(/\s+/g, ' ').trim();
+}
+
+export function hashUiText(text) {
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < text.length; index += 1) {
+    hash ^= text.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(36);
+}
+
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }

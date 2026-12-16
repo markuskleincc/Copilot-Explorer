@@ -31,12 +31,14 @@ Die UI-Sprachversionen liegen als Kataloge in `src/i18n/messages/`:
 - `en.json` und `fr.json` sind generierte bzw. maschinell aktualisierte Fassungen. Fehlende Einträge fallen zur Laufzeit auf Deutsch zurück.
 - Manuelle Korrekturen stehen in `scripts/i18n/overrides/en.json` bzw. `fr.json` und haben Vorrang.
 - Produktnamen und Fachbegriffe schützt `scripts/i18n/glossary.json`.
+- Hardcodierte UI-Texte aus den `.tsx`-Komponenten werden über `npm run i18n:extract` als Hash-Einträge in den Katalog `ui` übernommen und zur Laufzeit über eine JSX-Übersetzungsschicht angewendet. Die Quelltexte bleiben im Code auf Deutsch.
 
 Automatik:
 - `npm run i18n:sync` übersetzt fehlende oder geänderte Einträge und aktualisiert den Hash-Cache. Unterstützt DeepL (`DEEPL_API_KEY`) und OpenAI-kompatible Endpunkte (`I18N_API_KEY`, `I18N_API_BASE_URL`, `I18N_MODEL`).
 - `npm run i18n:check` prüft Vollständigkeit und Platzhalter; der Build führt diese Prüfung aus.
 - In GitHub Actions läuft `i18n:sync` automatisch, sobald einer der beiden Dienste als Secret hinterlegt ist.
-- `npm run i18n:audit` listet noch fest im JSX verdrahtete UI-Texte (aktuell 309 Stellen). Fachinhalte in den Datenmodulen sind noch nicht Teil der automatisierten Übersetzung.
+- `npm run i18n:audit` zeigt, wie viele JSX-Textstellen im UI-Katalog abgedeckt sind.
+- Fachinhalte in den Datenmodulen (Rezepte, Lernmodule, Quiz, Wissensmodule, Werkzeuge, Vergleich) sind noch nicht Teil der automatisierten Übersetzung.
 
 ## Lokale Datenhaltung
 Die App ist weiterhin eine statische Website ohne Backend oder Benutzerkonten. Zwei Funktionen speichern ausschließlich lokal im Browser (`localStorage`) und verlassen das Gerät nicht:

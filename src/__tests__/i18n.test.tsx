@@ -23,11 +23,17 @@ describe('i18n Mehrsprachigkeit (DE/EN/FR)', () => {
     expect(
       screen.getByText(/Which Copilot tool fits your task\?/i)
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Organized by role' })
+    ).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('en');
 
     await user.click(screen.getByRole('button', { name: 'FR' }));
     expect(
       screen.getByText(/Quel outil Copilot correspond à votre tâche \?/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Organisé par rôle' })
     ).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('fr');
   });

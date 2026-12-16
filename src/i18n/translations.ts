@@ -168,6 +168,7 @@ export interface UiTranslations {
     privacyBadge: string;
     sourcesLink: string;
   };
+  ui: Record<string, string>;
 }
 
 function mergeFallback(base: unknown, override: unknown): unknown {

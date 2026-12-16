@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { jsxI18nPlugin } from './scripts/vite-plugin-jsx-i18n';
 
 function clarityHeadPlugin(projectId: string | undefined): Plugin {
   const cleanId = projectId?.trim();
@@ -26,6 +27,6 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     base: './',
-    plugins: [react(), tailwindcss(), clarityHeadPlugin(clarityId)],
+    plugins: [jsxI18nPlugin(), react(), tailwindcss(), clarityHeadPlugin(clarityId)],
   };
 });
