@@ -14,7 +14,9 @@
     "i18n:sync": "node scripts/i18n/sync.mjs",
     "i18n:init-cache": "node scripts/i18n/sync.mjs --init-cache",
     "i18n:audit": "node scripts/i18n/audit.mjs",
-    "i18n:extract": "node scripts/i18n/extract-ui.mjs"
+    "i18n:extract": "node scripts/i18n/extract-ui.mjs",
+    "i18n:extract-data": "node scripts/i18n/extract-data.mjs",
+    "i18n:sync-data": "node scripts/i18n/sync-data.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

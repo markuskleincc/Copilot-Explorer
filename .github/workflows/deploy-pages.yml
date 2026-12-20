@@ -30,7 +30,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Fehlende UI-Übersetzungen synchronisieren (optional)
+      - name: Fehlende UI- & Fachinhalts-Übersetzungen synchronisieren (optional)
         env:
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
           I18N_API_KEY: ${{ secrets.I18N_API_KEY }}
@@ -39,6 +39,8 @@ jobs:
         run: |
           if [ -n "$DEEPL_API_KEY" ] || [ -n "$I18N_API_KEY" ]; then
             npm run i18n:sync
+            npm run i18n:extract-data
+            npm run i18n:sync-data
           else
             echo "Kein Übersetzungsdienst konfiguriert – i18n:check prüft die Vollständigkeit."
           fi

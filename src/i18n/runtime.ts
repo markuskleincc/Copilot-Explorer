@@ -1,4 +1,12 @@
 import { TRANSLATIONS, type AppLanguage } from './translations';
+import dataEn from './messages/data-en.json';
+import dataFr from './messages/data-fr.json';
+
+const DATA_TRANSLATIONS: Record<AppLanguage, Record<string, string>> = {
+  de: {},
+  en: dataEn as Record<string, string>,
+  fr: dataFr as Record<string, string>,
+};
 
 let activeLanguage: AppLanguage = 'de';
 
@@ -35,7 +43,10 @@ export function translateUiText(text: string): string {
   if (!normalized) {
     return text;
   }
-  const translated = TRANSLATIONS[activeLanguage].ui?.[hashUiText(normalized)];
+  const hash = hashUiText(normalized);
+  const translated =
+    TRANSLATIONS[activeLanguage].ui?.[hash] ??
+    DATA_TRANSLATIONS[activeLanguage]?.[hash];
   if (!translated) {
     return text;
   }
