@@ -89,7 +89,7 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#10243D] text-white shadow-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 xl:gap-4 lg:px-8">
+      <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8 xl:gap-4">
         <button
           type="button"
           onClick={() => handleSelect('home')}
@@ -102,13 +102,13 @@ export function Navbar({
             <span className="block whitespace-nowrap text-sm font-bold tracking-wider uppercase text-white">
               Copilot Explorer
             </span>
-            <span className="hidden whitespace-nowrap text-xs text-slate-300 xl:block">
+            <span className="hidden whitespace-nowrap text-xs text-slate-300 sm:block xl:hidden 2xl:block">
               Digital Fitness Arena
             </span>
           </span>
         </button>
 
-        <nav aria-label="Hauptnavigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+        <nav aria-label="Hauptnavigation" className="hidden min-w-0 items-center gap-0.5 xl:flex 2xl:gap-1">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeSection === item.id;
@@ -119,13 +119,13 @@ export function Navbar({
                 onClick={() => handleSelect(item.id)}
                 title={item.title}
                 aria-current={isActive ? 'page' : undefined}
-                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition xl:gap-2 xl:px-2.5 xl:py-2 xl:text-[13px] ${
+                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition 2xl:gap-2 2xl:px-2.5 2xl:py-2 2xl:text-[13px] ${
                   isActive
                     ? 'bg-[#FF7900] text-[#10243D] font-semibold'
                     : 'text-slate-200 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                <Icon className="hidden h-4 w-4 shrink-0 xl:block" aria-hidden="true" />
+                <Icon className="hidden h-4 w-4 shrink-0 2xl:block" aria-hidden="true" />
                 <span>{item.label}</span>
               </button>
             );
@@ -142,7 +142,7 @@ export function Navbar({
               className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20"
             >
               <Search className="h-3.5 w-3.5 shrink-0 text-[#FF7900]" aria-hidden="true" />
-              <span className="hidden sm:inline lg:hidden 2xl:inline">Werkzeug-Suche</span>
+              <span className="hidden sm:inline xl:hidden 2xl:inline">Werkzeug-Suche</span>
             </button>
           )}
 
@@ -190,7 +190,7 @@ export function Navbar({
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-            className="inline-flex items-center justify-center rounded-lg p-2 text-slate-200 hover:bg-white/10 hover:text-white lg:hidden"
+            className="inline-flex items-center justify-center rounded-lg p-2 text-slate-200 hover:bg-white/10 hover:text-white xl:hidden"
           >
             {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -201,7 +201,7 @@ export function Navbar({
         <nav
           id="mobile-nav"
           aria-label="Mobile Navigation"
-          className="border-t border-white/10 bg-[#10243D] px-4 py-3 lg:hidden"
+          className="border-t border-white/10 bg-[#10243D] px-4 py-3 xl:hidden"
         >
           <div className="grid gap-1">
             {navItems.map((item) => {

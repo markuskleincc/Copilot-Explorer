@@ -129,7 +129,7 @@ function AppShell() {
         onOpenToolLookup={() => setIsToolLookupOpen(true)}
       />
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="min-w-0 flex-1">
         {activeSection === 'home' && (
           <HomeView
             onNavigate={handleNavigate}

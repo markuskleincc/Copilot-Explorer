@@ -16,6 +16,11 @@
     scroll-behavior: smooth;
     color: var(--color-ink);
     background-color: var(--color-soft-white);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   :focus-visible {
