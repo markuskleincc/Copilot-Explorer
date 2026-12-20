@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
+  ChevronDown,
   ClipboardCheck,
   Clock,
   Copy,
@@ -168,6 +169,11 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
   const [roleFilter, setRoleFilter] = useState<RecipeRole | 'Alle Rollen'>(
     'Alle Rollen'
   );
+  const [expandedRecipeIds, setExpandedRecipeIds] = useState<
+    Record<string, boolean>
+  >(() =>
+    hasValidInitialRecipe && initialRecipeId ? { [initialRecipeId]: true } : {}
+  );
   const lastTrackedDeepLinkRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -178,6 +184,7 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
       setFocusedRecipeId(initialRecipeId);
       setActiveTab('recipes');
       setRoleFilter('Alle Rollen');
+      setExpandedRecipeIds((prev) => ({ ...prev, [initialRecipeId]: true }));
       if (lastTrackedDeepLinkRef.current !== initialRecipeId) {
         lastTrackedDeepLinkRef.current = initialRecipeId;
         trackEvent('recipe_opened_via_deeplink', {
@@ -403,29 +410,64 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
             </span>
           </div>
 
-          <div
-            className="flex flex-wrap gap-2"
-            role="group"
-            aria-label="Nach Rolle filtern"
-          >
-            {RECIPE_ROLES.map((role) => (
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div
+              className="flex flex-wrap gap-2"
+              role="group"
+              aria-label="Nach Rolle filtern"
+            >
+              {RECIPE_ROLES.map((role) => (
+                <button
+                  key={role}
+                  type="button"
+                  aria-pressed={roleFilter === role}
+                  onClick={() => {
+                    setFocusedRecipeId(null);
+                    setRoleFilter(role);
+                  }}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                    roleFilter === role
+                      ? 'bg-[#10243D] text-white'
+                      : 'border border-slate-200 bg-white text-[#5E6B78] hover:text-[#10243D]'
+                  }`}
+                >
+                  {role}
+                </button>
+              ))}
+            </div>
+
+            {visibleRecipes.length > 1 && (
               <button
-                key={role}
                 type="button"
-                aria-pressed={roleFilter === role}
                 onClick={() => {
-                  setFocusedRecipeId(null);
-                  setRoleFilter(role);
+                  const allOpen = visibleRecipes.every(
+                    (r) => expandedRecipeIds[r.id]
+                  );
+                  if (allOpen) {
+                    setExpandedRecipeIds({});
+                  } else {
+                    const next: Record<string, boolean> = {};
+                    for (const r of visibleRecipes) next[r.id] = true;
+                    setExpandedRecipeIds(next);
+                  }
                 }}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  roleFilter === role
-                    ? 'bg-[#10243D] text-white'
-                    : 'border border-slate-200 bg-white text-[#5E6B78] hover:text-[#10243D]'
-                }`}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#10243D] hover:bg-slate-50"
               >
-                {role}
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition ${
+                    visibleRecipes.every((r) => expandedRecipeIds[r.id])
+                      ? 'rotate-180'
+                      : ''
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>
+                  {visibleRecipes.every((r) => expandedRecipeIds[r.id])
+                    ? 'Alle einklappen'
+                    : 'Alle aufklappen'}
+                </span>
               </button>
-            ))}
+            )}
           </div>
 
           {!focusedRecipeId && roleFilter !== 'Alle Rollen' && (
@@ -457,6 +499,12 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
               const promptUnlocked = isAllowedDataClass(dataClass);
               const isCopied = copiedRecipeId === recipe.id;
               const isFocused = focusedRecipeId === recipe.id;
+              const isExpanded = isFocused || Boolean(expandedRecipeIds[recipe.id]);
+              const toggleRecipeExpanded = () =>
+                setExpandedRecipeIds((prev) => ({
+                  ...prev,
+                  [recipe.id]: !isExpanded,
+                }));
               const draft = getDraft(recipe.id);
               const timeDelta = formatTimeDelta(
                 parseMinutes(draft.beforeMinutes),
@@ -465,14 +513,16 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
               return (
                 <article
                   key={recipe.id}
-                  className={`flex flex-col justify-between rounded-2xl border bg-white p-6 shadow-xs transition ${
+                  className={`flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-xs transition sm:p-6 ${
+                    isExpanded ? 'lg:col-span-2' : ''
+                  } ${
                     isFocused
                       ? 'border-[#FF7900] ring-2 ring-[#FF7900]/40'
                       : isProven
                         ? 'border-emerald-400'
                         : experiment
                           ? 'border-amber-300'
-                          : 'border-slate-200'
+                          : 'border-slate-200 hover:border-[#183B61]/40'
                   }`}
                 >
                   <div>
@@ -518,6 +568,29 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
                     </h2>
                     <p className="mt-1 text-sm text-[#5E6B78]">{recipe.situation}</p>
 
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={toggleRecipeExpanded}
+                      className={`mt-4 inline-flex w-full items-center justify-between rounded-xl border px-4 py-2.5 text-xs font-semibold transition sm:w-auto sm:gap-3 ${
+                        isExpanded
+                          ? 'border-[#10243D] bg-[#10243D] text-white hover:bg-[#183B61]'
+                          : 'border-[#183B61]/25 bg-[#F4F6F8] text-[#10243D] hover:border-[#FF7900] hover:bg-white'
+                      }`}
+                    >
+                      <span>
+                        {isExpanded
+                          ? 'Details einklappen'
+                          : 'Details, Datencheck & Prompt öffnen'}
+                      </span>
+                      <ChevronDown
+                        className={`h-4 w-4 transition ${isExpanded ? 'rotate-180' : ''}`}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    {isExpanded && (
+                      <>
                     <div className="mt-4 grid gap-3 sm:grid-cols-2">
                       <div className="rounded-xl bg-slate-50 p-3 text-xs">
                         <span className="font-bold uppercase text-[#5E6B78]">
@@ -884,6 +957,8 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
                         <span>{recipe.learnTitle ?? 'Kostenlose Microsoft Learn Schulung'}</span>
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
+                    )}
+                      </>
                     )}
                   </div>
 

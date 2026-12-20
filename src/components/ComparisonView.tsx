@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2, Info, Search } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ChevronDown, Info, Search } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { COMPARISON_CRITERIA } from '../data/comparison';
 import { PRODUCT_MAP, PRODUCTS } from '../data/products';
@@ -100,6 +100,7 @@ export function ComparisonView({
   const [category, setCategory] = useState<CriterionCategory | 'Alle'>('Alle');
   const [onlyDifferences, setOnlyDifferences] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [showToolPicker, setShowToolPicker] = useState(false);
 
   const toggleTool = (toolId: CatalogToolId) => {
     setSelectedTools((prev) => {
@@ -179,29 +180,42 @@ export function ComparisonView({
         </div>
 
         <div>
-          <p className="mb-2 text-xs font-semibold text-[#5E6B78]">
-            {selectedTools.length} von {PRODUCTS.length} Werkzeugen ausgewählt (mindestens 1 erforderlich)
-          </p>
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Werkzeuge auswählen">
-          {PRODUCTS.map((product) => {
-            const active = selectedTools.includes(product.id);
-            return (
-              <button
-                key={product.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => toggleTool(product.id)}
-                className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
-                  active
-                    ? 'bg-[#10243D] text-white'
-                    : 'border border-slate-300 bg-[#F4F6F8] text-[#172B45] hover:bg-slate-200'
-                }`}
-              >
-                {product.name}
-              </button>
-            );
-          })}
-          </div>
+          <button
+            type="button"
+            aria-expanded={showToolPicker}
+            onClick={() => setShowToolPicker((prev) => !prev)}
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-[#F4F6F8] px-3 py-1.5 text-xs font-semibold text-[#10243D] transition hover:border-[#FF7900] hover:bg-white"
+          >
+            <span>
+              Werkzeuge anpassen ({selectedTools.length} von {PRODUCTS.length} ausgewählt)
+            </span>
+            <ChevronDown
+              className={`h-3.5 w-3.5 transition ${showToolPicker ? 'rotate-180' : ''}`}
+              aria-hidden="true"
+            />
+          </button>
+          {showToolPicker && (
+            <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Werkzeuge auswählen">
+              {PRODUCTS.map((product) => {
+                const active = selectedTools.includes(product.id);
+                return (
+                  <button
+                    key={product.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => toggleTool(product.id)}
+                    className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                      active
+                        ? 'bg-[#10243D] text-white'
+                        : 'border border-slate-300 bg-[#F4F6F8] text-[#172B45] hover:bg-slate-200'
+                    }`}
+                  >
+                    {product.name}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
