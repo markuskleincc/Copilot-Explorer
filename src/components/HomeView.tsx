@@ -215,62 +215,135 @@ export function HomeView({
       {/* Hero-Bereich */}
       <section className="bg-[#10243D] text-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-semibold tracking-wide uppercase text-slate-200">
-              {t.hero.badge}
-            </p>
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-              COPILOT EXPLORER
-            </h1>
-            <p className="mt-3 text-xl font-semibold text-[#FF7900] sm:text-2xl">
-              {t.hero.claim}
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-slate-200 sm:text-lg">
-              {t.hero.subtitle}
-            </p>
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-semibold tracking-wide uppercase text-slate-200">
+                {t.hero.badge}
+              </p>
+              <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+                COPILOT EXPLORER
+              </h1>
+              <p className="mt-3 text-xl font-semibold text-[#FF7900] sm:text-2xl">
+                {t.hero.claim}
+              </p>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
+                {t.hero.subtitle}
+              </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('finder')}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#FF7900] px-5 py-3 text-sm font-bold text-[#10243D] shadow-sm transition hover:bg-[#e56d00]"
-              >
-                <Compass className="h-4 w-4" aria-hidden="true" />
-                <span>{t.hero.ctaFinder}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('compare')}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-[#183B61] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1f4a78]"
-              >
-                <GitCompare className="h-4 w-4" aria-hidden="true" />
-                <span>{t.hero.ctaCompare}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  document
-                    .getElementById('role-paths')
-                    ?.scrollIntoView({ behavior: 'smooth' })
-                }
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
-              >
-                <Route className="h-4 w-4" aria-hidden="true" />
-                <span>{t.hero.ctaPaths}</span>
-              </button>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('finder')}
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#FF7900] px-5 py-3 text-sm font-bold text-[#10243D] shadow-sm transition hover:bg-[#e56d00]"
+                >
+                  <Compass className="h-4 w-4" aria-hidden="true" />
+                  <span>{t.hero.ctaFinder}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('compare')}
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-[#183B61] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1f4a78]"
+                >
+                  <GitCompare className="h-4 w-4" aria-hidden="true" />
+                  <span>{t.hero.ctaCompare}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    document
+                      .getElementById('role-paths')
+                      ?.scrollIntoView({ behavior: 'smooth' })
+                  }
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+                >
+                  <Route className="h-4 w-4" aria-hidden="true" />
+                  <span>{t.hero.ctaPaths}</span>
+                </button>
+              </div>
+
+              <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-3.5 py-2">
+                <img
+                  src="./markus-klein.jpg"
+                  alt="Markus Klein"
+                  className="h-11 w-11 rounded-full border-2 border-[#FF7900] object-cover object-top"
+                />
+                <div className="text-xs leading-tight">
+                  <span className="block text-slate-300">{t.hero.designedBy}</span>
+                  <span className="font-semibold text-white">
+                    Markus Klein · Digital Fitness Arena
+                  </span>
+                </div>
+              </div>
             </div>
 
-            <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-3.5 py-2">
-              <img
-                src="./markus-klein.jpg"
-                alt="Markus Klein"
-                className="h-11 w-11 rounded-full border-2 border-[#FF7900] object-cover object-top"
-              />
-              <div className="text-xs leading-tight">
-                <span className="block text-slate-300">{t.hero.designedBy}</span>
-                <span className="font-semibold text-white">
-                  Markus Klein · Digital Fitness Arena
-                </span>
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-white/15 bg-white/5 p-6 shadow-lg backdrop-blur-xs">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#FF7900]">
+                  Auf einen Blick
+                </p>
+                <h2 className="mt-1 text-lg font-bold text-white">
+                  Dein Copilot-Kompass
+                </h2>
+
+                <div className="mt-5 grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('compare')}
+                    className="rounded-xl border border-white/10 bg-white/5 p-4 text-left transition hover:border-[#FF7900]/70 hover:bg-white/10"
+                  >
+                    <span className="block text-2xl font-extrabold text-white">
+                      {PRODUCTS.length}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-slate-300">
+                      Werkzeuge im Vergleich
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('labs')}
+                    className="rounded-xl border border-white/10 bg-white/5 p-4 text-left transition hover:border-[#FF7900]/70 hover:bg-white/10"
+                  >
+                    <span className="block text-2xl font-extrabold text-white">
+                      {PRACTICE_RECIPES.length}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-slate-300">
+                      Praxis-Rezepte
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('library')}
+                    className="rounded-xl border border-white/10 bg-white/5 p-4 text-left transition hover:border-[#FF7900]/70 hover:bg-white/10"
+                  >
+                    <span className="block text-2xl font-extrabold text-white">
+                      {KNOWLEDGE_MODULES.length}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-slate-300">
+                      Lerneinheiten
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('quiz')}
+                    className="rounded-xl border border-white/10 bg-white/5 p-4 text-left transition hover:border-[#FF7900]/70 hover:bg-white/10"
+                  >
+                    <span className="block text-2xl font-extrabold text-white">
+                      {QUIZ_QUESTIONS.length}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-slate-300">
+                      Quizfragen
+                    </span>
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate('finder')}
+                  className="mt-4 inline-flex w-full items-center justify-between rounded-xl border border-white/15 bg-[#183B61]/80 px-4 py-3 text-xs font-semibold text-white transition hover:border-[#FF7900] hover:bg-[#1f4a78]"
+                >
+                  <span>In 3 Schritten das passende Tool finden</span>
+                  <ArrowRight className="h-4 w-4 text-[#FF7900]" aria-hidden="true" />
+                </button>
               </div>
             </div>
           </div>

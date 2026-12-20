@@ -89,24 +89,26 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#10243D] text-white shadow-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 xl:gap-4 lg:px-8">
         <button
           type="button"
           onClick={() => handleSelect('home')}
-          className="flex items-center gap-3 rounded-lg text-left transition hover:opacity-90"
+          className="flex shrink-0 items-center gap-2.5 rounded-lg text-left transition hover:opacity-90 xl:gap-3"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FF7900] text-[#10243D] font-extrabold tracking-tight">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FF7900] text-[#10243D] font-extrabold tracking-tight">
             CE
           </span>
           <span>
-            <span className="block text-sm font-bold tracking-wider uppercase text-white">
+            <span className="block whitespace-nowrap text-sm font-bold tracking-wider uppercase text-white">
               Copilot Explorer
             </span>
-            <span className="block text-xs text-slate-300">Digital Fitness Arena</span>
+            <span className="hidden whitespace-nowrap text-xs text-slate-300 xl:block">
+              Digital Fitness Arena
+            </span>
           </span>
         </button>
 
-        <nav aria-label="Hauptnavigation" className="hidden lg:flex items-center gap-1">
+        <nav aria-label="Hauptnavigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeSection === item.id;
@@ -117,30 +119,30 @@ export function Navbar({
                 onClick={() => handleSelect(item.id)}
                 title={item.title}
                 aria-current={isActive ? 'page' : undefined}
-                className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition xl:gap-2 xl:px-2.5 xl:py-2 xl:text-[13px] ${
                   isActive
                     ? 'bg-[#FF7900] text-[#10243D] font-semibold'
                     : 'text-slate-200 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                <Icon className="h-4 w-4" aria-hidden="true" />
+                <Icon className="hidden h-4 w-4 shrink-0 xl:block" aria-hidden="true" />
                 <span>{item.label}</span>
               </button>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 xl:gap-2">
           {onOpenToolLookup && (
             <button
               type="button"
               onClick={onOpenToolLookup}
               aria-label="Werkzeug-Lexikon öffnen"
               title="Werkzeug nachschlagen (Strg+K)"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20"
             >
-              <Search className="h-3.5 w-3.5 text-[#FF7900]" aria-hidden="true" />
-              <span className="hidden sm:inline">Werkzeug-Suche</span>
+              <Search className="h-3.5 w-3.5 shrink-0 text-[#FF7900]" aria-hidden="true" />
+              <span className="hidden sm:inline lg:hidden 2xl:inline">Werkzeug-Suche</span>
             </button>
           )}
 
@@ -169,7 +171,7 @@ export function Navbar({
           <button
             type="button"
             onClick={() => handleSelect('governance')}
-            className={`hidden xl:inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition hover:opacity-90 ${badgeStyle}`}
+            className={`hidden 2xl:inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-xs font-medium transition hover:opacity-90 ${badgeStyle}`}
             title={t.nav.governance}
           >
             {freshness.level === 'GREEN' ? (
