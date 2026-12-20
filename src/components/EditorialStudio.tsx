@@ -10,7 +10,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { LAB_MODULES } from '../data/labs';
 import { PRODUCTS } from '../data/products';
 import { QUIZ_QUESTIONS } from '../data/quiz';
@@ -46,9 +46,24 @@ const EMPTY_FORM = (area: EditorialArea): EditorialDraftItem => ({
   updatedAt: new Date().toISOString(),
 });
 
-export function EditorialStudio() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeArea, setActiveArea] = useState<EditorialArea>('recipes');
+interface EditorialStudioProps {
+  defaultOpen?: boolean;
+  defaultArea?: EditorialArea;
+}
+
+export function EditorialStudio({
+  defaultOpen = false,
+  defaultArea = 'recipes',
+}: EditorialStudioProps) {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+  const [activeArea, setActiveArea] = useState<EditorialArea>(defaultArea);
+
+  useEffect(() => {
+    if (defaultOpen) {
+      setIsOpen(true);
+    }
+    setActiveArea(defaultArea);
+  }, [defaultOpen, defaultArea]);
   const [drafts, setDrafts] = useState<EditorialDraftItem[]>(() =>
     editorialStore.readAll()
   );

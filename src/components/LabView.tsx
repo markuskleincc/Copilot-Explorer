@@ -136,9 +136,14 @@ function formatRecordedAt(iso: string): string {
 interface LabViewProps {
   initialLabId?: string | null;
   initialRecipeId?: string | null;
+  onOpenEditorial?: (area: 'recipes' | 'labs') => void;
 }
 
-export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
+export function LabView({
+  initialLabId,
+  initialRecipeId,
+  onOpenEditorial,
+}: LabViewProps) {
   const { t } = useLanguage();
   const defaultLab =
     LAB_MODULES.find((m) => m.id === initialLabId) ?? LAB_MODULES[0];
@@ -364,6 +369,20 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
             <p className="mt-1 text-xs font-medium text-[#183B61]">
               {t.labs.deNotice}
             </p>
+          )}
+          {onOpenEditorial && (
+            <button
+              type="button"
+              onClick={() =>
+                onOpenEditorial(activeTab === 'recipes' ? 'recipes' : 'labs')
+              }
+              className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#183B61] underline decoration-[#FF7900] underline-offset-4 hover:text-[#10243D]"
+            >
+              <span>
+                Eigenen Entwurf ({activeTab === 'recipes' ? 'Rezept' : 'Lernmodul'}) im Pflegebereich anlegen
+              </span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
           )}
         </div>
 

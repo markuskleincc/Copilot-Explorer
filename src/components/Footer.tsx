@@ -6,9 +6,10 @@ import type { AppSection } from '../types/domain';
 
 interface FooterProps {
   onNavigate: (section: AppSection) => void;
+  onOpenEditorial?: () => void;
 }
 
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer({ onNavigate, onOpenEditorial }: FooterProps) {
   const { t } = useLanguage();
   return (
     <footer className="mt-16 border-t border-slate-200 bg-white text-[#5E6B78]">
@@ -36,6 +37,15 @@ export function Footer({ onNavigate }: FooterProps) {
           >
             {t.footer.sourcesLink}
           </button>
+          {onOpenEditorial && (
+            <button
+              type="button"
+              onClick={onOpenEditorial}
+              className="rounded-lg border border-[#183B61]/25 bg-[#F4F6F8] px-3 py-1.5 font-semibold text-[#10243D] transition hover:border-[#FF7900] hover:bg-white"
+            >
+              Pflegebereich (Demo)
+            </button>
+          )}
         </div>
       </div>
     </footer>

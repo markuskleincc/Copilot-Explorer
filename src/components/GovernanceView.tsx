@@ -16,9 +16,15 @@ import type { FreshnessEvaluation, SourceCategory } from '../types/domain';
 
 interface GovernanceViewProps {
   freshness: FreshnessEvaluation;
+  openEditorialInitially?: boolean;
+  initialEditorialArea?: 'recipes' | 'labs' | 'tools' | 'quiz' | 'sources';
 }
 
-export function GovernanceView({ freshness }: GovernanceViewProps) {
+export function GovernanceView({
+  freshness,
+  openEditorialInitially = false,
+  initialEditorialArea = 'recipes',
+}: GovernanceViewProps) {
   const { t } = useLanguage();
   const [categoryFilter, setCategoryFilter] = useState<SourceCategory | 'alle'>('alle');
 
@@ -46,6 +52,12 @@ export function GovernanceView({ freshness }: GovernanceViewProps) {
           {t.governance.heading}
         </h1>
       </div>
+
+      {/* Pflegebereich (Demo ohne Login) – sofort oben sichtbar */}
+      <EditorialStudio
+        defaultOpen={openEditorialInitially}
+        defaultArea={initialEditorialArea}
+      />
 
       {/* Aktualitäts- & Versionskarte */}
       <section className={`rounded-2xl border p-6 shadow-xs ${freshnessCardStyle}`}>
@@ -108,9 +120,6 @@ export function GovernanceView({ freshness }: GovernanceViewProps) {
 
       {/* Content-Betrieb */}
       <ContentGovernanceSection />
-
-      {/* Pflegebereich (Demo ohne Login) */}
-      <EditorialStudio />
 
       {/* Produktstand-Einordnung */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6">

@@ -36,6 +36,18 @@ function AppShell() {
   >(null);
   const [isToolLookupOpen, setIsToolLookupOpen] = useState(false);
   const [globalProduct, setGlobalProduct] = useState<ProductInfo | null>(null);
+  const [editorialOpenRequest, setEditorialOpenRequest] = useState<{
+    open: boolean;
+    area: 'recipes' | 'labs' | 'tools' | 'quiz' | 'sources';
+  }>({ open: false, area: 'recipes' });
+
+  const handleOpenEditorial = (
+    area: 'recipes' | 'labs' | 'tools' | 'quiz' | 'sources' = 'recipes'
+  ) => {
+    setEditorialOpenRequest({ open: true, area });
+    setActiveSection('governance');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -68,6 +80,9 @@ function AppShell() {
     }
     if (section === 'quiz') {
       setSelectedQuizQuestionIds(null);
+    }
+    if (section === 'governance') {
+      setEditorialOpenRequest({ open: false, area: 'recipes' });
     }
     setActiveSection(section);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -170,6 +185,7 @@ function AppShell() {
           <LabView
             initialLabId={selectedLabId}
             initialRecipeId={selectedRecipeId}
+            onOpenEditorial={handleOpenEditorial}
           />
         )}
         {activeSection === 'quiz' && (
@@ -181,11 +197,18 @@ function AppShell() {
           />
         )}
         {activeSection === 'governance' && (
-          <GovernanceView freshness={freshness} />
+          <GovernanceView
+            freshness={freshness}
+            openEditorialInitially={editorialOpenRequest.open}
+            initialEditorialArea={editorialOpenRequest.area}
+          />
         )}
       </main>
 
-      <Footer onNavigate={handleNavigate} />
+      <Footer
+        onNavigate={handleNavigate}
+        onOpenEditorial={() => handleOpenEditorial('recipes')}
+      />
 
       <ToolLookupModal
         isOpen={isToolLookupOpen}
