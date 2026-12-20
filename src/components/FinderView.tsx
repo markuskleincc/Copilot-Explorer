@@ -152,6 +152,7 @@ export function FinderView({
         <div
           className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-200"
           role="progressbar"
+          aria-label="Fortschritt im Werkzeugfinder"
           aria-valuenow={progressPercent}
           aria-valuemin={0}
           aria-valuemax={100}
@@ -361,7 +362,7 @@ export function FinderView({
                     onClick={() => onOpenLibraryModule(linkedLibraryId)}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#183B61] underline decoration-[#FF7900] underline-offset-4 hover:text-[#10243D]"
                   >
-                    <span>Ausführlich nachlesen ({linkedLibraryId})</span>
+                    <span>Ausführlich in der Lernbibliothek nachlesen</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 )}

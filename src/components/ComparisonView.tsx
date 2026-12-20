@@ -145,16 +145,26 @@ export function ComparisonView({
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold text-[#5E6B78]">Schnellauswahl:</span>
-            {COMPARISON_PRESETS.map((preset) => (
-              <button
-                key={preset.label}
-                type="button"
-                onClick={() => setSelectedTools(preset.tools)}
-                className="rounded-lg border border-[#183B61]/25 bg-[#F4F6F8] px-2.5 py-1 text-xs font-semibold text-[#183B61] hover:bg-[#183B61] hover:text-white"
-              >
-                {preset.label}
-              </button>
-            ))}
+            {COMPARISON_PRESETS.map((preset) => {
+              const isPresetActive =
+                preset.tools.length === selectedTools.length &&
+                preset.tools.every((id) => selectedTools.includes(id));
+              return (
+                <button
+                  key={preset.label}
+                  type="button"
+                  aria-pressed={isPresetActive}
+                  onClick={() => setSelectedTools(preset.tools)}
+                  className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                    isPresetActive
+                      ? 'border-[#183B61] bg-[#183B61] text-white'
+                      : 'border-[#183B61]/25 bg-[#F4F6F8] text-[#183B61] hover:bg-[#183B61] hover:text-white'
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              );
+            })}
           </div>
 
           <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#10243D]">
@@ -168,7 +178,11 @@ export function ComparisonView({
           </label>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Werkzeuge auswählen">
+        <div>
+          <p className="mb-2 text-xs font-semibold text-[#5E6B78]">
+            {selectedTools.length} von {PRODUCTS.length} Werkzeugen ausgewählt (mindestens 1 erforderlich)
+          </p>
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Werkzeuge auswählen">
           {PRODUCTS.map((product) => {
             const active = selectedTools.includes(product.id);
             return (
@@ -187,6 +201,7 @@ export function ComparisonView({
               </button>
             );
           })}
+          </div>
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -195,6 +210,7 @@ export function ComparisonView({
               <button
                 key={cat}
                 type="button"
+                aria-pressed={category === cat}
                 onClick={() => setCategory(cat)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   category === cat
@@ -239,8 +255,19 @@ export function ComparisonView({
       )}
 
       {filteredCriteria.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-[#5E6B78]">
-          {t.compare.empty}
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+          <p className="text-sm font-semibold text-[#10243D]">{t.compare.empty}</p>
+          <button
+            type="button"
+            onClick={() => {
+              setCategory('Alle');
+              setOnlyDifferences(false);
+              setSearchQuery('');
+            }}
+            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#10243D] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#183B61]"
+          >
+            Filter &amp; Suche zurücksetzen
+          </button>
         </div>
       ) : (
         <>
@@ -249,7 +276,7 @@ export function ComparisonView({
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-[#10243D] text-white">
-                  <th scope="col" className="w-56 p-4 font-bold">
+                  <th scope="col" className="sticky left-0 z-10 w-56 min-w-[200px] bg-[#10243D] p-4 font-bold">
                     {t.compare.criterionCol}
                   </th>
                   {selectedTools.map((toolId) => {
@@ -282,7 +309,12 @@ export function ComparisonView({
                       key={criterion.id}
                       className={isDiff ? 'bg-[#FF7900]/[0.04]' : 'bg-white'}
                     >
-                      <th scope="row" className="align-top p-4 font-semibold text-[#10243D]">
+                      <th
+                        scope="row"
+                        className={`sticky left-0 z-10 align-top p-4 font-semibold text-[#10243D] ${
+                          isDiff ? 'bg-[#FFF8F2]' : 'bg-white'
+                        }`}
+                      >
                         <div className="flex flex-col gap-1">
                           <span>{criterion.label}</span>
                           <span className="text-xs font-normal text-[#5E6B78]">
@@ -340,11 +372,23 @@ export function ComparisonView({
                       const cell = criterion.values[toolId];
                       return (
                         <div key={toolId} className="rounded-xl bg-[#F4F6F8] p-3 text-sm">
-                          <div className="flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="font-semibold text-[#10243D]">
                               {PRODUCT_MAP[toolId].name}
                             </span>
-                            <VerificationBadge status={cell.verified} />
+                            <div className="flex items-center gap-2">
+                              <VerificationBadge status={cell.verified} />
+                              {onSelectProduct && (
+                                <button
+                                  type="button"
+                                  onClick={() => onSelectProduct(PRODUCT_MAP[toolId])}
+                                  className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-[#183B61] border border-slate-200 hover:border-[#FF7900]"
+                                >
+                                  <Info className="h-3 w-3" aria-hidden="true" />
+                                  <span>Steckbrief</span>
+                                </button>
+                              )}
+                            </div>
                           </div>
                           <p className="mt-1 text-[#172B45]">{cell.value}</p>
                         </div>
