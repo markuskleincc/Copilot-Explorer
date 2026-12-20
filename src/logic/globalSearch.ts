@@ -1,5 +1,6 @@
 import { KNOWLEDGE_MODULES } from '../data/knowledgeLibrary';
 import { LAB_MODULES } from '../data/labs';
+import { MICROSOFT_LEARN_CATALOG } from '../data/microsoftLearnCatalog';
 import { PRODUCTS } from '../data/products';
 import { WORKBENCH_PRESETS } from '../data/promptBuilder';
 import { PRACTICE_RECIPES } from '../data/recipes';
@@ -11,7 +12,8 @@ export type SearchItemType =
   | 'lab'
   | 'knowledge'
   | 'preset'
-  | 'role';
+  | 'role'
+  | 'learn';
 
 export interface SearchDocument {
   id: string;
@@ -20,6 +22,7 @@ export interface SearchDocument {
   title: string;
   subtitle: string;
   meta?: string;
+  externalUrl?: string;
   /** Normalisierte Suchfelder mit Gewichtung für schnelles Instant-Matching. */
   titleLower: string;
   subtitleLower: string;
@@ -37,6 +40,7 @@ export const SEARCH_TYPE_LABELS: Record<SearchItemType, string> = {
   knowledge: 'Wissen',
   preset: 'Prompt',
   role: 'Rollenpfad',
+  learn: 'Learn',
 };
 
 export const POPULAR_SEARCH_TERMS = [
@@ -187,6 +191,21 @@ function buildIndex(): SearchDocument[] {
     });
   }
 
+  for (const entry of MICROSOFT_LEARN_CATALOG) {
+    docs.push({
+      id: `learn:${entry.id}`,
+      entityId: entry.id,
+      type: 'learn',
+      title: entry.title,
+      subtitle: entry.summary,
+      meta: entry.kind,
+      externalUrl: entry.url,
+      titleLower: entry.title.toLowerCase(),
+      subtitleLower: `${entry.kind} ${entry.toolIds.join(' ')}`.toLowerCase(),
+      bodyLower: `${entry.title} ${entry.summary} ${entry.kind} ${entry.toolIds.join(' ')}`.toLowerCase(),
+    });
+  }
+
   return docs;
 }
 
@@ -258,6 +277,7 @@ export function countMatchesByType(query: string): Record<SearchItemType | 'all'
     knowledge: 0,
     preset: 0,
     role: 0,
+    learn: 0,
   };
   const normalized = query.trim().toLowerCase();
   const tokens = normalized.split(/\s+/).filter(Boolean);

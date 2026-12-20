@@ -12,6 +12,10 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import {
+  buildMicrosoftLearnSearchUrl,
+  getLearnEntriesForTool,
+} from '../data/microsoftLearnCatalog';
 import { PRODUCT_MAP } from '../data/products';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { AppSection, CatalogToolId, ProductInfo } from '../types/domain';
@@ -58,6 +62,7 @@ export function ProductDetailModal({
   }
 
   const deepDive = product.deepDive;
+  const learnEntries = getLearnEntriesForTool(product.id);
   const tabs: { id: ModalTab; label: string; icon: typeof Info }[] = [
     { id: 'overview', label: 'Überblick', icon: Info },
     { id: 'usage', label: 'Nutzung & Start', icon: CalendarClock },
@@ -221,6 +226,51 @@ export function ProductDetailModal({
                   <p className="mt-1 leading-relaxed text-amber-900">
                     {product.whenNotToUse}
                   </p>
+                </div>
+              )}
+
+              {learnEntries.length > 0 && (
+                <div className="rounded-xl border border-teal-200 bg-teal-50/60 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="flex items-center gap-1.5 font-semibold text-teal-950">
+                      <GraduationCap className="h-4 w-4 text-teal-800" aria-hidden="true" />
+                      Direkte Microsoft Learn &amp; Support-Treffer ({learnEntries.length})
+                    </h3>
+                    <a
+                      href={buildMicrosoftLearnSearchUrl(product.name)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-teal-900 underline decoration-teal-500 underline-offset-4 hover:text-teal-950"
+                    >
+                      <span>Mehr auf Learn suchen</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  </div>
+                  <ul className="mt-3 space-y-2">
+                    {learnEntries.map((entry) => (
+                      <li key={entry.id}>
+                        <a
+                          href={entry.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-start justify-between gap-3 rounded-lg border border-teal-200/70 bg-white px-3 py-2 text-xs transition hover:border-teal-400"
+                        >
+                          <div>
+                            <span className="block font-bold text-[#10243D]">
+                              {entry.title}
+                            </span>
+                            <span className="mt-0.5 block text-[11px] text-[#5E6B78]">
+                              {entry.summary}
+                            </span>
+                          </div>
+                          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-teal-900">
+                            {entry.kind}
+                            <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
 

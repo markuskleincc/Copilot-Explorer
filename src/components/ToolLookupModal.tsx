@@ -2,6 +2,7 @@ import {
   ArrowRight,
   BookOpen,
   Compass,
+  ExternalLink,
   GraduationCap,
   Library,
   Route,
@@ -11,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { buildMicrosoftLearnSearchUrl } from '../data/microsoftLearnCatalog';
 import { PRODUCT_MAP } from '../data/products';
 import {
   countMatchesByType,
@@ -63,6 +65,10 @@ const TYPE_META: Record<
     icon: Route,
     badgeClass: 'bg-slate-100 text-[#183B61] border border-slate-300',
   },
+  learn: {
+    icon: ExternalLink,
+    badgeClass: 'bg-teal-50 text-teal-900 border border-teal-200',
+  },
 };
 
 const FILTER_TABS: (SearchItemType | 'all')[] = [
@@ -73,6 +79,7 @@ const FILTER_TABS: (SearchItemType | 'all')[] = [
   'knowledge',
   'preset',
   'role',
+  'learn',
 ];
 
 function HighlightText({ text, query }: { text: string; query: string }) {
@@ -122,6 +129,11 @@ export function ToolLookupModal({
   }, [query, activeType]);
 
   const openResult = (item: SearchResult) => {
+    if (item.type === 'learn' && item.externalUrl) {
+      window.open(item.externalUrl, '_blank', 'noopener,noreferrer');
+      onClose();
+      return;
+    }
     onClose();
     if (item.type === 'tool') {
       const product = PRODUCT_MAP[item.entityId as CatalogToolId];
@@ -359,6 +371,22 @@ export function ToolLookupModal({
                 </button>
               );
             })
+          )}
+          {query.trim().length >= 2 && (
+            <a
+              href={buildMicrosoftLearnSearchUrl(query)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 flex items-center justify-between gap-3 rounded-xl border border-teal-200 bg-teal-50/70 p-3.5 text-xs font-semibold text-teal-950 transition hover:border-teal-400 hover:bg-teal-50"
+            >
+              <span className="inline-flex items-center gap-2">
+                <GraduationCap className="h-4 w-4 text-teal-800" aria-hidden="true" />
+                <span>
+                  „{query.trim()}“ live auf Microsoft Learn (Schulungen &amp; Doku) weitersuchen
+                </span>
+              </span>
+              <ExternalLink className="h-4 w-4 shrink-0 text-teal-800" aria-hidden="true" />
+            </a>
           )}
         </div>
       </div>
