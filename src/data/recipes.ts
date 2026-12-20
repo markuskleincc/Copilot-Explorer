@@ -1086,4 +1086,297 @@ Offen: „30 % Zeit gespart“ ist nicht belegt und darf nicht verwendet werden.
     learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
     learnTitle: 'Microsoft Learn: Copilot in Word & Chat (MS-4004)',
   },
+  // Welle 2: Erweiterte Alltags- und Synergie-Rezepte über alle 8 Rollen
+  {
+    id: 'recipe-facilitator-agenda-timer',
+    title: 'Meeting-Agenda mit Zeitstrahl & Facilitator vorbereiten',
+    toolName: 'Facilitator & Loop',
+    role: 'Büro & Assistenz',
+    licenseTier: 'M365 Copilot Lizenz',
+    timeSavedEstimate: '~15 Min. pro Termin',
+    difficulty: 'Sofort-Start',
+    successCriterion:
+      'Alle Agenda-Punkte haben ein realistisches Zeitbudget, einen Verantwortlichen und ein klares Terminziel; Facilitator ist vorab in den Besprechungsoptionen geprüft.',
+    verificationStep:
+      'Vor dem Termin prüfen, ob Summe der Zeitblöcke der Termindauer entspricht und die Loop-Agenda für interne Teilnehmende sichtbar ist.',
+    followUpAction:
+      'Im Termin die KI-Notizen in Loop gemeinsam gegenlesen und bestätigte Aufgaben an die zuständigen Personen übergeben.',
+    situation:
+      'Ein Regeltermin ufert regelmäßig aus, weil Agenda, Zeitbudget und Mitschrift nicht sauber zusammenlaufen.',
+    beforeExample:
+      'Kalendereinladung ohne Agenda und nachträgliches Suchen nach offenen Punkten im Chat.',
+    afterExample: [
+      'Zeitlich getaktete Agenda für den Facilitator-Zeitstrahl',
+      'Klares Terminziel in einem Satz',
+      'Kurzer Transparenzhinweis für den Meeting-Start',
+    ],
+    copyPrompt:
+      'Erstelle eine straffe Meeting-Agenda für einen [45]-minütigen Teams-Termin zum Thema [Projektstatus]. Struktur: Terminziel (1 Satz), Themenblöcke mit realistischer Minutenzahl (Summe exakt 45 Min.), kurze Leitfrage je Thema und ein freundlicher 1-Satz-Transparenzhinweis für die Nutzung von Facilitator & Transkription.',
+    steps: [
+      'Prompt ausfüllen und Agenda-Vorschlag erstellen lassen.',
+      'Agenda in die Teams-Kalendereinladung oder Loop-Notiz eintragen.',
+      'Unter Besprechungsoptionen → „Copilot und andere KI“ Facilitator aktivieren.',
+    ],
+    m365ClickPath: [
+      'Microsoft Teams → Kalender → Termin anlegen oder bearbeiten',
+      'Agenda mit Zeitangaben in die Beschreibung bzw. Loop-Notiz einfügen',
+      'Besprechungsoptionen → „Copilot und andere KI“ → Facilitator einschalten',
+    ],
+    sampleInput: `Dauer: 45 Min., Thema: Q1-Rollout-Abstimmung (Status, offene Risiken, nächste Schritte).`,
+    sampleOutput: `Ziel: Gemeinsamer Stand zum Q1-Rollout und Entscheidung zu offenen Risiken.
+• 00–10 Min.: Kurzstatus & Meilensteine
+• 10–30 Min.: Offene Risiken bewerten & Maßnahmen festlegen
+• 30–40 Min.: Aufgaben & Fristen bestätigen
+• 40–45 Min.: Zusammenfassung & nächster Termin
+Hinweis: Wir nutzen heute Facilitator & Transkription für geteilte Live-Notizen.`,
+    pitfall:
+      'Funktioniert nicht für spontane Ad-hoc-Anrufe („Jetzt besprechen“). In vertraulichen Personal- oder Betriebsratsterminen vorher ausdrückliche Zustimmung klären.',
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    learnTitle: 'Microsoft Learn: Zusammenarbeit mit Copilot (MS-4004)',
+  },
+  {
+    id: 'recipe-pm-risk-to-planner',
+    title: 'Meeting-Notizen in eine saubere Planner-Struktur umwandeln',
+    toolName: 'Copilot in Planner + Loop',
+    role: 'Projektmanagement',
+    licenseTier: 'M365 Copilot Lizenz',
+    timeSavedEstimate: '~20 Min. pro Kickoff',
+    difficulty: 'Routine',
+    successCriterion:
+      'Jede Aufgabe hat ein klares Ergebnis, eine sinnvolle Phase (Bucket) und eine markierte offene Zuständigkeit, falls im Text keine Person genannt wurde.',
+    verificationStep:
+      'Mindestens drei vorgeschlagene Aufgaben gegen die Original-Notizen prüfen: keine erfundenen Fristen oder ungeklärten Zuweisungen.',
+    followUpAction:
+      'Bestätigte Aufgaben in Planner anlegen und Verantwortliche im Teammeeting kurz bestätigen.',
+    situation:
+      'Nach einem Workshop liegen zwanzig lose Stichpunkte vor – sie müssen schnell in einen verfolgbaren Projektplan.',
+    beforeExample:
+      'Ungeordnete Aufzählung ohne Reihenfolge, Phasen oder erkennbare Fertig-Kriterien.',
+    afterExample: [
+      'Gegliederte Buckets (Vorbereitung, Umsetzung, Abnahme)',
+      'Konkrete Aufgaben mit Checklisten-Schritten',
+      'Explizit markierte offene Zuständigkeiten',
+    ],
+    copyPrompt:
+      'Verwandle diese Workshop-Notizen in eine Planner-Aufgabenstruktur. Gruppiere nach Buckets: Vorbereitung, Umsetzung, Review & Abnahme. Formuliere jede Aufgabe im Verb-Objekt-Stil. Markiere fehlende Verantwortliche oder Fristen ausdrücklich als „offen“ – erfinde nichts.',
+    steps: [
+      'Bestätigte Stichpunkte aus Loop oder OneNote kopieren.',
+      'Strukturvorschlag erzeugen und offene Felder ergänzen.',
+      'Geprüfte Aufgaben in Microsoft Planner übertragen.',
+    ],
+    pitfall:
+      'Unbestätigte Ideen oder Brainstorming-Punkte gehören nicht als verbindliche Aufgabe in den Projektplan.',
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    learnTitle: 'Microsoft Learn: Copilot im Arbeitsalltag (MS-4004)',
+  },
+  {
+    id: 'recipe-sales-account-briefing',
+    title: 'Kundengespräch in 5 Minuten mit Quellenbriefing vorbereiten',
+    toolName: 'Researcher Agent + Copilot Chat',
+    role: 'Vertrieb & Beratung',
+    licenseTier: 'M365 Copilot Lizenz',
+    timeSavedEstimate: '~30 Min. pro Termin',
+    difficulty: 'Sofort-Start',
+    successCriterion:
+      'Alle Aussagen zu letzten Aktivitäten, offenen Themen und Gesprächszielen nennen die jeweilige Quelle; Annahmen sind als solche gekennzeichnet.',
+    verificationStep:
+      'Letztes Angebot, offene Rückfragen und Ansprechpartner direkt in den Original-Mails oder CRM-/Dateieinträgen abgleichen.',
+    followUpAction:
+      'Kurz-Agenda (3 Punkte) als Vorbereitung in die persönliche Terminnotiz in OneNote übernehmen.',
+    situation:
+      'Vor einem wichtigen Folgetermin liegen Infos verstreut in Mails, alten Präsentationen und Besprechungsprotokollen.',
+    beforeExample:
+      'Hektisches Durchsuchen von Postfach, Chats und Ordnern zehn Minuten vor Gesprächsbeginn.',
+    afterExample: [
+      'Kompaktes 1-Seiten-Briefing (Historie, offene Zusagen, Risiken)',
+      'Drei präzise Einstiegsfragen für den Termin',
+      'Saubere Trennung zwischen Fakt und offener Frage',
+    ],
+    copyPrompt:
+      'Erstelle ein kompaktes Gesprächsbriefing für unseren Termin mit [Kunde/Organisation] auf Basis unserer freigegebenen Unterlagen und Mails. Struktur: 1) Bisheriger Stand (max. 4 Punkte mit Quelle), 2) Offene Zusagen/Fragen, 3) Drei sinnvolle Leitfragen für das Gespräch. Kennzeichne fehlende Infos klar als offen.',
+    steps: [
+      'Im Copilot Chat (Arbeitsmodus / Researcher) Kontextdateien oder Namen angeben.',
+      'Briefing erstellen und mindestens zwei Fakten in Originalquelle prüfen.',
+      'Drei Leitfragen in den Termin übernehmen.',
+    ],
+    pitfall:
+      'Veraltete Angebote oder interne Preisgrenzen nicht ungeprüft im Kundengespräch erwähnen; keine geheimen Daten extern teilen.',
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    learnTitle: 'Microsoft Learn: Copilot im Arbeitsalltag (MS-4004)',
+  },
+  {
+    id: 'recipe-hr-interview-scorecard',
+    title: 'Strukturierte Interview-Bewertungskarte erstellen',
+    toolName: 'Copilot in Word / Copilot Chat',
+    role: 'HR & People',
+    licenseTier: 'M365 Copilot Lizenz',
+    timeSavedEstimate: '~20 Min. pro Profil',
+    difficulty: 'Sofort-Start',
+    successCriterion:
+      'Alle Fragen beziehen sich sachlich auf die Stellenanforderungen ohne diskriminierende oder unzulässige Kriterien; klare 1–4-Bewertungsskala enthalten.',
+    verificationStep:
+      'Jede Frage durch HR fachlich auf Objektivität, Datenschutz und Gleichbehandlung prüfen lassen.',
+    followUpAction:
+      'Abgestimmte Scorecard als neutrale Word-Vorlage für alle Interviewenden bereitstellen.',
+    situation:
+      'Für eine neue Rolle sollen mehrere Fachabteilungen vergleichbar und fair interviewen.',
+    beforeExample:
+      'Unterschiedliche, improvisierte Fragen ohne einheitliches Bewertungsraster.',
+    afterExample: [
+      'Kompetenzbasierte Interviewfragen mit Nachfragen',
+      'Verankerte 1–4-Bewertungsskala',
+      'Kurzcheck für faire, dokumentierbare Rückmeldungen',
+    ],
+    copyPrompt:
+      'Erstelle eine neutrale, kompetenzbasierte Interview-Scorecard auf Basis der folgenden anonymisierten Stellenbeschreibung (ohne Bewerberdaten). Enthält: 5 Kernkompetenzen, je 1 offene Verhaltensfrage, 1 Vertiefungsfrage und eine objektive Skala von 1 bis 4. Keine unzulässigen oder personenbezogenen Merkmale.',
+    steps: [
+      'Nur die neutrale Stellenbeschreibung (niemals Bewerberunterlagen!) einfügen.',
+      'Scorecard erstellen und juristisch/HR-fachlich prüfen.',
+      'Als gemeinsame Vorlage im Team ablegen.',
+    ],
+    pitfall:
+      'Niemals echte Bewerberdaten oder Lebensläufe ungeklärt in KI-Prompts eingeben – Auswahlentscheidungen treffen ausschließlich Menschen.',
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    learnTitle: 'Microsoft Learn: Copilot im Arbeitsalltag (MS-4004)',
+  },
+  {
+    id: 'recipe-it-admin-policy-check',
+    title: 'Rollout-Checkliste für Facilitator & Loop erstellen',
+    toolName: 'Copilot Chat / Copilot Pages',
+    role: 'IT-Admin & Support',
+    licenseTier: 'Copilot Chat (Basis / Kostenlos)',
+    timeSavedEstimate: '~30 Min. pro Checkliste',
+    difficulty: 'Routine',
+    successCriterion:
+      'Checkliste deckt Lizenz, App-Berechtigung, Loop-Aktivierung, Transkriptionsrichtlinie und Gastzugriff getrennt mit Verantwortlichen ab.',
+    verificationStep:
+      'Alle technischen Richtliniennamen gegen die aktuelle Microsoft Learn Admin-Dokumentation abgleichen.',
+    followUpAction:
+      'Abgestimmte Checkliste als geteilte Copilot Page für IT, Datenschutz und Betriebsrat freigeben.',
+    situation:
+      'Fachabteilungen fragen nach Facilitator in Teams – du willst vor der Freigabe alle Tenant-Voraussetzungen sauber prüfen.',
+    beforeExample:
+      'Unkoordinierte Rückfragen zu Lizenzen, Transkription, Loop und Gastrechten per Chat.',
+    afterExample: [
+      'Vollständige Prüfliste nach Technik, Lizenz & Governance',
+      'Klare Rollenverteilung (IT-Admin, Datenschutz, Fachbereich)',
+      'Empfehlung für einen kleinen Pilotkreis',
+    ],
+    copyPrompt:
+      'Erstelle eine kompakte Rollout-Checkliste für Facilitator & Loop in Microsoft Teams. Gliedere als Tabelle mit den Spalten: Prüfpunkt, Bereich (Lizenz / Teams-Richtlinie / Loop / Transkription / Datenschutz), Verantwortliche Rolle, Status (offen). Erfinde keine eigenen Richtliniennamen, markiere Tenant-Entscheidungen klar als „zu prüfen“.',
+    steps: [
+      'Checkliste im Copilot Chat erzeugen.',
+      'Als Copilot Page öffnen und technische Werte mit Microsoft Learn abgleichen.',
+      'Mit Datenschutz & Pilotgruppe abstimmen.',
+    ],
+    pitfall:
+      'Keine Produktiv-Freigabe ohne geklärte Transkriptions- und Gastzugriffsrichtlinien.',
+    learnUrl: 'https://learn.microsoft.com/en-us/microsoftteams/facilitator-agent',
+    learnTitle: 'Microsoft Learn: Facilitator Agent Admin-Leitfaden',
+  },
+  {
+    id: 'recipe-dev-pr-review-checklist',
+    title: 'Pull-Request-Review mit Risiko-Fokus vorbereiten',
+    toolName: 'GitHub Copilot',
+    role: 'Software Engineering',
+    licenseTier: 'GitHub Copilot',
+    timeSavedEstimate: '~15 Min. pro PR',
+    difficulty: 'Routine',
+    successCriterion:
+      'Hinweise sind nach Risiko (Hoch / Mittel / Niedrig) sortiert und benennen konkrete Dateien, Randfälle und fehlende Tests.',
+    verificationStep:
+      'Jeden kritischen Hinweis direkt im Diff prüfen und CI-/Teststatus unabhängig verifizieren.',
+    followUpAction:
+      'Konstruktive Review-Kommentare mit konkretem Lösungsvorschlag im Pull Request hinterlegen.',
+    situation:
+      'Ein größerer Pull Request soll zügig, aber ohne blinde Flecken auf Randfälle, Sicherheit und Wartbarkeit geprüft werden.',
+    beforeExample:
+      'Übersehener Edge-Case im Zeitdruck oder unstrukturierte Review-Kommentare.',
+    afterExample: [
+      'Priorisierte Liste möglicher Risiken & Edge-Cases',
+      'Hinweis auf fehlende Unit-/Integrationstests',
+      'Sachliche, direkt nutzbare Formulierungshilfen',
+    ],
+    copyPrompt:
+      'Prüfe diesen Diff als erfahrener Reviewer. Sortiere Funde nach Risiko (Hoch / Mittel / Niedrig). Fokus: Fehlerbehandlung, Berechtigungen, Grenzwerte, Lesbarkeit und fehlende Tests. Zitiere konkrete Zeilen und schlage knappe Verbesserungen vor. Kein Stil-Nitpicking.',
+    steps: [
+      'Nur zulässigen Code (ohne Secrets/Schlüssel) im PR- oder IDE-Kontext prüfen.',
+      'Hinweise kritisch verifizieren – nicht jede KI-Anmerkung trifft zu.',
+      'Finale Entscheidung und Approval bewusst menschlich treffen.',
+    ],
+    pitfall:
+      'Keine Secrets, Zugangsdaten oder Tokens in Prompts kopieren; branch protection und automatisierte Tests bleiben Pflicht.',
+    learnUrl: 'https://learn.microsoft.com/de-de/training/browse/?products=github-copilot',
+    learnTitle: 'Microsoft Learn: GitHub Copilot Schulungen',
+  },
+  {
+    id: 'recipe-finance-excel-formula-explain',
+    title: 'Komplexe Excel-Formel erklären und absichern',
+    toolName: 'Copilot in Excel',
+    role: 'Finance & Controlling',
+    licenseTier: 'M365 Copilot Lizenz',
+    timeSavedEstimate: '~15 Min. pro Arbeitsmappe',
+    difficulty: 'Sofort-Start',
+    successCriterion:
+      'Die Formel wird in Alltagssprache erklärt, mögliche Fehlerfälle (z. B. #DIV/0!, leere Zellen) sind benannt und ein Testbeispiel liefert das erwartete Ergebnis.',
+    verificationStep:
+      'Mindestens zwei Testzeilen inklusive Grenzfall (0 oder leer) direkt in Excel gegenrechnen.',
+    followUpAction:
+      'Verifizierte Formel samt kurzem Kommentar in der Vorlage dokumentieren.',
+    situation:
+      'Du übernimmst eine gewachsene Controlling-Tabelle mit verschachtelten Formeln, die niemand im Team mehr auf Anhieb versteht.',
+    beforeExample:
+      'Unkommentierte Formelmonster mit schwer erkennbarem Fehlerrisiko.',
+    afterExample: [
+      'Verständliche Schritt-für-Schritt-Erklärung',
+      'Konkrete Liste potenzieller Fehlerquellen',
+      'Optional vereinfachte Alternative mit Fehlerabfang',
+    ],
+    copyPrompt:
+      'Erkläre diese Excel-Formel in einfacher Sprache Schritt für Schritt. Nenne: 1) Was berechnet sie? 2) Bei welchen Eingaben (0, leer, Text, negative Werte) kann sie falsch laufen? 3) Schlage eine robuste, leicht lesbare Verbesserung vor und zeige ein kleines Rechenbeispiel.',
+    steps: [
+      'Formel in Excel markieren oder anonymisiert in Copilot in Excel eingeben.',
+      'Erklärung lesen und vorgeschlagene Sonderfälle prüfen.',
+      'Verbesserte Formel an zwei Zeilen und einem Grenzfall testen.',
+    ],
+    pitfall:
+      'Niemals eine vorgeschlagene Formel blind auf den gesamten Monatsbericht ausrollen, ohne mindestens einen Grenzfall selbst nachzurechnen.',
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4018',
+    learnTitle: 'Microsoft Learn: Analysieren mit Copilot (MS-4018)',
+  },
+  {
+    id: 'recipe-marketing-deck-summary',
+    title: 'Kampagnen-Folien aus Briefing-Dokument verdichten',
+    toolName: 'Copilot in PowerPoint',
+    role: 'Marketing & Kommunikation',
+    licenseTier: 'M365 Copilot Lizenz',
+    timeSavedEstimate: '~25 Min. pro Präsentation',
+    difficulty: 'Sofort-Start',
+    successCriterion:
+      'Maximal 6 kompakte Folien mit einheitlicher Kernbotschaft, geprüften Zahlen und ohne unbestätigte Werbeversprechen.',
+    verificationStep:
+      'Jede Zahl, Zielgruppe und Aussage auf den Folien gegen das freigegebene Briefing prüfen.',
+    followUpAction:
+      'Finalen Entwurf im Firmen-Master mit der zuständigen Leitung freigeben.',
+    situation:
+      'Ein zweiseitiges Kampagnen-Briefing soll für die Geschäftsführung schnell in einen klaren 6-Folien-Pitch überführt werden.',
+    beforeExample:
+      'Textwände aus dem Dokument manuell auf einzelne Folien kopieren und kürzen.',
+    afterExample: [
+      'Strukturierter 6-Folien-Entwurf im Firmen-Master',
+      'Klare Kernbotschaft pro Folie (max. 4 Stichpunkte)',
+      'Passende Sprechernotizen für den Vortrag',
+    ],
+    copyPrompt:
+      'Erstelle aus diesem freigegebenen Kampagnen-Briefing einen schlanken 6-Folien-Entwurf (Ziel, Zielgruppe, Kernbotschaft, Kanäle, Zeitplan, Erfolgsmessung). Maximal 4 kurze Stichpunkte pro Folie plus knappe Sprechernotizen. Erfinde keine Kennzahlen oder Werbeversprechen.',
+    steps: [
+      'PowerPoint im offiziellen Firmen-Template öffnen.',
+      'Entwurf auf Basis der gegliederten Briefing-Datei erzeugen.',
+      'Texte auf Markenton, Längen und belegte Aussagen abnehmen.',
+    ],
+    pitfall:
+      'Nicht ohne Firmen-Master starten und keine unfreigegebenen Claims oder Bilder ungeprüft übernehmen.',
+    learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
+    learnTitle: 'Microsoft Learn: Präsentationen mit Copilot (MS-4004)',
+  },
 ];

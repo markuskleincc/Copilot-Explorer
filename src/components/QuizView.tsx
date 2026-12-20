@@ -253,7 +253,14 @@ export function QuizView({
           </span>
           <span>{progressPercent} %</span>
         </div>
-        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+        <div
+          role="progressbar"
+          aria-label="Fortschritt im Wissenscheck"
+          aria-valuenow={progressPercent}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200"
+        >
           <div
             className="h-full rounded-full bg-[#FF7900] transition-all duration-300"
             style={{ width: `${progressPercent}%` }}

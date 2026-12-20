@@ -220,7 +220,7 @@ export interface LabModule {
   number: number;
   title: string;
   durationMinutes: number;
-  relatedTools: ToolId[];
+  relatedTools: CatalogToolId[];
   situation: string;
   learningGoal: string;
   prerequisites: string[];

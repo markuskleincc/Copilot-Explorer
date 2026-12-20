@@ -395,4 +395,280 @@ export const LAB_MODULES: LabModule[] = [
       'Ein Team-Workspace mit aktuellen Markenquellen, prüfbaren Textvarianten und dokumentierter Freigabe.',
     sourceIds: ['ms-learn-copilot', 'ms-techcommunity-copilot'],
   },
+  {
+    id: 'lab-8-facilitator-meeting',
+    number: 8,
+    title: 'Meeting mit Facilitator & Loop sauber moderieren',
+    durationMinutes: 10,
+    relatedTools: ['facilitator-loop', 'copilot-teams', 'copilot-loop'],
+    situation:
+      'Du planst ein 45-minütiges Projektmeeting mit sechs Teilnehmenden. Agenda, Zeitrahmen und verbindliche Entscheidungen sollen transparent für alle mitlaufen.',
+    learningGoal:
+      'Du aktivierst Facilitator vor dem Termin, pflegst Agenda & Zeitstrahl live in Loop und trennst KI-Vorschläge von echten Beschlüssen.',
+    prerequisites: [
+      'Geplantes Microsoft-Teams-Meeting',
+      'Copilot-Lizenz bei der aktivierenden Person',
+      'Im Tenant freigegebene Loop-Komponenten und Transkription',
+    ],
+    steps: [
+      {
+        id: 'lab8-step1',
+        title: 'Termin vorbereiten & Facilitator einschalten',
+        instruction:
+          'Öffne den Kalendereintrag, trage die Agenda mit Zeitbudget ein und aktiviere Facilitator unter Besprechungsoptionen → „Copilot und andere KI“.',
+        simulatedAction:
+          'Simulation: Agenda mit 3 Themen (15/20/10 Min.) eingetragen und Facilitator vorab aktiviert.',
+        tip: 'Klare Zeitangaben in der Einladung helfen dem Zeitstrahl und Countdown-Timer.',
+      },
+      {
+        id: 'lab8-step2',
+        title: 'Teilnehmende informieren & Live-Notizen starten',
+        instruction:
+          'Kündige kurz an, dass Transkription und Live-Notizen aktiv sind. Prüfe, ob die geteilte Loop-Agenda für alle sichtbar ist.',
+        simulatedAction:
+          'Simulation: Transparenzhinweis gegeben; Loop-Notizfläche mit Agenda im Meeting-Chat geöffnet.',
+        tip: 'Bei sensiblen Personal- oder Betriebsratsthemen auf Facilitator verzichten.',
+      },
+      {
+        id: 'lab8-step3',
+        title: 'Per @Facilitator Zeit & Zwischenstand steuern',
+        instruction:
+          'Stelle im Chat eine Frage wie „@Facilitator: Was haben wir zu Thema 1 entschieden?“ oder starte einen 10-Minuten-Timer für den nächsten Punkt.',
+        simulatedAction:
+          'Simulation: Zwischenzusammenfassung im Chat abgerufen und Timer auf 10 Minuten gesetzt.',
+        tip: 'Für private Rückfragen nutzt du stattdessen Copilot in Teams.',
+      },
+      {
+        id: 'lab8-step4',
+        title: 'Beschlüsse & Aufgaben menschlich bestätigen',
+        instruction:
+          'Prüfe die KI-erkannten To-dos am Terminende direkt in der Loop-Komponente und bestätige Verantwortliche sowie Fristen.',
+        simulatedAction:
+          'Simulation: 2 verbindliche Aufgaben bestätigt, 1 unverbindliche Idee als „offen“ markiert.',
+        tip: 'KI-Vorschläge sind erst nach menschlicher Bestätigung echte Beschlüsse.',
+      },
+    ],
+    practiceExample:
+      'Wöchentliches Projektstatus-Meeting mit Agenda, Zeitstrahl und geteilter Loop-Aufgabenliste.',
+    commonMistakes: [
+      'Spontanes „Jetzt besprechen“ statt geplantem Kalendereintrag nutzen.',
+      'KI-erkannte Aufgaben ungeprüft in den Teamplan übernehmen.',
+      'Transparenzhinweis an Gäste und Teilnehmende vergessen.',
+    ],
+    expectedResult:
+      'Ein strukturiertes Meeting mit nachvollziehbarem Zeitstrahl, gemeinsam gepflegten Loop-Notizen und bestätigten Aufgaben.',
+    sourceIds: ['ms-support-facilitator', 'ms-learn-facilitator-admin'],
+  },
+  {
+    id: 'lab-9-outlook-triage',
+    number: 9,
+    title: 'Volles Postfach mit Copilot in Outlook ordnen',
+    durationMinutes: 8,
+    relatedTools: ['copilot-outlook', 'copilot-chat'],
+    situation:
+      'Nach zwei Tagen außer Haus warten 15 lange Mail-Threads. Du brauchst in kurzer Zeit Überblick über echte Entscheidungen, Zusagen und Antworten.',
+    learningGoal:
+      'Du verdichtest verschachtelte Threads, prüfst offene Zusagen und erstellst präzise Antwortentwürfe ohne vorschnelles Versenden.',
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz',
+      'Neues Outlook, Outlook im Web oder aktueller Desktop-Client',
+    ],
+    steps: [
+      {
+        id: 'lab9-step1',
+        title: 'Langen Thread zusammenfassen',
+        instruction:
+          'Öffne einen verschachtelten E-Mail-Verlauf und klicke auf „Zusammenfassen“, um Kernaussage, Entscheidungen und offene Fragen zu sehen.',
+        simulatedAction:
+          'Simulation: 18-teiliger Mail-Verlauf in 4 Kernaussagen und 1 offenen Entscheidungsbedarf verdichtet.',
+        tip: 'Kritisches Datum oder Betrag immer kurz in der Original-Mail gegenlesen.',
+      },
+      {
+        id: 'lab9-step2',
+        title: 'Antwortentwurf im passenden Ton erzeugen',
+        instruction:
+          'Gib Ziel, Tonfall (sachlich, knapp) und maximale Länge vor. Lass einen Entwurf erzeugen statt sofort zu senden.',
+        simulatedAction:
+          'Simulation: Sachliche Vierzeiler-Antwort mit klarem Entscheidungsvorschlag erstellt.',
+        tip: 'Empfängerfeld (An/CC) und Anhänge stets selbst kontrollieren.',
+      },
+      {
+        id: 'lab9-step3',
+        title: 'Verständlichkeit & Wirkung prüfen',
+        instruction:
+          'Nutze bei heiklen Themen das Schreib-Coaching, um Missverständnisse oder einen zu scharfen Ton früh zu erkennen.',
+        simulatedAction:
+          'Simulation: Zwei unklare Formulierungen entschärft und Frist konkretisiert.',
+        tip: 'Copilot bereitet vor – das Absenden bleibt deine Entscheidung.',
+      },
+    ],
+    practiceExample:
+      'Wochenrückkehr nach Urlaub oder Kundentermin-Serie.',
+    commonMistakes: [
+      'Entwürfe ungeprüft an große Verteiler absenden.',
+      'Implizite Zusagen oder Termine aus der KI-Zusammenfassung nicht verifizieren.',
+    ],
+    expectedResult:
+      'Ein übersichtlicher Postfach-Abschluss mit geprüften Antwortentwürfen und klar benannten offenen Entscheidungen.',
+    sourceIds: ['ms-learn-course-ms4004', 'ms-support-copilot'],
+  },
+  {
+    id: 'lab-10-excel-analysis',
+    number: 10,
+    title: 'Tabellen sicher mit Copilot in Excel auswerten',
+    durationMinutes: 10,
+    relatedTools: ['copilot-excel', 'analyst'],
+    situation:
+      'Eine Export-Liste mit Kosten und Aufwänden soll auf Abweichungen, Ausreißer und Plan-Ist-Differenzen geprüft werden.',
+    learningGoal:
+      'Du bereitest die Tabelle sauber auf, lässt Formeln vorschlagen und rechnest zentrale Ergebnisse selbst nach.',
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz',
+      'Excel-Datei in OneDrive/SharePoint mit aktiviertem AutoSave',
+    ],
+    steps: [
+      {
+        id: 'lab10-step1',
+        title: 'Als Excel-Tabelle formatieren',
+        instruction:
+          'Markiere den Datenbereich, drücke Strg+T („Als Tabelle formatieren“) und prüfe eindeutige Spaltenüberschriften ohne verbundene Zellen.',
+        simulatedAction:
+          'Simulation: Rohdaten in strukturierte Tabelle „Kosten_Q4“ mit 8 sauberen Spalten umgewandelt.',
+        tip: 'Je sauberer die Tabelle, desto zuverlässiger sind Formelvorschläge.',
+      },
+      {
+        id: 'lab10-step2',
+        title: 'Formel vorschlagen und erklären lassen',
+        instruction:
+          'Bitte Copilot um eine neue Spalte für die prozentuale Plan-Ist-Abweichung und lass dir die Logik Schritt für Schritt erklären.',
+        simulatedAction:
+          'Simulation: Formelspalte „Abweichung %“ ergänzt und Sonderfall Division durch 0 abgefangen.',
+        tip: 'Keine Formel übernehmen, die du selbst nicht kurz nachvollziehen kannst.',
+      },
+      {
+        id: 'lab10-step3',
+        title: 'Auffälligkeiten markieren & Stichprobe prüfen',
+        instruction:
+          'Lass Ausreißer farbig hervorheben und rechne mindestens zwei Zeilen sowie die Gesamtsumme manuell nach.',
+        simulatedAction:
+          'Simulation: Drei Ausreißer über +15 % hervorgehoben; Gesamtsumme per Summenzeile bestätigt.',
+        tip: 'Für mehrere Dateien gleichzeitig anschließend den Analyst Agent prüfen.',
+      },
+    ],
+    practiceExample:
+      'Monatliche Plan-Ist-Prüfung oder Lizenzkosten-Auswertung.',
+    commonMistakes: [
+      'Unstrukturierte Zellbereiche mit Leerzeilen übergeben.',
+      'Prozentwerte und Summen ohne Gegenprobe in Berichte übernehmen.',
+    ],
+    expectedResult:
+      'Eine nachvollziehbare, sauber formatierte Excel-Auswertung mit geprüften Formeln.',
+    sourceIds: ['ms-learn-course-ms4004', 'ms-learn-course-ms4018'],
+  },
+  {
+    id: 'lab-11-powerpoint-storyline',
+    number: 11,
+    title: 'Vom Konzept zur Management-Präsentation in PowerPoint',
+    durationMinutes: 10,
+    relatedTools: ['copilot-powerpoint', 'copilot-word'],
+    situation:
+      'Dein gegliedertes Word-Konzept ist fertig – jetzt brauchst du für ein 15-minütiges Entscheidungsmeeting einen klaren, markenkonformen Foliensatz.',
+    learningGoal:
+      'Du startest im Firmen-Master, erzeugst eine schlanke Folienstruktur, ergänzt Sprechernotizen und prüfst Kernaussagen.',
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz',
+      'Sauber gegliedertes Word-Konzept in OneDrive/SharePoint',
+    ],
+    steps: [
+      {
+        id: 'lab11-step1',
+        title: 'Im Firmen-Master starten',
+        instruction:
+          'Öffne zuerst das offizielle PowerPoint-Template deines Unternehmens, damit Farben, Schriften und Logos stimmen.',
+        simulatedAction:
+          'Simulation: Leere Präsentation im offiziellen Firmen-Folienmaster geöffnet.',
+        tip: 'So sparst du später aufwendiges Nachformatieren.',
+      },
+      {
+        id: 'lab11-step2',
+        title: 'Folienstruktur aus Word-Datei erzeugen',
+        instruction:
+          'Nutze „Präsentation aus Datei erstellen“ und verweise auf dein gegliedertes Word-Konzept. Bitte um maximal 8 Folien mit klarer Kernbotschaft.',
+        simulatedAction:
+          'Simulation: 8-Folien-Entwurf (Ausgangslage, Optionen, Empfehlung, nächste Schritte) erzeugt.',
+        tip: 'Weniger Text pro Folie erhöht die Aufmerksamkeit im Termin.',
+      },
+      {
+        id: 'lab11-step3',
+        title: 'Texte verdichten & Sprechernotizen prüfen',
+        instruction:
+          'Kürze lange Bullet-Listen auf Kernaussagen, ergänze Sprechernotizen und prüfe jede Zahl gegen das Ausgangsdokument.',
+        simulatedAction:
+          'Simulation: Folien 3–6 auf max. 4 Stichpunkte verdichtet; Kennzahlen mit Word-Vorlage abgeglichen.',
+        tip: 'Foliendesign und fachliche Aussage bleiben deine Verantwortung.',
+      },
+    ],
+    practiceExample:
+      'Projektfreigabe-Pitch oder Quartalsrückblick für das Führungsteam.',
+    commonMistakes: [
+      'Ohne Firmen-Master starten.',
+      'Zu viele Details aus langen Dokumenten ungekürzt auf Folien lassen.',
+    ],
+    expectedResult:
+      'Ein kompakter, markenkonformer Foliensatz mit geprüften Zahlen und hilfreichen Sprechernotizen.',
+    sourceIds: ['ms-learn-course-ms4004', 'ms-learn-course-ms4018'],
+  },
+  {
+    id: 'lab-12-meeting-to-planner',
+    number: 12,
+    title: 'Vom Meeting-Ergebnis zum verfolgbaren Planner-Plan',
+    durationMinutes: 10,
+    relatedTools: ['copilot-planner', 'facilitator-loop', 'copilot-teams'],
+    situation:
+      'Ein Kickoff-Meeting hat viele Aufgaben ergeben, die nun strukturiert in Phasen, Fristen und Verantwortlichkeiten überführt werden sollen.',
+    learningGoal:
+      'Du verwandelst bestätigte Meeting-Notizen in eine saubere Planner-Struktur und erstellst kompakte Statusübersichten.',
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz',
+      'Planner-Plan mit passenden Team-Berechtigungen',
+    ],
+    steps: [
+      {
+        id: 'lab12-step1',
+        title: 'Nur bestätigte Aufgaben übernehmen',
+        instruction:
+          'Sortiere Ideen und lose Vorschläge aus den Loop-/Meeting-Notizen aus. Übernimm nur abgestimmte Arbeitspakete.',
+        simulatedAction:
+          'Simulation: 6 bestätigte Aufgaben aus der Loop-Notiz ausgewählt, 3 Ideen in den Parkplatz verschoben.',
+        tip: 'Ein aufgeräumter Plan schafft Vertrauen im Team.',
+      },
+      {
+        id: 'lab12-step2',
+        title: 'Buckets & Aufgaben mit Copilot strukturieren',
+        instruction:
+          'Erzeuge in Planner passende Buckets (z. B. Vorbereitung, Umsetzung, Review) und ergänze klare Aufgabenbeschreibungen.',
+        simulatedAction:
+          'Simulation: 3 Buckets angelegt und Aufgaben inkl. Checklisten-Schritten strukturiert.',
+        tip: 'Prüfe jede vorgeschlagene Frist und Abhängigkeit realistisch.',
+      },
+      {
+        id: 'lab12-step3',
+        title: 'Kompaktes Status-Update abrufen',
+        instruction:
+          'Nutze Copilot in Planner vor dem nächsten Jour fixe, um überfällige Punkte und Risiken übersichtlich zusammenfassen zu lassen.',
+        simulatedAction:
+          'Simulation: 5-Zeilen-Statusbericht für das kommende Teammeeting erstellt.',
+        tip: 'Planner ersetzt keine Budgetkontrolle, hält aber die Umsetzung transparent.',
+      },
+    ],
+    practiceExample:
+      'Rollout-Checkliste nach einem Projekt-Kickoff mit sechs Beteiligten.',
+    commonMistakes: [
+      'Unbestätigte KI-Aufgaben direkt an Kollegium zuweisen.',
+      'Fristen und Zuständigkeiten nicht gemeinsam abstimmen.',
+    ],
+    expectedResult:
+      'Ein sauber strukturierter Planner-Plan mit realistischen Fristen, klaren Zuständigkeiten und schnellem Statusbericht.',
+    sourceIds: ['ms-learn-course-ms4004', 'ms-support-copilot'],
+  },
 ];
