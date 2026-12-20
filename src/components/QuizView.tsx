@@ -8,7 +8,7 @@ import {
 import { useState } from 'react';
 import { KNOWLEDGE_MODULES } from '../data/knowledgeLibrary';
 import { LAB_MODULES } from '../data/labs';
-import { QUIZ_QUESTIONS } from '../data/quiz';
+import { useLiveQuizQuestions } from '../logic/useLiveContent';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   createQuizSession,
@@ -43,25 +43,25 @@ const LIBRARY_QUIZ_QUESTIONS: QuizQuestion[] = KNOWLEDGE_MODULES.flatMap((mod) =
   }))
 );
 
-const ALL_QUIZ_QUESTIONS: QuizQuestion[] = [
-  ...QUIZ_QUESTIONS,
-  ...LIBRARY_QUIZ_QUESTIONS,
-];
-
 export function QuizView({
   onOpenLab,
   onOpenLibraryModule,
   initialQuestionIds,
 }: QuizViewProps) {
   const { t } = useLanguage();
+  const liveQuizQuestions = useLiveQuizQuestions();
+  const allQuizQuestions: QuizQuestion[] = [
+    ...liveQuizQuestions,
+    ...LIBRARY_QUIZ_QUESTIONS,
+  ];
   const rolePathPool = initialQuestionIds
     ? initialQuestionIds.flatMap((id) => {
-        const match = ALL_QUIZ_QUESTIONS.find((question) => question.id === id);
+        const match = allQuizQuestions.find((question) => question.id === id);
         return match ? [match] : [];
       })
     : [];
   const hasRolePathQuiz = rolePathPool.length > 0;
-  const activePool = hasRolePathQuiz ? rolePathPool : ALL_QUIZ_QUESTIONS;
+  const activePool = hasRolePathQuiz ? rolePathPool : allQuizQuestions;
   const activeSessionSize = hasRolePathQuiz ? rolePathPool.length : SESSION_SIZE;
   const [sessionQuestions, setSessionQuestions] = useState<QuizQuestion[]>(() =>
     createQuizSession(activePool, activeSessionSize)
@@ -238,7 +238,7 @@ export function QuizView({
         <p className="text-xs font-bold uppercase tracking-wider text-[#B85300]">
           {hasRolePathQuiz
             ? `Rollen-Quiz · ${sessionQuestions.length} Fragen`
-            : `${t.quiz.eyebrow} · ${t.quiz.randomRound} (${sessionQuestions.length} ${t.quiz.ofWord} ${ALL_QUIZ_QUESTIONS.length} ${t.quiz.questionsWord})`}
+            : `${t.quiz.eyebrow} · ${t.quiz.randomRound} (${sessionQuestions.length} ${t.quiz.ofWord} ${allQuizQuestions.length} ${t.quiz.questionsWord})`}
         </p>
         <h1 className="mt-1 text-3xl font-extrabold text-[#10243D]">
           {t.quiz.heading}

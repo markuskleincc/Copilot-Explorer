@@ -19,9 +19,8 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { trackEvent } from './ClarityAnalytics';
-import { LAB_MODULES } from '../data/labs';
-import { PRACTICE_RECIPES } from '../data/recipes';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useLiveLabs, useLiveRecipes } from '../logic/useLiveContent';
 import {
   deriveExperimentStatus,
   parseMinutes,
@@ -145,6 +144,8 @@ export function LabView({
   onOpenEditorial,
 }: LabViewProps) {
   const { t } = useLanguage();
+  const PRACTICE_RECIPES = useLiveRecipes();
+  const LAB_MODULES = useLiveLabs();
   const defaultLab =
     LAB_MODULES.find((m) => m.id === initialLabId) ?? LAB_MODULES[0];
   const hasValidInitialRecipe = Boolean(
@@ -379,7 +380,7 @@ export function LabView({
               className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#183B61] underline decoration-[#FF7900] underline-offset-4 hover:text-[#10243D]"
             >
               <span>
-                Eigenen Entwurf ({activeTab === 'recipes' ? 'Rezept' : 'Lernmodul'}) im Pflegebereich anlegen
+                {activeTab === 'recipes' ? 'Rezepte' : 'Lernmodule'} im Pflegebereich bearbeiten / neu anlegen
               </span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>

@@ -8,7 +8,7 @@ import {
 import { useState } from 'react';
 import { ContentGovernanceSection } from './ContentGovernanceSection';
 import { EditorialStudio } from './EditorialStudio';
-import { SOURCES } from '../data/sources';
+import { useLiveSources } from '../logic/useLiveContent';
 import { VERSION_METADATA } from '../data/version';
 import { useLanguage } from '../i18n/LanguageContext';
 import { formatGermanDate } from '../logic/freshnessEngine';
@@ -26,6 +26,7 @@ export function GovernanceView({
   initialEditorialArea = 'recipes',
 }: GovernanceViewProps) {
   const { t } = useLanguage();
+  const SOURCES = useLiveSources();
   const [categoryFilter, setCategoryFilter] = useState<SourceCategory | 'alle'>('alle');
 
   const filteredSources =

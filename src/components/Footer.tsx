@@ -43,7 +43,7 @@ export function Footer({ onNavigate, onOpenEditorial }: FooterProps) {
               onClick={onOpenEditorial}
               className="rounded-lg border border-[#183B61]/25 bg-[#F4F6F8] px-3 py-1.5 font-semibold text-[#10243D] transition hover:border-[#FF7900] hover:bg-white"
             >
-              Pflegebereich (Demo)
+              Pflegebereich
             </button>
           )}
         </div>

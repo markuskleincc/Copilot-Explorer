@@ -51,13 +51,13 @@ describe('EditorialStudio (Pflegebereich Demo)', () => {
       'Nutze nur freigegebene Preislisten.'
     );
 
-    await user.click(screen.getByRole('button', { name: /Entwurf speichern/i }));
+    await user.click(screen.getByRole('button', { name: /^Speichern$/i }));
 
     expect(screen.getByText('Angebotsprüfung')).toBeInTheDocument();
     // Details sind standardmäßig eingeklappt (Progressive Disclosure)
     expect(screen.queryByText('Nutze nur freigegebene Preislisten.')).toBeNull();
 
-    await user.click(screen.getByRole('button', { name: /^Details$/i }));
+    await user.click(screen.getAllByRole('button', { name: /^Details$/i })[0]);
     expect(
       screen.getByText('Nutze nur freigegebene Preislisten.')
     ).toBeInTheDocument();
