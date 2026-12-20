@@ -42,6 +42,9 @@ export function PromptWorkbench({ initialPresetId }: PromptWorkbenchProps) {
     initialPreset?.guards ?? ['no-hallucination', 'cite-sources']
   );
   const [topic, setTopic] = useState(initialPreset?.topic ?? '');
+  const [activePresetId, setActivePresetId] = useState<string | null>(
+    initialPreset?.id ?? null
+  );
   const [copied, setCopied] = useState(false);
 
   const toggleGuard = (id: string) => {
@@ -87,6 +90,7 @@ export function PromptWorkbench({ initialPresetId }: PromptWorkbenchProps) {
     setFormatId(WORKBENCH_FORMATS[0].id);
     setSelectedGuards(['no-hallucination', 'cite-sources']);
     setTopic('');
+    setActivePresetId(null);
     setCopied(false);
   };
 
@@ -109,23 +113,32 @@ export function PromptWorkbench({ initialPresetId }: PromptWorkbenchProps) {
           <span className="text-xs font-bold uppercase tracking-wider text-[#5E6B78]">
             Schnellstart-Vorlagen:
           </span>
-          {WORKBENCH_PRESETS.map((preset) => (
-            <button
-              key={preset.id}
-              type="button"
-              onClick={() => {
-                setTopic(preset.topic);
-                setGoalId(preset.goalId);
-                setAudienceId(preset.audienceId);
-                setFormatId(preset.formatId);
-                setSelectedGuards(preset.guards);
-                setCopied(false);
-              }}
-              className="rounded-lg border border-[#183B61]/25 bg-[#F4F6F8] px-3 py-1.5 text-xs font-semibold text-[#10243D] transition hover:border-[#FF7900] hover:bg-[#FF7900]/10"
-            >
-              {preset.label}
-            </button>
-          ))}
+          {WORKBENCH_PRESETS.map((preset) => {
+            const isActivePreset = activePresetId === preset.id;
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                aria-pressed={isActivePreset}
+                onClick={() => {
+                  setTopic(preset.topic);
+                  setGoalId(preset.goalId);
+                  setAudienceId(preset.audienceId);
+                  setFormatId(preset.formatId);
+                  setSelectedGuards(preset.guards);
+                  setActivePresetId(preset.id);
+                  setCopied(false);
+                }}
+                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                  isActivePreset
+                    ? 'border-[#10243D] bg-[#10243D] text-white'
+                    : 'border-[#183B61]/25 bg-[#F4F6F8] text-[#10243D] hover:border-[#FF7900] hover:bg-[#FF7900]/10'
+                }`}
+              >
+                {preset.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -152,12 +165,16 @@ export function PromptWorkbench({ initialPresetId }: PromptWorkbenchProps) {
             <span className="block text-sm font-bold text-[#10243D]">
               2. Was möchtest du erreichen?
             </span>
-            <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            <div className="mt-2 grid gap-2 sm:grid-cols-2" role="group" aria-label="Ziel auswählen">
               {WORKBENCH_GOALS.map((item) => (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setGoalId(item.id)}
+                  aria-pressed={goalId === item.id}
+                  onClick={() => {
+                    setGoalId(item.id);
+                    setActivePresetId(null);
+                  }}
                   className={`rounded-xl border p-3 text-left text-xs font-semibold transition ${
                     goalId === item.id
                       ? 'border-[#10243D] bg-[#10243D] text-white'
@@ -174,12 +191,16 @@ export function PromptWorkbench({ initialPresetId }: PromptWorkbenchProps) {
             <span className="block text-sm font-bold text-[#10243D]">
               3. Für wen ist das Ergebnis?
             </span>
-            <div className="mt-2 grid gap-2 sm:grid-cols-3">
+            <div className="mt-2 grid gap-2 sm:grid-cols-3" role="group" aria-label="Zielgruppe auswählen">
               {WORKBENCH_AUDIENCES.map((item) => (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setAudienceId(item.id)}
+                  aria-pressed={audienceId === item.id}
+                  onClick={() => {
+                    setAudienceId(item.id);
+                    setActivePresetId(null);
+                  }}
                   className={`rounded-xl border p-3 text-left text-xs font-semibold transition ${
                     audienceId === item.id
                       ? 'border-[#10243D] bg-[#10243D] text-white'
@@ -196,12 +217,16 @@ export function PromptWorkbench({ initialPresetId }: PromptWorkbenchProps) {
             <span className="block text-sm font-bold text-[#10243D]">
               4. Welches Ausgabeformat?
             </span>
-            <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            <div className="mt-2 grid gap-2 sm:grid-cols-2" role="group" aria-label="Ausgabeformat auswählen">
               {WORKBENCH_FORMATS.map((item) => (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setFormatId(item.id)}
+                  aria-pressed={formatId === item.id}
+                  onClick={() => {
+                    setFormatId(item.id);
+                    setActivePresetId(null);
+                  }}
                   className={`rounded-xl border p-3 text-left text-xs font-semibold transition ${
                     formatId === item.id
                       ? 'border-[#10243D] bg-[#10243D] text-white'
@@ -242,7 +267,7 @@ export function PromptWorkbench({ initialPresetId }: PromptWorkbenchProps) {
         </div>
 
         {/* Live-Vorschau */}
-        <aside className="flex flex-col justify-between rounded-2xl bg-[#10243D] p-6 text-white lg:col-span-5">
+        <aside className="flex flex-col justify-between rounded-2xl bg-[#10243D] p-6 text-white lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
           <div>
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF7900]">
@@ -262,6 +287,10 @@ export function PromptWorkbench({ initialPresetId }: PromptWorkbenchProps) {
             <pre className="mt-4 whitespace-pre-wrap rounded-xl border border-white/15 bg-white/5 p-4 font-sans text-sm leading-relaxed text-slate-100">
               {generatedPrompt}
             </pre>
+            <p className="mt-2 text-right text-[11px] text-slate-300">
+              {generatedPrompt.length} Zeichen · {selectedGuards.length}{' '}
+              {selectedGuards.length === 1 ? 'Qualitätsregel' : 'Qualitätsregeln'}
+            </p>
           </div>
 
           <button

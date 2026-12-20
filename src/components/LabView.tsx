@@ -406,12 +406,13 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
           <div
             className="flex flex-wrap gap-2"
             role="group"
-            aria-label="Nach Rolle im IT-Unternehmen filtern"
+            aria-label="Nach Rolle filtern"
           >
             {RECIPE_ROLES.map((role) => (
               <button
                 key={role}
                 type="button"
+                aria-pressed={roleFilter === role}
                 onClick={() => {
                   setFocusedRecipeId(null);
                   setRoleFilter(role);
@@ -426,6 +427,12 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
               </button>
             ))}
           </div>
+
+          {!focusedRecipeId && roleFilter !== 'Alle Rollen' && (
+            <p className="text-xs font-semibold text-[#5E6B78]">
+              {visibleRecipes.length} von {PRACTICE_RECIPES.length} Rezepten für „{roleFilter}“
+            </p>
+          )}
 
           {focusedRecipeId && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#FF7900]/50 bg-[#FF7900]/10 px-4 py-3 text-sm">
@@ -896,6 +903,7 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
                 <button
                   key={lab.id}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => setActiveLabId(lab.id)}
                   className={`w-full rounded-2xl border p-4 text-left transition ${
                     isSelected
@@ -955,7 +963,14 @@ export function LabView({ initialLabId, initialRecipeId }: LabViewProps) {
                   </span>
                   <span>{progressPercent} %</span>
                 </div>
-                <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                <div
+                  role="progressbar"
+                  aria-label="Fortschritt im aktuellen Lernmodul"
+                  aria-valuenow={progressPercent}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-200"
+                >
                   <div
                     className="h-full rounded-full bg-[#FF7900] transition-all duration-300"
                     style={{ width: `${progressPercent}%` }}
