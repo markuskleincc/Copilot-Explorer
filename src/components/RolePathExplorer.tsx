@@ -163,7 +163,14 @@ export function RolePathExplorer({
                 <span>Lokaler Fortschritt</span>
                 <span>{progressPercent} %</span>
               </div>
-              <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+              <div
+                role="progressbar"
+                aria-label="Lokaler Fortschritt für diesen Rollenpfad"
+                aria-valuenow={progressPercent}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200"
+              >
                 <div
                   className="h-full rounded-full bg-[#FF7900] transition-all duration-300"
                   style={{ width: `${progressPercent}%` }}

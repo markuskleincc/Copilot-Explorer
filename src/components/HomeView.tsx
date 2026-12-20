@@ -171,6 +171,7 @@ export function HomeView({
     AvailabilityCategory | 'alle'
   >('alle');
   const [toolSearchQuery, setToolSearchQuery] = useState('');
+  const [showAllTools, setShowAllTools] = useState(false);
   const [impulseIndex, setImpulseIndex] = useState(0);
 
   const availabilityFilters: { id: AvailabilityCategory | 'alle'; label: string }[] = [
@@ -196,6 +197,14 @@ export function HomeView({
       p.primaryPurpose.toLowerCase().includes(q)
     );
   });
+
+  const INITIAL_TOOL_LIMIT = 8;
+  const hasActiveToolSearch = toolSearchQuery.trim().length > 0;
+  const shouldTruncateTools =
+    !showAllTools && !hasActiveToolSearch && visibleProducts.length > INITIAL_TOOL_LIMIT;
+  const displayedProducts = shouldTruncateTools
+    ? visibleProducts.slice(0, INITIAL_TOOL_LIMIT)
+    : visibleProducts;
 
   const currentImpulse = DAILY_IMPULSES[impulseIndex];
   const nextImpulse = () =>
@@ -300,7 +309,7 @@ export function HomeView({
                 onClick={() => onOpenLibraryModule(currentImpulse.relatedModuleId)}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#183B61] underline decoration-[#FF7900] underline-offset-4 hover:text-[#10243D]"
               >
-                <span>{t.home.openModule} ({currentImpulse.relatedModuleId})</span>
+                <span>{t.home.openModule}</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -439,6 +448,7 @@ export function HomeView({
               <button
                 key={filter.id}
                 type="button"
+                aria-pressed={availabilityFilter === filter.id}
                 onClick={() => setAvailabilityFilter(filter.id)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   availabilityFilter === filter.id
@@ -453,51 +463,95 @@ export function HomeView({
           </div>
         </div>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {visibleProducts.map((product) => {
-            const Icon = TOOL_ICONS[product.id];
-            return (
-              <article
-                key={product.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#183B61]/40 hover:shadow-md"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#10243D] text-white">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="rounded-full bg-[#F4F6F8] px-2.5 py-1 text-[11px] font-semibold text-[#183B61]">
-                      {product.statusBadge}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 text-lg font-bold text-[#10243D]">
-                    {product.name}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#5E6B78]">
-                    {product.shortDescription}
-                  </p>
-
-                  <div className="mt-4 space-y-2 border-t border-slate-100 pt-3 text-xs">
+        {visibleProducts.length === 0 ? (
+          <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+            <p className="text-sm font-semibold text-[#10243D]">
+              Keine passenden Werkzeuge gefunden.
+            </p>
+            <p className="mt-1 text-xs text-[#5E6B78]">
+              Passe deinen Suchbegriff oder den Verfügbarkeitsfilter an.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setToolSearchQuery('');
+                setAvailabilityFilter('alle');
+              }}
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#10243D] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#183B61]"
+            >
+              Filter & Suche zurücksetzen
+            </button>
+          </div>
+        ) : (
+          <>
+            <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {displayedProducts.map((product) => {
+                const Icon = TOOL_ICONS[product.id];
+                return (
+                  <article
+                    key={product.id}
+                    className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#183B61]/40 hover:shadow-md"
+                  >
                     <div>
-                      <span className="font-semibold text-[#10243D]">{t.home.whatBetter}</span>
-                      <p className="mt-0.5 text-[#5E6B78]">{product.whatItDoesBetter}</p>
-                    </div>
-                  </div>
-                </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#10243D] text-white">
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <span className="rounded-full bg-[#F4F6F8] px-2.5 py-1 text-[11px] font-semibold text-[#183B61]">
+                          {product.statusBadge}
+                        </span>
+                      </div>
 
+                      <h3 className="mt-4 text-lg font-bold text-[#10243D]">
+                        {product.name}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#5E6B78]">
+                        {product.shortDescription}
+                      </p>
+
+                      <div className="mt-4 space-y-2 border-t border-slate-100 pt-3 text-xs">
+                        <div>
+                          <span className="font-semibold text-[#10243D]">{t.home.whatBetter}</span>
+                          <p className="mt-0.5 text-[#5E6B78]">{product.whatItDoesBetter}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProduct(product)}
+                      className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#183B61]/25 bg-[#F4F6F8] px-4 py-2 text-xs font-semibold text-[#10243D] transition hover:bg-[#183B61] hover:text-white"
+                    >
+                      <span>{t.home.detailsBtn}</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </article>
+                );
+              })}
+            </div>
+
+            {!hasActiveToolSearch && visibleProducts.length > INITIAL_TOOL_LIMIT && (
+              <div className="mt-6 flex justify-center">
                 <button
                   type="button"
-                  onClick={() => setSelectedProduct(product)}
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#183B61]/25 bg-[#F4F6F8] px-4 py-2 text-xs font-semibold text-[#10243D] transition hover:bg-[#183B61] hover:text-white"
+                  aria-expanded={showAllTools}
+                  onClick={() => setShowAllTools((prev) => !prev)}
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#183B61]/25 bg-white px-5 py-2.5 text-xs font-semibold text-[#10243D] shadow-xs transition hover:border-[#FF7900] hover:bg-[#F4F6F8]"
                 >
-                  <span>{t.home.detailsBtn}</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>
+                    {showAllTools
+                      ? `Weniger anzeigen (Top ${INITIAL_TOOL_LIMIT})`
+                      : `Alle ${visibleProducts.length} Werkzeuge anzeigen`}
+                  </span>
+                  <ArrowRight
+                    className={`h-3.5 w-3.5 transition ${showAllTools ? '-rotate-90' : 'rotate-90'}`}
+                    aria-hidden="true"
+                  />
                 </button>
-              </article>
-            );
-          })}
-        </div>
+              </div>
+            )}
+          </>
+        )}
       </section>
 
       {/* Sofort-Mitmachen: Praxis-Rezepte */}
@@ -602,10 +656,10 @@ export function HomeView({
             >
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs font-semibold">
-                  <span className="rounded-full bg-[#10243D] px-2.5 py-0.5 text-white">
-                    {mod.id}
+                  <span className="truncate rounded-full bg-[#10243D] px-2.5 py-0.5 text-white">
+                    {mod.category}
                   </span>
-                  <span className="text-[#B85300]">
+                  <span className="shrink-0 text-[#B85300]">
                     {mod.level} · {mod.estimatedMinutes} Min.
                   </span>
                 </div>
