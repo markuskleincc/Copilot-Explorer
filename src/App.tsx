@@ -191,6 +191,18 @@ function AppShell() {
         isOpen={isToolLookupOpen}
         onClose={() => setIsToolLookupOpen(false)}
         onSelectProduct={setGlobalProduct}
+        onOpenRecipe={handleOpenRecipe}
+        onOpenLab={handleOpenLab}
+        onOpenLibraryModule={handleOpenLibraryModule}
+        onOpenPreset={handleOpenPreset}
+        onOpenRolePaths={() => {
+          setActiveSection('home');
+          window.setTimeout(() => {
+            document
+              .getElementById('role-paths')
+              ?.scrollIntoView({ behavior: 'smooth' });
+          }, 50);
+        }}
       />
 
       <ProductDetailModal

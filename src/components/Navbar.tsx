@@ -137,12 +137,17 @@ export function Navbar({
             <button
               type="button"
               onClick={onOpenToolLookup}
-              aria-label="Werkzeug-Lexikon öffnen"
-              title="Werkzeug nachschlagen (Strg+K)"
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20"
+              aria-label="Globale Suche öffnen"
+              title="In allen Inhalten suchen (Strg+K)"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-[#FF7900]/70 hover:bg-white/15 hover:text-white sm:min-w-[155px] sm:justify-between xl:min-w-0 2xl:min-w-[185px]"
             >
-              <Search className="h-3.5 w-3.5 shrink-0 text-[#FF7900]" aria-hidden="true" />
-              <span className="hidden sm:inline xl:hidden 2xl:inline">Werkzeug-Suche</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Search className="h-3.5 w-3.5 shrink-0 text-[#FF7900]" aria-hidden="true" />
+                <span className="hidden sm:inline xl:hidden 2xl:inline">Suchen…</span>
+              </span>
+              <kbd className="hidden rounded border border-white/20 bg-white/10 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-slate-200 sm:inline xl:hidden 2xl:inline">
+                Strg+K
+              </kbd>
             </button>
           )}
 
