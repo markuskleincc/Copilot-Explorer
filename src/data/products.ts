@@ -1,6 +1,7 @@
 import type { CatalogToolId, ProductInfo } from '../types/domain';
+import { PRODUCT_DEEP_DIVES } from './productDeepDives';
 
-export const PRODUCTS: ProductInfo[] = [
+const BASE_PRODUCTS: ProductInfo[] = [
   {
     id: 'projects',
     name: 'Copilot-Projekte',
@@ -963,6 +964,11 @@ export const PRODUCTS: ProductInfo[] = [
       'Für allgemeine Text-, Office- oder Rechercheaufgaben sind die Microsoft-365-Copilot-Werkzeuge passender.',
   },
 ];
+
+export const PRODUCTS: ProductInfo[] = BASE_PRODUCTS.map((product) => ({
+  ...product,
+  deepDive: product.deepDive ?? PRODUCT_DEEP_DIVES[product.id],
+}));
 
 export const PRODUCT_MAP: Record<CatalogToolId, ProductInfo> = Object.fromEntries(
   PRODUCTS.map((product) => [product.id, product])
