@@ -671,4 +671,69 @@ export const LAB_MODULES: LabModule[] = [
       'Ein sauber strukturierter Planner-Plan mit realistischen Fristen, klaren Zuständigkeiten und schnellem Statusbericht.',
     sourceIds: ['ms-learn-course-ms4004', 'ms-support-copilot'],
   },
+  {
+    id: 'lab-13-contract-agent',
+    number: 13,
+    title: 'Legal-sicheren Vertragsagenten mit eigenen Quellen aufbauen',
+    durationMinutes: 15,
+    relatedTools: ['agent-builder', 'copilot-sharepoint', 'workspaces'],
+    situation:
+      'Dein Unternehmen hat viele unterschiedliche Kundensituationen mit abweichenden Vertragsentwürfen. Du möchtest einen wiederverwendbaren Assistenten bauen, der streng gegen euer eigenes Playbook vorprüft – ohne Rechtsberatung vorzutäuschen.',
+    learningGoal:
+      'Du kuratierst einen sauberen Quellenordner, deaktivierst Webwissen, hinterlegst rechtlich vorsichtige Ampel-Anweisungen und definierst den Freigabeprozess mit Legal.',
+    prerequisites: [
+      'Microsoft 365 Copilot-Lizenz und aktivierter Agent Builder',
+      'Freigegebene, aktuelle Vertragsstandards (Playbook, Standardklauseln, No-Go-Liste)',
+      'Abstimmung mit Datenschutz und Rechtsabteilung vor Einsatz auf echten Verträgen',
+    ],
+    steps: [
+      {
+        id: 'lab13-step1',
+        title: 'Quellenbasis streng kuratieren',
+        instruction:
+          'Lege eine eindeutige, aktuelle Sammlung aus Vertrags-Playbook, Standardklauseln, AVV-Vorgaben und No-Go-Liste an. Entferne alte Entwürfe konsequent.',
+        simulatedAction:
+          'Simulation: SharePoint-Ordner „Vertragsstandards_aktuell“ mit 4 freigegebenen Dokumenten vorbereitet; 2 veraltete Versionen archiviert.',
+        tip: 'Die Qualität des Agenten steht und fällt mit sauberen, aktuellen Quellen.',
+      },
+      {
+        id: 'lab13-step2',
+        title: 'Agent anlegen & Websuche abschalten',
+        instruction:
+          'Öffne den Agent Builder, binde ausschließlich deinen Quellenordner ein und schalte die allgemeine Websuche bewusst aus, damit keine fremden Musterklauseln eingemischt werden.',
+        simulatedAction:
+          'Simulation: Agent „Vertrags-Vorprüfung (Intern)“ angelegt; nur interne Wissensquelle aktiv, Websuche deaktiviert.',
+        tip: 'Weniger Freiheit bei der Quellenwahl bedeutet deutlich mehr Rechtssicherheit.',
+      },
+      {
+        id: 'lab13-step3',
+        title: 'Legal-Safe-Regeln & Ampelsystem eintragen',
+        instruction:
+          'Hinterlege feste Regeln: kein Rechtsrat, exakte Fundstelle je Aussage, Grün/Gelb/Rot-Ampel, „Eskalieren“ bei fehlender Quelle und Pflicht-Disclaimer am Ende.',
+        simulatedAction:
+          'Simulation: System-Anweisungen mit 6 Schutzregeln und Ampel-Ausgabeformat gespeichert.',
+        tip: 'Die ausdrückliche Regel „nicht in Quellen belegt → eskalieren“ verhindert erfundene Klauselbewertungen.',
+      },
+      {
+        id: 'lab13-step4',
+        title: 'Mit Mustervertrag testen & Legal-Freigabe einholen',
+        instruction:
+          'Teste den Agenten mit einem anonymisierten Mustervertrag inklusive 2–3 absichtlicher Abweichungen (z. B. unbegrenzte Haftung, 90 Tage Zahlungsziel) und stimme das Ergebnis mit Legal ab.',
+        simulatedAction:
+          'Simulation: Unbegrenzte Haftung als ROT erkannt, Zahlungsziel 90 Tage als GELB markiert, Disclaimer korrekt angefügt.',
+        tip: 'Erst nach schriftlicher Abnahme durch Legal/Datenschutz für den Pilotkreis freigeben.',
+      },
+    ],
+    practiceExample:
+      'Interne Vorprüfung unterschiedlicher Kundenverträge gegen das eigene Standard-Playbook (z. B. Haftung, AVV, Zahlungsziel, Laufzeit).',
+    commonMistakes: [
+      'Websuche im Agent Builder aktiviert lassen.',
+      'Veraltete Vertragsversionen oder unklare Entwürfe im Wissensordner belassen.',
+      'Echte, vertrauliche Kundenverträge ohne Datenschutz-/Legal-Freigabe hochladen.',
+      'Ampel-Ausgabe mit einer verbindlichen Rechtsfreigabe verwechseln.',
+    ],
+    expectedResult:
+      'Ein reproduzierbarer, quellengebundener Vertragsagent zum sicheren Vorprüfen – mit klarer Eskalation an die Rechtsabteilung.',
+    sourceIds: ['ms-learn-agent-builder', 'ms-learn-edp-security'],
+  },
 ];

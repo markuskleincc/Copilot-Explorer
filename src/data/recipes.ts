@@ -1379,4 +1379,71 @@ Hinweis: Wir nutzen heute Facilitator & Transkription für geteilte Live-Notizen
     learnUrl: 'https://learn.microsoft.com/de-de/training/courses/ms-4004',
     learnTitle: 'Microsoft Learn: Präsentationen mit Copilot (MS-4004)',
   },
+  {
+    id: 'recipe-contract-agent-legal-safe',
+    title: 'Legal-sicheren Vertragsagenten mit eigenen Quellen nachbauen',
+    toolName: 'Agent Builder + SharePoint',
+    role: 'Vertrieb & Beratung',
+    licenseTier: 'M365 Copilot Lizenz',
+    timeSavedEstimate: '~30 Min. pro Vorprüfung',
+    difficulty: 'Profi-Tipp',
+    successCriterion:
+      'Der Agent prüft ausschließlich gegen die hinterlegten internen Quellen (Playbook, Standardklauseln, No-Go-Liste), nutzt eine Grün/Gelb/Rot-Ampel mit genauer Fundstelle, erfindet keine Klauseln und weist sichtbar auf die Pflichtprüfung durch Legal hin.',
+    verificationStep:
+      'Mindestens zwei kritische Klauseln (z. B. Haftung, Laufzeit, Datenschutz/AVV) direkt im Originalvertrag und im eigenen Playbook gegenlesen; bei fehlender Quellenstelle muss der Agent „unklar / eskalieren“ ausgeben.',
+    followUpAction:
+      'Prüfbericht als Diskussionsgrundlage mit den markierten Gelb/Rot-Punkten an die Rechtsabteilung oder zuständige Vertragsprüfung übergeben – niemals ohne menschliche Freigabe zeichnen.',
+    situation:
+      'Jede Kundensituation bringt eigene Vertragsentwürfe, Sonderwünsche und Risiko-Klauseln mit. Teams brauchen eine reproduzierbare, rechtlich vorsichtige Vorprüfung auf Basis eurer eigenen Standards.',
+    beforeExample:
+      'Manuelles Durchsuchen langer PDFs und uneinheitliche Ad-hoc-Prompts ohne Bezug auf euer internes Vertrags-Playbook.',
+    afterExample: [
+      'Fertige, rechtlich abgesicherte Agent-Instructions zum 1:1-Übernehmen',
+      'Ampel-Auswertung (Grün / Gelb / Rot) inkl. Klausel-Fundstelle',
+      'Klare Eskalationspunkte für die Rechtsabteilung (kein Rechtsrat)',
+    ],
+    copyPrompt: `Du bist ein interner Assistent zur strukturierten Vertrags-Vorprüfung. Du gibst KEINEN Rechtsrat und erteilst KEINE Freigaben.
+
+Verbindliche Regeln:
+1. Nutze ausschließlich die hinterlegten freigegebenen Wissensquellen (Vertrags-Playbook, Standardklauseln, AGB, AVV-Vorgaben, No-Go-Liste).
+2. Nenne zu jeder Bewertung die exakte Fundstelle (Dokumentname + Absatz/Ziffer) im Kundenentwurf und in unserer internen Vorgabe.
+3. Wenn eine Regel oder Klausel nicht eindeutig durch unsere Quellen abgedeckt ist, schreibe „Nicht in internen Quellen belegt – an Legal eskalieren“. Erfinde niemals Klauseln, Fristen oder Bewertungen.
+4. Bewerte jede relevante Klausel (Haftung, Gewährleistung, Kündigung/Laufzeit, Zahlungsziel, Datenschutz/AVV, Gerichtsstand, geistiges Eigentum) mit:
+   • GRÜN: Entspricht unserem Standard.
+   • GELB: Weicht ab – Prüfbedarf / alternativer Formulierungsvorschlag aus dem Playbook.
+   • ROT: No-Go laut interner Liste – zwingende Eskalation an die Rechtsabteilung.
+5. Trenne strikt zwischen Beobachtung (Zitat) und empfohlener Rückfrage an Kunde bzw. Legal.
+6. Schließe jeden Bericht mit: „Hinweis: KI-gestützte Vorprüfung – keine Rechtsberatung. Verbindliche Freigabe nur durch berechtigte Fach-/Rechtsstelle.“`,
+    steps: [
+      'Eigenen, freigegebenen Quellenordner anlegen (Playbook, Standardklauseln, No-Go-Liste – aktuell versioniert, ohne alte Entwürfe).',
+      'In Microsoft 365 Copilot den Agent Builder öffnen, die Anweisungen oben einfügen und ausschließlich diesen Quellenordner verknüpfen.',
+      'Zuerst mit einem anonymisierten Mustervertrag testen (2–3 bekannte Abweichungen einbauen) und erst nach Freigabe durch Datenschutz/Legal produktiv nutzen.',
+    ],
+    m365ClickPath: [
+      'Microsoft 365 Copilot App öffnen → „Agent erstellen“ (Agent Builder)',
+      'Reiter „Konfigurieren“ → Name z. B. „Vertrags-Vorprüfung (Intern)“ und die obigen Regeln als Anweisungen einfügen',
+      'Unter „Wissen“ (Knowledge) ausschließlich die freigegebene SharePoint-Site / den Playbook-Ordner einbinden',
+      'Websuche bewusst DEAKTIVIEREN, damit der Agent streng an eure eigenen Quellen gebunden bleibt',
+      'Mit anonymisiertem Testvertrag prüfen und nach Abstimmung mit Legal/Datenschutz gezielt teilen',
+    ],
+    sampleInput: `Kundenentwurf (fiktiv, anonymisiert):
+„Ziffer 9 Haftung: Der Auftragnehmer haftet unbegrenzt für sämtliche mittelbaren und unmittelbaren Schäden.
+Ziffer 12 Zahlungsziel: 90 Tage netto nach Rechnungseingang.“`,
+    sampleOutput: `• Ziffer 9 Haftung → ROT (No-Go)
+  Beobachtung: Unbegrenzte Haftung auch für mittelbare Schäden.
+  Interne Quelle: Playbook Abschnitt 4.2 („Haftung stets gedeckelt, keine unbegrenzte Haftung“).
+  Nächster Schritt: Eskalation an Legal; Standardklausel zur Haftungsbegrenzung vorschlagen.
+
+• Ziffer 12 Zahlungsziel → GELB (Prüfbedarf)
+  Beobachtung: 90 Tage netto statt Standard 30 Tage.
+  Interne Quelle: AGB / Konditionenmatrix Ziffer 6.1.
+  Nächster Schritt: Rückfrage an Finance & Vertrieb, ob Sonderfreigabe vorliegt.
+
+Hinweis: KI-gestützte Vorprüfung – keine Rechtsberatung. Verbindliche Freigabe nur durch berechtigte Fach-/Rechtsstelle.`,
+    pitfall:
+      'Niemals reale, unvertraulich eingestufte Kundenverträge ohne Freigabe von Datenschutz/IT/Legal eingeben. Websuche im Agent Builder unbedingt ausschalten, sonst vermischt der Agent fremde Rechtsmeinungen mit eurem Playbook.',
+    learnUrl:
+      'https://learn.microsoft.com/de-de/microsoft-365/copilot/extensibility/agent-builder-build-agents',
+    learnTitle: 'Microsoft Learn: Eigene Agenten im Agent Builder erstellen',
+  },
 ];
