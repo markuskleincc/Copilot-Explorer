@@ -199,6 +199,7 @@ function AppShell() {
         onNavigate={handleNavigate}
         onCompareTools={handleCompareTools}
         onOpenLibraryModule={handleOpenLibraryModule}
+        onSelectProduct={setGlobalProduct}
       />
     </div>
   );

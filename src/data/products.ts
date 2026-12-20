@@ -275,6 +275,107 @@ export const PRODUCTS: ProductInfo[] = [
       'Erfordert eine Microsoft 365 Copilot-Lizenz sowie im Tenant aktivierte Teams-Transkription und Loop-Komponenten.',
     whenNotToUse:
       'Nicht verwenden in vertraulichen Personal- oder Betriebsratsgesprächen ohne explizite Zustimmung aller Teilnehmenden zur KI-Protokollierung.',
+    deepDive: {
+      accessPath:
+        'Vor dem Termin: Microsoft Teams Kalender → Besprechung öffnen → Besprechungsoptionen → „Copilot und andere KI“ → Facilitator einschalten. Im laufenden Termin: Steuerung „Weitere Aktionen (…)“ → „Facilitator aktivieren“.',
+      canStartLive: {
+        allowed: true,
+        summary:
+          'Ja – in geplanten Teams-Meetings lässt sich Facilitator auch live über „Weitere Aktionen (…)“ starten, sofern Rolle, Lizenz und Tenant-Richtlinien passen.',
+      },
+      beforeYouStart: [
+        'Geplanten Teams-Termin anlegen (Kalender-Einladung) – Facilitator ist für geplante Meetings ausgelegt.',
+        'Agenda-Punkte möglichst schon in die Einladung oder als angehängte Loop-Komponente schreiben; daraus erkennt Facilitator die Themenstruktur.',
+        'Zeitangaben pro Agenda-Punkt ergänzen, damit der Zeitstrahl und Countdown-Timer realistische Abschnitte abbilden.',
+        'In den Besprechungsoptionen unter „Copilot und andere KI“ prüfen, ob Transkription und Facilitator erlaubt sind.',
+      ],
+      howToUseSteps: [
+        {
+          title: '1. Agenda automatisch erkennen lassen',
+          detail:
+            'Beim Meeting-Start liest Facilitator die Agenda aus der Einladung oder den verknüpften Loop-Notizen und teilt die Übersicht samt Zeitstrahl im Meeting/Chat.',
+        },
+        {
+          title: '2. Zeitstrahl & Timer im Gespräch nutzen',
+          detail:
+            'Facilitator verfolgt die Diskussion mit, markiert behandelte Themen und steuert Countdown-Timer. Bei Themenwechsel oder Verzögerung lässt sich der Timer auch manuell im Chat über „@Facilitator“ anstoßen oder anpassen.',
+        },
+        {
+          title: '3. Live-Notizen gemeinsam in Loop pflegen',
+          detail:
+            'Parallel schreibt Facilitator strukturierte Zwischenstände, offene Fragen und mögliche Aufgaben in die geteilte Loop-Notiz. Alle berechtigten Teilnehmenden können live ergänzen, korrigieren und Entscheidungen eindeutig markieren.',
+        },
+        {
+          title: '4. Per @Facilitator gezielt steuern',
+          detail:
+            'Im öffentlichen Meeting-Chat können Teilnehmende Fragen stellen oder Zusammenfassungen abrufen, indem sie „@Facilitator“ erwähnen – etwa „Was haben wir bisher entschieden?“ oder „Starte einen 10-Minuten-Timer für Budget“.',
+        },
+        {
+          title: '5. Nachbereitung & Aufgaben prüfen',
+          detail:
+            'Nach dem Termin bleiben Notizen und Aufgaben als Loop-Komponente erhalten. KI-erkannte To-dos vor der verbindlichen Übernahme (z. B. nach Planner) immer menschlich gegenprüfen und Verantwortliche bestätigen.',
+        },
+      ],
+      supportedScenariosNote:
+        'Ausgelegt für geplante Teams-Besprechungen. Für spontane Ad-hoc-Anrufe („Jetzt besprechen“), 1:1-/Gruppenchats oder Kanalbesprechungen in der Regel nicht verfügbar.',
+      whoCanUse:
+        'Zum Einschalten und Aktivieren von Facilitator wird eine Microsoft 365 Copilot-Lizenz sowie eine berechtigte Meeting-Rolle (Organisator bzw. berechtigte Moderation) benötigt.',
+      roleBreakdown: [
+        {
+          role: 'Organisator / Aktivierung (mit Copilot-Lizenz)',
+          canDo:
+            'Kann Facilitator vorab in den Besprechungsoptionen oder live im Meeting einschalten und die Agenda/Notizen konfigurieren.',
+        },
+        {
+          role: 'Interne Teilnehmende (auch ohne eigene Copilot-Lizenz)',
+          canDo:
+            'Sehen Echtzeit-Updates in den geteilten Loop-Notizen und im Meeting-Chat und können die gemeinsame Agenda mitbearbeiten (abhängig von Loop-Freigabe).',
+        },
+        {
+          role: 'Externe / Gäste',
+          canDo:
+            'Zugriff auf Loop-Notizen, Transkription und KI-Chat hängt stark von den externen Freigabe- und Tenant-Richtlinien der Organisation ab – im Zweifel vorab testen.',
+        },
+      ],
+      adminRequirements: [
+        'Facilitator-App muss in den Microsoft Teams-App-Berechtigungsrichtlinien zugelassen sein.',
+        'Loop-Umgebungen (Loop experiences) müssen im Microsoft 365-Tenant aktiviert sein, da Facilitator auf Loop-Komponenten aufbaut.',
+        'Besprechungstranskription muss in der Teams-Meeting-Richtlinie (CsTeamsMeetingPolicy) für Organisator und Umgebung erlaubt sein.',
+        'Rollout-Hinweis: Einzelne Facilitator-Funktionen können phasenweise über Microsoft Teams Public Preview ausgerollt werden.',
+      ],
+      worksStandalone:
+        'Teilweise: Loop-Notizen und gemeinsame Agenden funktionieren vollständig unabhängig ohne Facilitator und ohne Copilot-Lizenz. Facilitator selbst hingegen setzt Teams-Meetings, Transkription und aktivierte Loop-Komponenten voraus.',
+      synergies: [
+        {
+          toolId: 'copilot-teams',
+          name: 'Copilot in Teams',
+          howTheyConnect:
+            'Facilitator übernimmt die aktive Moderation im Termin (Agenda, Zeitstrahl, Live-Notizen), während Copilot in Teams dir privat Rückfragen und persönliche Zusammenfassungen ermöglicht.',
+        },
+        {
+          toolId: 'copilot-loop',
+          name: 'Copilot in Loop',
+          howTheyConnect:
+            'Loop ist das technische Rückgrat für die geteilten Meeting-Notizen. Nach dem Termin lässt sich die Loop-Komponente nahtlos in Projektseiten, E-Mails oder Chats einbetten.',
+        },
+        {
+          toolId: 'copilot-planner',
+          name: 'Copilot in Planner',
+          howTheyConnect:
+            'Im Meeting gesammelte und bestätigte Aufgaben lassen sich im nächsten Schritt strukturiert mit Fristen und Verantwortlichen im Teamplan nachverfolgen.',
+        },
+        {
+          toolId: 'copilot-onenote',
+          name: 'Copilot in OneNote',
+          howTheyConnect:
+            'Eignet sich für persönliche Begleitnotizen, wenn du eigene Gedanken getrennt vom öffentlichen Team-Protokoll in Loop sammeln möchtest.',
+        },
+      ],
+      boundaryNote:
+        'Trennlinie: Facilitator wirkt sichtbar für das ganze Meeting (Transparenz, Agenda, gemeinsames Protokoll). Copilot in Teams beantwortet dir hingegen private Fragen, die andere Teilnehmende nicht sehen. KI-Vorschläge ersetzen keine verbindliche Beschlussfassung.',
+      deepDiveNote:
+        'Pilot-Vertiefung basierend auf offizieller Microsoft-Dokumentation (support.microsoft.com & learn.microsoft.com). Tenant-spezifische Abweichungen möglich.',
+    },
   },
   {
     id: 'skills-plugins',

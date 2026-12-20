@@ -51,6 +51,48 @@ export interface SourceEntry {
   summary: string;
 }
 
+export interface ProductSynergy {
+  toolId: CatalogToolId;
+  name: string;
+  howTheyConnect: string;
+}
+
+export interface ProductDeepDive {
+  /** Exakter Klickpfad, um die Funktion zu erreichen. */
+  accessPath: string;
+  /** Kurze Antwort: Lässt sich die Funktion auch spontan live starten? */
+  canStartLive: {
+    allowed: boolean;
+    summary: string;
+  };
+  /** Was sollte vorab (z. B. im Termin) vorbereitet/konfiguriert werden? */
+  beforeYouStart: string[];
+  /** Schritt-für-Schritt-Anleitung für die konkrete Bedienung. */
+  howToUseSteps: {
+    title: string;
+    detail: string;
+  }[];
+  /** Typische Meeting- oder Nutzungseinschränkungen. */
+  supportedScenariosNote?: string;
+  /** Wer darf die Funktion einschalten/nutzen? */
+  whoCanUse: string;
+  /** Rollenvergleich: Organisator vs. Teilnehmende vs. Gäste. */
+  roleBreakdown: {
+    role: string;
+    canDo: string;
+  }[];
+  /** Admin-/Tenant-Voraussetzungen für IT & Governance. */
+  adminRequirements: string[];
+  /** Lässt sich das Werkzeug unabhängig von anderen nutzen? */
+  worksStandalone: string;
+  /** Konkrete Synergien mit anderen Werkzeugen. */
+  synergies: ProductSynergy[];
+  /** Klare Abgrenzung zu leicht verwechselbaren Werkzeugen. */
+  boundaryNote: string;
+  /** Stand der Tiefenprüfung. */
+  deepDiveNote?: string;
+}
+
 export interface ProductInfo {
   id: CatalogToolId;
   name: string;
@@ -73,6 +115,7 @@ export interface ProductInfo {
   relatedLibraryId?: string;
   licenseSummary?: string;
   whenNotToUse?: string;
+  deepDive?: ProductDeepDive;
 }
 
 export type FinderTask =

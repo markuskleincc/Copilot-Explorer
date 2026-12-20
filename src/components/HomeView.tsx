@@ -575,8 +575,13 @@ export function HomeView({
                         </span>
                       </div>
 
-                      <h3 className="mt-4 text-lg font-bold text-[#10243D]">
-                        {product.name}
+                      <h3 className="mt-4 flex flex-wrap items-center gap-2 text-lg font-bold text-[#10243D]">
+                        <span>{product.name}</span>
+                        {product.deepDive && (
+                          <span className="rounded-full border border-[#FF7900]/40 bg-[#FF7900]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#10243D]">
+                            Leitfaden
+                          </span>
+                        )}
                       </h3>
                       <p className="mt-1.5 text-xs leading-relaxed text-[#5E6B78]">
                         {product.shortDescription}
@@ -803,6 +808,7 @@ export function HomeView({
         onNavigate={onNavigate}
         onCompareTools={onCompareTools}
         onOpenLibraryModule={onOpenLibraryModule}
+        onSelectProduct={setSelectedProduct}
       />
     </div>
   );
