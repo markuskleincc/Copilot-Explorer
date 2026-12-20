@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { ContentGovernanceSection } from './ContentGovernanceSection';
+import { EditorialStudio } from './EditorialStudio';
 import { SOURCES } from '../data/sources';
 import { VERSION_METADATA } from '../data/version';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -107,6 +108,9 @@ export function GovernanceView({ freshness }: GovernanceViewProps) {
 
       {/* Content-Betrieb */}
       <ContentGovernanceSection />
+
+      {/* Pflegebereich (Demo ohne Login) */}
+      <EditorialStudio />
 
       {/* Produktstand-Einordnung */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6">
