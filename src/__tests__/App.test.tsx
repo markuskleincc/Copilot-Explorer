@@ -67,6 +67,7 @@ describe('App Integration', () => {
     expect(
       screen.getByRole('heading', { name: /Wobei brauchst du heute Hilfe\?/i })
     ).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Menü öffnen/i }));
     expect(
       screen.getByRole('button', { name: /Prompt-Vorlagen/i })
     ).toBeInTheDocument();

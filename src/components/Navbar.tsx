@@ -102,50 +102,26 @@ export function Navbar({
             <span className="block whitespace-nowrap text-sm font-bold tracking-wider uppercase text-white">
               Copilot Explorer
             </span>
-            <span className="hidden whitespace-nowrap text-xs text-slate-300 sm:block xl:hidden 2xl:block">
+            <span className="hidden whitespace-nowrap text-xs text-slate-300 sm:block">
               Digital Fitness Arena
             </span>
           </span>
         </button>
 
-        <nav aria-label="Hauptnavigation" className="hidden min-w-0 items-center gap-0.5 xl:flex 2xl:gap-1">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeSection === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleSelect(item.id)}
-                title={item.title}
-                aria-current={isActive ? 'page' : undefined}
-                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition 2xl:gap-2 2xl:px-2.5 2xl:py-2 2xl:text-[13px] ${
-                  isActive
-                    ? 'bg-[#FF7900] text-[#10243D] font-semibold'
-                    : 'text-slate-200 hover:bg-white/10 hover:text-white'
-                }`}
-              >
-                <Icon className="hidden h-4 w-4 shrink-0 2xl:block" aria-hidden="true" />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-
-        <div className="flex shrink-0 items-center gap-1.5 xl:gap-2">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           {onOpenToolLookup && (
             <button
               type="button"
               onClick={onOpenToolLookup}
               aria-label="Globale Suche öffnen"
               title="In allen Inhalten suchen (Strg+K)"
-              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-[#FF7900]/70 hover:bg-white/15 hover:text-white sm:min-w-[155px] sm:justify-between xl:min-w-0 2xl:min-w-[185px]"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-[#FF7900]/70 hover:bg-white/15 hover:text-white sm:min-w-[175px] sm:justify-between"
             >
               <span className="inline-flex items-center gap-1.5">
                 <Search className="h-3.5 w-3.5 shrink-0 text-[#FF7900]" aria-hidden="true" />
-                <span className="hidden sm:inline xl:hidden 2xl:inline">Suchen…</span>
+                <span className="hidden sm:inline">Suchen…</span>
               </span>
-              <kbd className="hidden rounded border border-white/20 bg-white/10 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-slate-200 sm:inline xl:hidden 2xl:inline">
+              <kbd className="hidden rounded border border-white/20 bg-white/10 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-slate-200 sm:inline">
                 Strg+K
               </kbd>
             </button>
@@ -176,7 +152,7 @@ export function Navbar({
           <button
             type="button"
             onClick={() => handleSelect('governance')}
-            className={`hidden 2xl:inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-xs font-medium transition hover:opacity-90 ${badgeStyle}`}
+            className={`hidden lg:inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-xs font-medium transition hover:opacity-90 ${badgeStyle}`}
             title={t.nav.governance}
           >
             {freshness.level === 'GREEN' ? (
@@ -193,22 +169,22 @@ export function Navbar({
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
-            aria-controls="mobile-nav"
+            aria-controls="main-nav-drawer"
             aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-            className="inline-flex items-center justify-center rounded-lg p-2 text-slate-200 hover:bg-white/10 hover:text-white xl:hidden"
+            className="inline-flex shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 p-2 text-slate-200 transition hover:bg-white/15 hover:text-white"
           >
-            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
       {mobileOpen && (
         <nav
-          id="mobile-nav"
-          aria-label="Mobile Navigation"
-          className="border-t border-white/10 bg-[#10243D] px-4 py-3 xl:hidden"
+          id="main-nav-drawer"
+          aria-label="Hauptnavigation"
+          className="border-t border-white/10 bg-[#10243D] px-4 py-3 shadow-lg sm:px-6 lg:px-8"
         >
-          <div className="grid gap-1">
+          <div className="mx-auto grid w-full max-w-[1600px] gap-1 sm:grid-cols-2 lg:grid-cols-4">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeSection === item.id;
@@ -217,14 +193,15 @@ export function Navbar({
                   key={item.id}
                   type="button"
                   onClick={() => handleSelect(item.id)}
+                  title={item.title}
                   aria-current={isActive ? 'page' : undefined}
                   className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition ${
                     isActive
                       ? 'bg-[#FF7900] text-[#10243D] font-semibold'
-                      : 'text-slate-200 hover:bg-white/10'
+                      : 'text-slate-200 hover:bg-white/10 hover:text-white'
                   }`}
                 >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{item.label}</span>
                 </button>
               );
